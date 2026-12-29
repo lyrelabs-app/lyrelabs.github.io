@@ -321,15 +321,18 @@ Use `npm run capture:readme:apps -- --app texlyre` for a fresh capture of just t
 
 ### GitHub Releases
 
-Use [the LyreLabs release](https://github.com/lyrelabs-app/lyrelabs/releases/tag/v1.0.0) to distribute the recordings without committing generated files. Each app has its own numbered ZIP archives. The guides include screenshots, posters, recordings and framing metadata. The projects include playable walkthroughs and the checksums used by the app build.
+Use [the LyreLabs release](https://github.com/lyrelabs-app/lyrelabs/releases/tag/v1.0.0-media.1) to distribute the recordings without committing generated files. Each app has its own numbered ZIP archives. The guides include screenshots, posters, recordings and framing metadata. The projects include playable walkthroughs and the checksums used by the app build.
 
-Install Python 3 and sign in with the GitHub CLI. After installing the apps, restore the media before building. To restore only TeXlyre, use `npm run restore:media -- --app texlyre`. Each download is checked against the GitHub asset digest. If a local file differs, the command stops and leaves that file intact.
+Install Python 3 and sign in with the GitHub CLI. After installing the apps, select the media release and restore it before building. The combined guides include English, German, Arabic and Simplified Chinese recordings. To restore only TeXlyre, use `npm run restore:media -- --app texlyre`. Each download is checked against the GitHub asset digest. If a local file differs, the command stops and leaves that file intact.
 
 ```sh
+export LYRELABS_MEDIA_TAG=v1.0.0-media.1
 npm run restore:media
 npm run build:full:apps
 npm run docs:build:apps
 ```
+
+The default tag is the app version prefixed with `v`. To update media without changing the app version, set `LYRELABS_MEDIA_TAG` to a separate release tag for capture publication, restoration and the documentation build. Set the same repository variable in GitHub Actions for site deployments. Clear it when you return to versioned releases.
 
 To publish a new set, create a draft release for the application version in `lyrelabs-app/lyrelabs`. Run `npm run publish:release -- --dry-run` to check the file list and sizes. Run `npm run publish:release` to upload the archives and verify their digests. You can resume an interrupted upload with the same command. Review the draft and publish it when all apps are present.
 

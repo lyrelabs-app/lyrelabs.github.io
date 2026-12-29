@@ -34,7 +34,7 @@ const config: Config = {
     customFields: {
         appUrl,
         mediaOrigin: mediaOrigin || '',
-        mediaRelease: `https://github.com/lyrelabs-app/lyrelabs/releases/tag/v${version}`,
+        mediaRelease: `https://github.com/lyrelabs-app/lyrelabs/releases/tag/${encodeURIComponent(process.env.LYRELABS_MEDIA_TAG || 'v' + version)}`,
         appId: process.env.LYRELABS_DOCS_APP || 'lyrelabs',
         hasExtension: process.env.LYRELABS_DOCS_EXTENSION !== 'false',
     },

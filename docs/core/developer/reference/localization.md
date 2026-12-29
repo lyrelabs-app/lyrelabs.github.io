@@ -26,7 +26,9 @@ Name dictionaries with standard BCP 47 tags such as `pt-BR.json`, `ar.json`, or 
 }
 ```
 
-A pack can maintain an extra language covering its own tools and the shared platform by listing the locale in `appLocales` inside `lyrelabs.pack.ts` (for example `texlyre/translations/ar.json` covers the shell, IDE, and TeXlyre tools, while Arabic labels for CAD or circuits belong in their owning packs). Combined builds fall back to English for packs lacking that locale, and standalone builds omit locales without a matching catalogue. Translate documentation links by exact label text and privacy notices by plain paragraph text (without Markdown heading prefixes), updating dictionaries whenever privacy copy changes.
+English, German, Arabic and Simplified Chinese use a separate catalogue in each pack. Keep shared labels in the core catalogue and tool labels in the pack that provides the tool.
+
+For a language specific to one app, list its locale in `appLocales` in `lyrelabs.pack.ts`. TeXlyre’s Spanish and Italian catalogues cover the shared interface, IDE and publication tools. Combined builds fall back to English for packs lacking that locale, and standalone builds omit locales without a matching catalogue. Translate documentation links by exact label text and privacy notices by plain paragraph text (without Markdown heading prefixes), updating dictionaries whenever privacy copy changes.
 
 ## Resolve competing translations
 
