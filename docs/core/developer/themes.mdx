@@ -1,0 +1,53 @@
+---
+title: Layouts and palettes
+---
+
+# Layouts and palettes
+
+Users configure workspace layout and colour theme independently under **Settings > General > Appearance**. The active layout controls navigation structure and control spacing, while the active palette supplies semantic colours for surfaces, editors, graphs, and controls.
+
+## Configure an app
+
+In `lyrelabs.app.ts`, set `defaultTheme.layout` to `lyrelabs-desktop`, `lyrelabs-compact`, `lyrelabs-mobile`, or a custom registered layout ID, and set `defaultTheme.palette` to a registered palette ID. Enabling `allowMobileAutoSwitch` exposes the **Automatic** layout option, which evaluates layout media queries in manifest order before falling back to the configured default. Choosing an explicit layout disables automatic breakpoint switching for that account.
+
+The mobile layout activates at 768 CSS pixels or narrower, reusing project and workspace navigation controls with a horizontally scrollable bottom bar and an expanded drawer holding storage and theme switches. Resizing back above the breakpoint restores the user's desktop sidebar state.
+
+## Compare palettes
+
+Ocean dark and Ocean light are the default pair. Each preview uses the installed palette to show the same Explore view. Expand the palette ID to inspect its colour tokens and hexadecimal values.
+
+<PaletteGallery />
+
+## Contribute a theme
+
+Place custom palettes or layouts under `packages/themes/<id>/` in any pack and register the directory in `packages.themes` inside `lyrelabs.pack.ts` using a unique lowercase alphanumeric-and-hyphen ID. `npm run generate` reads `theme.json` and stages stylesheets and slot adapters into the host application.
+
+```json
+{
+    "id": "notebook-light",
+    "displayName": "Notebook light",
+    "version": "1.0.0",
+    "kind": "palette",
+    "base": "light",
+    "accessibility": "none",
+    "tokensCss": "tokens.css",
+    "scopes": ["*"]
+}
+```
+
+Scope palette tokens to their theme attribute so unset variables inherit from the declared `light` or `dark` base:
+
+```css
+:root[data-theme="notebook-light"] {
+    --accent: #075988;
+    --accent-bg: #dbeffa;
+    --ink: #ffffff;
+    --code-function: #075988;
+}
+```
+
+Set `paired` on matching light and dark manifests to wire the sidebar quick toggle between them, and add localized display names to your translation catalogues. Structural layouts set `"kind": "layout"`, list CSS files in `stylesheets` scoped to `:root[data-layout="your-id"]`, optionally declare `autoActivateMedia` and `navigation: "overlay"`, and may supply a `slotAdapters` module exporting a React `Navigation` component implementing `NavigationSlotProps` (see `packages/themes/lyrelabs-mobile/`). After editing a theme, run `npm run generate`, switch layouts while a project is open across both light and dark modes, and confirm visible focus indicators, full keyboard access to every navigation item, and zero horizontal page overflow.
+
+## Follow the system colour scheme
+
+Configure `defaultTheme.system` with a light/dark pair of installed palette IDs (for example `{ light: 'ocean-light', dark: 'ocean-dark' }`) to enable **Automatic** in the colour theme selector, and set `settings['lyrelabs-workspace'].theme` to `'system'` in an account profile to use it on first launch. Automatic mode tracks OS light/dark changes until the user selects a fixed palette, while the sidebar switch toggles between the paired palettes. Builds verify that both declared palettes are installed and match their expected brightness polarity.

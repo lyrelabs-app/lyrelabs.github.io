@@ -1,0 +1,75 @@
+---
+title: "References, formulas, and visual editors"
+---
+
+# References, formulas, and visual editors
+
+Open a bibliography, diagram or manuscript from the project tree to edit it alongside your source. The visual editors save changes to the underlying project files, so collaborators can review the same changes in the source and revision history. Use the bibliography tools to check references before you [compile the manuscript](publishing.mdx), or edit a formula directly from its preview.
+
+## BibTeX editor and bibliography cleaner
+
+Open a `.bib` file in the <UIPath path="BibTeX editor" />. Use <UIPath path="Table view" /> to edit cells or <UIPath path="Source editor" /> to correct braces and quotes at the line in a syntax warning. Set the default view under <UIPath path="Settings > IDE > Viewers > Preview on open" />. Select <UIPath path="Add entry" /> to choose a reference type and fill in its fields. Use `Ctrl+F` to find text or `Ctrl+H` to replace it across entries.
+
+Select <UIPath path="Tidy bibliography" /> to use the saved preset, or open <UIPath path="Bibliography cleaner" /> to review the rules beside the entries. Compare <UIPath path="Original" /> and <UIPath path="Preview" /> to check the changes and their counts. Select <UIPath path="Apply formatting" /> to save the result or <UIPath path="Cancel" /> to keep the original entries.
+
+<Screenshot id="texlyre-bibtex-cleaner" />
+
+| Preset | Changes |
+| --- | --- |
+| <UIPath path="Minimal" /> | Adjusts spacing and escapes special characters. |
+| <UIPath path="Standard" /> | Aligns field values at column 14. |
+| <UIPath path="Strict" /> | Normalizes braces, numbers, months and title case, sorts keys and merges duplicates by DOI, citation or abstract. |
+
+To fill gaps, enable <UIPath path="Look up missing DOIs" /> and confirm the request to send titles and author surnames to Crossref. Check each proposed identifier in the preview. To rename entries, enable <UIPath path="Generate citation keys" /> and enter a JabRef pattern such as `[auth:lower][year][veryshorttitle:lower]`. Open <UIPath path="Review reference changes" /> to check matching citations in the project and resolve ambiguous keys before you save.
+
+## Reference library with OpenAlex and Zotero
+
+Open <UIPath path="Reference library" /> in the BibTeX toolbar to see the available sources in a side panel. Under <UIPath path="Reference source" />, choose <UIPath path="Current file" /> to search local entries or connect to <UIPath path="OpenAlex" /> or <UIPath path="Zotero" />. Both remote sources require a network connection. Select the records you need to append them to the current bibliography.
+
+<Screenshot id="texlyre-reference-library" />
+
+Search OpenAlex by title, keyword or DOI. Open <UIPath path="Filters" /> and use <UIPath path="Find author" /> or <UIPath path="Work type" /> to narrow the results. Set a date range with <UIPath path="From year" /> and <UIPath path="To year" />, or filter by <UIPath path="Minimum citations" />, <UIPath path="Open access" /> and <UIPath path="Has DOI" />. Under <UIPath path="Connection" />, enter a <UIPath path="Contact email" /> for the OpenAlex polite pool or supply an API key.
+
+For Zotero, choose <UIPath path="User" /> or <UIPath path="Group" /> under <UIPath path="Library" /> and enter the numeric <UIPath path="User ID" /> or <UIPath path="Group ID" />. On the Zotero website, open <UIPath path="Settings > Security > Applications" /> to find your user ID and create a private key with library read access. Grant group access for shared libraries. In TeXlyre, open <UIPath path="Connection" /> to save the key in the encrypted secrets of a full account. Under <UIPath path="Groups and collections" />, select <UIPath path="Load groups" /> or <UIPath path="Load collections" /> and filter by <UIPath path="Tag" />.
+
+## Formula editor, MathLive preview, and Symbol pad
+
+Open <UIPath path="Settings > IDE > Languages" /> and choose LaTeX, Typst, Markdown, AsciiDoc or Djot. Set <UIPath path="MathLive preview" /> to <UIPath path="On hover" />, <UIPath path="At the cursor" /> or <UIPath path="Off" />. Select <UIPath path="Edit" /> in a preview to open <UIPath path="Edit formula" />. Enter the expression in the math field or use the on-screen keyboard and adjust <UIPath path="Keyboard sounds" />. Apply the change to replace the expression inside its original delimiters.
+
+In AsciiDoc, write `latexmath:[x^2]` for an inline expression. For a display equation, put `[latexmath]` on its own line and enclose the expression between two lines of `++++`. With `:stem: latexmath` in the document header, you can also use `stem:[x^2]` and `[stem]` blocks. In Djot, write `` $`x^2` `` for inline math or `` $$`x^2` `` for display math.
+
+Enable <UIPath path="Handwritten symbol recognition" /> in the language settings and open <UIPath path="Symbol pad" />. Draw a symbol with a mouse or stylus to see matching commands from the local Detypify model. Select a candidate to insert the command at the cursor. The language toolbar also offers shortcuts for headings, lists, figures, equations and citations.
+
+Press `Ctrl+Shift+I` to format the document. LaTeX uses tex-fmt and Typst uses Typstyle. For AsciiDoc and Djot, adjust the line width, indentation and format-on-save preference in the language settings. The formatters wrap prose and adjust list indentation while preserving code examples. See [Word count and keyboard shortcuts](publishing.mdx#word-count-and-keyboard-shortcuts) for per-section statistics and editor commands.
+
+## Visual diagram and Markdown editors
+
+Open a `.drawio` diagram to edit its shapes and connections on the Draw.io canvas. The editor synchronizes changes to the XML source as you work. If validation fails, switch to the source to correct the XML. Open a `.tikz` file to edit the drawing in the workspace theme.
+
+In either editor, select <UIPath path="SVG" /> or <UIPath path="PNG" /> to save an image beside the source file. For example, `figures/setup.drawio` produces `figures/setup.svg` or `figures/setup.png`. Use the arrow next to the format to change the scale or add a white background. Select <UIPath path="Export" /> in that menu to download a copy to your device.
+
+Open a `.md` file in the <UIPath path="Markdown editor" /> to edit CommonMark and GitHub Flavored Markdown in a rich-text view. Use the toolbar for headings, emphasis, lists, code blocks and quotations, or undo and redo edits. Relative image paths resolve against the project snapshot. The editor preserves YAML and TOML front matter at the start of the file.
+
+## Git synchronization and collaboration
+
+Use Git to exchange committed revisions of a manuscript. For simultaneous edits, [share the project](projects-and-chelys.mdx#share-workspace-files) with the other authors. Before pulling a revision, save the open files and review <UIPath path="History > Changes" />. Select the files to include, choose <UIPath path="Commit selected" />, enter a message and select <UIPath path="Commit" />.
+
+### Connect a repository
+
+1. Select <UIPath path="Git platform" /> in the IDE status bar. In <UIPath path="Connect Git platform" />, choose the platform that hosts the manuscript.
+2. Check <UIPath path="API endpoint" /> and enter the repository path under <UIPath path="Repository" />. For a private installation, use its API address. The host must accept browser requests from the workspace.
+3. Choose a saved <UIPath path="Credential" /> or select <UIPath path="New token or public access" />. Leave the token blank for public read access. To push commits, use a token with write access to the repository.
+4. To reuse the token, select <UIPath path="Save in encrypted secrets" />, enter a credential name and choose the account or laboratory scope. Select <UIPath path="Connect" /> and check the platform branch.
+
+| Host | Platform | Default API endpoint | Repository |
+| --- | --- | --- | --- |
+| GitHub | GitHub | `https://api.github.com` | `owner/repository` |
+| GitLab | GitLab | `https://gitlab.com/api/v4` | `namespace/project` |
+| Gitea | Gitea | `https://gitea.com/api/v1` | `owner/repository` |
+| Codeberg | Forgejo | `https://codeberg.org/api/v1` | `owner/repository` |
+
+### Review incoming changes
+
+For a file project with no local commits, select <UIPath path="Clone" /> and review the incoming files. In an existing repository, choose <UIPath path="Fetch" /> to inspect a separate review branch or <UIPath path="Pull" /> to review a merge. Compare the local and platform revisions before applying the changes.
+
+Select <UIPath path="Push" /> to send committed changes to a new branch or advance an existing branch. If another author has pushed changes, refresh the platform history and review the incoming commits first. A collaborator working in a separate clone can then pull the shared revision and compile it with the same bibliography and project fonts.

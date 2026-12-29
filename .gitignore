@@ -1,0 +1,12 @@
+node_modules/
+/.docusaurus/
+/build/
+/static/downloads/
+/.capture-*/
+/static/media/
+/src/generated/
+/static/compiler/
+/static/runtime/
+
+/.synced-docs*/
+/.sources/

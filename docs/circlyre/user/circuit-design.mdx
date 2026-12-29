@@ -1,0 +1,217 @@
+# Build and analyse circuits
+
+## Edit a circuit
+
+Enable <UIPath path="Electrical circuits and logic" /> in the [project scope](projects-and-chelys.mdx#choose-the-project-scope) and keep <UIPath path="Plugins > Environments" /> active to edit schematics interactively (importing SPICE netlists directly from <UIPath path="Flows > Import > Import SPICE" /> still works when Environments is disabled). Open <UIPath path="Environments > Circuits" /> and choose <UIPath path="New circuit" /> or <UIPath path="Open circuit" />, or click <UIPath path="Circuit editor" /> from an empty Explore workspace. To inspect an example circuit, open <UIPath path="Example projects > Modelica constraints and circuits" />, select the <UIPath path="Charging" /> Flow, and click <UIPath path="Circuit editor" />.
+
+<Screenshot id="circuit-editor" />
+<Walkthrough id="circuit-editor" />
+
+On narrow screens, use **Components**, **Circuit diagram**, and **Inspector** above the canvas to switch panels. The workspace header contains **Undo**, **Redo**, and **Open in Flows**. Select a component to rotate or delete it from the diagram toolbar.
+
+Select a component and press **Ctrl+C** or **Ctrl+X** to copy or cut it. **Ctrl+V** places the component in a free position. Reconnect its terminals before running the circuit. **Delete** removes a selected component or wire. Use **Ctrl+Z** to undo and **Ctrl+Shift+Z** to redo. On macOS, use **Command** in place of **Ctrl**.
+
+1. Drag parts onto the grid or insert them from the palette (selecting any part opens its parameters, <UIPath path="Library > Logic gates" /> adds gates by name, and <UIPath path="Components" /> locates placed parts).
+2. Connect round electrical terminals to share a potential (always including an electrical ground on the return path), and connect square signal ports for control inputs such as switch pulses.
+3. Click any wire and select <UIPath path="Delete selection" /> to disconnect it, or click empty grid space to edit simulation settings.
+4. Select <UIPath path="Run" />, then play or scrub the timeline to read aligned traces (in the charging circuit, capacitor voltage rises while resistor current decays).
+5. Switch to <UIPath path="Flow" /> to view the block representation, choose <UIPath path="Save flow" /> and <UIPath path="Open in Flows" /> for graph editing, or click <UIPath path="Open in Explore" /> on the timeline to inspect traces in Explore.
+
+To synchronize a circuit with an interactive environment, open the environment under <UIPath path="Scenes and protocols" /> and switch to <UIPath path="Circuits" />. Saving or importing attaches the circuit automatically when none is linked yet, or you can link an existing circuit with <UIPath path="Attach to timeline" /> and save the environment. After running, each environment step aligns with a simulation sample (inspect exact simulation seconds inside the circuit editor), and <UIPath path="Detach from timeline" /> unlinks tracks while keeping the Flow intact.
+
+### Divide a clock signal
+
+Open <UIPath path="Example projects > Modelica constraints and circuits > clock-divider" />, launch <UIPath path="Circuit editor" />, and run the simulation. Each T flip-flop toggles on a rising clock edge, dividing the 16 Hz input down to 8 Hz and then 4 Hz on the two probes. To place a flip-flop in another schematic, select <UIPath path="Library > Logic gates > Flip-flop" />, choose D, T, or JK in the inspector, wire unused inputs to a zero constant, and choose a time step fine enough to sample both high and low clock states.
+
+### Edit a schematic in the IDE
+
+With **Everything editors** enabled, select <UIPath path="Open in IDE" /> to open the circuit in the schematic editor. Change a resistor value from `1k` to `4k7`, save the file and return to Circuits. Check the new resistance of 4,700 Ω in **Inspector** and run the circuit before choosing **Save flow**. To resume after closing the environment, select <UIPath path="Open in IDE > Apply saved IDE file" />.
+
+The schematic uses the same component identities and connections as the Flow. You can move parts, connect pins and add supported components. Configure simulation models and signal processing blocks in Circuits. A board layout remains in the IDE file and cannot supply a simulation model on its own.
+
+Use <UIPath path="Open in IDE > Import design file" /> for a local `.circuits` project. For SPICE, LTspice, CircuitJS and KiCad sources, use **Import** to load the simulation settings first. For a solver script without editable schematic blocks, **Open in IDE** opens the Flow JSON.
+
+### Choose a PCB component
+
+With **Everything editors** enabled, select a resistor, capacitor, inductor, diode or transistor on the circuit diagram. Choose **PCB component** in the Component inspector. For example, switch a resistor from 0603 to axial to use a through-hole footprint. The resistance and Flow connections stay the same.
+
+Select the electrical parameters separately under **Settings**. Selecting an LED changes the schematic symbol and footprint. The simulator still uses the diode model. Check the pin assignment, polarity, clearances and routing in the IDE after changing a package.
+
+### Match a board to a schematic
+
+Open a circuit with component references such as `R1` and `C1`. Choose <UIPath path="Open in IDE > Import design file" /> and select its KiCad `.kicad_pcb` file. Check the references, pad numbers and connected groups if the import reports a mismatch. Keep the original KiCad project for tools and features specific to that format.
+
+In the IDE, place the footprints and route the board. Save the native project and return to Circuits. A value change on a linked resistor updates the simulation block. If the schematic and board assign different new values, resolve the difference in the IDE first.
+
+The schematic determines electrical connections. The native project retains the board outline, footprint positions and routes. Check the routing after changing any connections, especially when splitting a net or removing a part.
+
+### Open a schematic
+
+Select <UIPath path="Environments > Circuits > Import" /> (or expand its dropdown for <UIPath path="Import SPICE" />) to preview component counts and simulation parameters before adding a Flow, or import via <UIPath path="Flows > Import" /> and click <UIPath path="Circuit editor" /> beside the Flow picker.
+
+<Screenshot id="circuit-formats" />
+
+To keep the source file on disk directly, select <UIPath path="Import > Link Flow source from disk" /> in a supported browser and refresh later edits with <UIPath path="Import > Reopen linked source" />, always [reviewing the translated Flow](circuit-simulation.mdx#link-a-model-file-or-import-a-copy) before running.
+
+| Source | File extensions | Imported elements |
+| --- | --- | --- |
+| SPICE | `.cir`, `.sp`, `.spi`, `.spice`, `.net` | Passives, source and winding resistances, independent and controlled sources, diode, BJT, MOSFET, and BSIM models, parameters, subcircuits, libraries, and control scripts |
+| LTspice | `.asc` | Standard symbols, coupled inductors, bundled `.asy` cells, hierarchical sheets, wires, and net labels |
+| CircuitJS | `.circuitjs`, `.falstad`, `.txt` | Analogue sources, passives, transformers, diodes, BJTs, MOSFETs, meters, switches, gates, D/T/JK flip-flops, registers, binary counters, and mixed-signal paths |
+| KiCad | `.kicad_sch`, `.net` | Embedded symbols, hierarchical sheets, vector and group buses, bus aliases, simulation pin maps, and exported netlists |
+
+Bundle schematics that reference external models or subcircuits into a ZIP preserving relative paths (for instance `filter.cir` at the root with `.include models/diode.lib` inside `models/`). When multiple candidate entry files exist or the entry is in a subfolder, add a root `circuit.json` such as `{"entry":"design/main.asc"}`. For LTspice hierarchical blocks, keep matching `.asy` and `.asc` basenames, align symbol pin names with child I/O labels, and give every instance a unique name. Transformer windings use standard coupling directives like `K1 Lpri Lsec 0.98` (check winding dots before comparing polarities, and inspect the expanded circuit on the <UIPath path="SPICE simulation" /> block). KiCad vector buses such as `DATA[0..3]` resolve to `DATA0` through `DATA3`, and group buses such as `USB{DP DM}` resolve to `USB.DP` and `USB.DM`, with net labels determining electrical connectivity.
+
+CircuitJS switches preserve their initial state, voltage sensors read open contacts without drawing current, ungrounded independent islands default to the negative terminal of their first voltage source, transformers preserve dot polarity and saved currents, and MOSFETs include a 100 MΩ off-state drain-source resistor. Linear and logarithmic CircuitJS frequency sweeps translate into numerical blocks over the ascending segment, and counters or registers need time steps short enough to resolve both clock phases (D and T flip-flops trigger on rising edges, JK on falling edges).
+
+Current-controlled sources (`F`, `H`) and switches (`W`) reference a voltage source in the sensed branch (insert a 0 V source in series to measure branch current without disturbing voltage), while voltage-controlled switches (`S`) bind two control nodes with threshold and hysteresis model parameters. Level 1–3 MOSFETs list drain, gate, source, and bulk in order (such as `M1 d g s b nch W=20u L=2u`), also available interactively as <UIPath path="N-channel MOSFET with bulk" /> or <UIPath path="P-channel MOSFET with bulk" /> under <UIPath path="Library > Electrical" /> with editable `GAMMA` and `PHI`. Drive transients with time-varying sources (`PULSE`, `SIN`, `EXP`, `SFFM`), set initial node voltages with `.ic V(out)=2`, or ramp LTspice supplies over 20 µs using `.tran 1m startup`.
+
+A single SPICE file may declare multiple analyses. LyreLabs opens the first Flow and saves the rest beside it under <UIPath path="Open circuit" />, sharing one source copy or disk link across all generated Flows.
+
+| Analysis | Example directive | Output to inspect |
+| --- | --- | --- |
+| Operating point | `.op` | DC node voltages and branch currents (capacitors open, inductors shorted) |
+| Transient | `.tran 10u 1m` | Time-domain response from the DC operating point (append `UIC` to start from component initial values) |
+| DC sweep | `.dc V1 0 5 .1` | Bias sweep over a voltage source, current source, or resistor |
+| Nested DC sweep | `.dc V1 0 3 .25 Rload 500 1500 500` | Multi-parameter bias sweep displaying both swept settings per sample |
+| AC sweep | `.ac dec 10 1 100k` | Small-signal magnitude, dB gain, and phase around DC bias for sources declaring `AC` magnitude/phase |
+| Transfer function | `.tf v(out) V1` | Small-signal DC gain plus input and output impedance |
+| Noise | `.noise v(out) V1 dec 3 10 1k` | Input-referred, output, and integrated noise across frequency |
+| Sensitivity | `.sens v(out)` | Partial derivative of output voltage with respect to component values |
+| Poles and zeros | `.pz in 0 out 0 vol pz` | Real and imaginary parts of transfer poles and zeros |
+| Harmonics | `.four 1k v(out)` | Harmonic magnitudes relative to the fundamental (pair with a transient spanning at least one period) |
+
+In AC sweeps, `dec` sets points per decade, `oct` sets points per octave, and `lin` sets total linearly spaced points, while `.save V(out)` or `.print ac V(out)` narrows stored traces. In SpicePy RLC networks, `.plot v(R1)` reads branch voltage across `R1` unless a node shares that name (avoid duplicate component and node names), and `.tf v(C1) v(V1) v(R1) v(V1)` outputs paired transfer functions `transfer_1` and `transfer_2`.
+
+In ngspice `.control` blocks, call `run` or invoke `op`, `tran`, `ac`, and `dc` directly, placing `save` before analysis commands and `plot` or `print` afterward. Scalar loops and conditionals (`let`, `set`, `if`, `foreach`, `repeat`, `while`, `dowhile`) with statically known values expand into separate editable Flows (up to 16 combined analysis and parameter steps):
+
+```spice
+* Divider with two supplies and three loads
+.param load=1k
+V1 in 0 2
+R1 in out 500
+R2 out 0 {load}
+.op
+.control
+foreach r 500 1k 2k
+  alterparam load = $r
+  reset
+  foreach supply 2 3
+    alter V1 $supply
+    run
+    print v(out)
+  end
+end
+.endc
+.end
+```
+
+Similarly, `.step param load list 1k 2k`, `.step oct param load 1k 8k 1`, `.step dec`, `.temp 25 75`, and `.step temp 25 75 50` expand up to 16 Flows named by analysis and swept value. Nominal component temperature defaults to 27 °C and can be adjusted with `.options tnom=25`, global operating temperature with `.temp 75`, and device overrides with `TEMP`, `DTEMP`, `TC1`, and `TC2` (for example `R1 out 0 1k TC1=1m` evaluates to 1 kΩ at 25 °C and 1.05 kΩ at 75 °C).
+
+### Compare gain and noise
+
+Save and import `divider.cir` below to generate two transfer-function Flows and two noise Flows across load values of 1 kΩ and 2 kΩ:
+
+```spice
+* Divider gain and equivalent input noise
+.param base=1k load=100 scaled={2*base}
+V1 in 0 dc 1 ac 1
+R1 in out {scaled}
+R2 out 0 {load}
+.step param load list {base} {2*base}
+.tf v(out) V1
+.noise v(out) V1 dec 3 10 1k
+.end
+```
+
+Running both **TF** Flows shows DC gain climbing from one third to one half as load resistance doubles, while running both **NOISE** Flows shows a matching increase in `onoise_spectrum` at every frequency point.
+
+### Use a recorded waveform
+
+Drive piecewise-linear sources from tabular files inside the circuit ZIP using paths relative to the netlist, such as `V1 in 0 PWL FILE="wave/drive.csv"`, with two comma- or space-separated columns and strictly non-negative ascending timestamps:
+
+```csv
+Time (ms),Voltage (V)
+0,0
+1,2
+2,0
+```
+
+Tables up to 128 points open as editable lookup blocks, while SPICE netlists and LTspice schematics accept recordings up to 10,000 points inside a <UIPath path="SPICE simulation" /> block. Shared control scripts can also be included in the ZIP and invoked with `source scripts/bias.cmd` inside `.control`, re-importing the ZIP after external edits.
+
+### Change a circuit in response to a measurement
+
+Netlists using BSIM devices or measurement-driven control scripts open inside a <UIPath path="SPICE simulation" /> block (or add one directly via <UIPath path="Flows > Search tools > SPICE simulation" /> and edit <UIPath path="SPICE netlist" />). In `bias.cir` below, the first `.op` produces 1 V, triggering `alter R2 = 3000` and a second `.op` that lifts `v(out)` to 1.5 V and `gain` to 0.75 (raising `V1` to 4 V leaves `v(out)` at 2 V so the branch stays untaken and `gain` reads 0.5):
+
+```spice
+* Divider with a switched load
+V1 in 0 2
+R1 in out 1k
+R2 out 0 1k
+.control
+op
+if v(out) < 1.25
+  alter R2 = 3000
+  op
+end
+let gain = v(out) / v(in)
+print gain
+.endc
+.end
+```
+
+Wire <UIPath path="Series" /> into downstream signal blocks or inspect printed values on <UIPath path="Log" />. Each script executes inside a single sandboxed ngspice session with no host filesystem or shell access, supporting `setplot`, `.save`, `quit 0` (success), nonzero `quit 1` (error), `let`/`compose` vector calculations, sorted `TABLE` sources, continuous-phase `sine` VCOs (`cntl_array`/`freq_array`), and full raw-file export via <UIPath path="Archive" /> when vector lengths differ from the active plot. Transient waveforms exceeding 10,000 samples preserve endpoints and per-bucket min/max envelopes on <UIPath path="Series" />, while `meas` or `write trace.raw all` captures full resolution.
+
+### Adjust a load from a harmonic measurement
+
+Control scripts can also act on `fourier` measurements after a transient run. In the sine divider below, the 1 kHz fundamental starts at 0.5 V, triggers `alter R2=2k`, and re-simulates to reach roughly 0.667 V against the 1 V input:
+
+```spice
+* Sine wave divider
+V1 in 0 0 sin(0 1 1000)
+R1 in out 1k
+R2 out 0 1k
+.tran 10u 10m
+.control
+run
+fourier 1k v(out)
+if fourier11[1][1] < .6
+  alter R2=2k
+  run
+end
+fourier 1k v(out) v(in)
+.endc
+.end
+```
+
+### Save and reuse simulation results
+
+Scripts can write ASCII tables, raw plots, and text summaries inside the run's clean scratch folder using `wrdata`, `write`, `>`, and `>>`, and reload earlier plots in the same run with `load`:
+
+```spice
+* Save the sweep and read it back after changing the circuit
+V1 in 0 1
+R1 in out 1k
+R2 out 0 2k
+.control
+set wr_vecnames
+set wr_singlescale
+dc V1 0 3 1
+wrdata Tables/Transfer.dat v(in) v(out)
+set filetype=ascii
+write bias.raw all
+echo results > report.txt
+print v(out) >> report.txt
+alter R2 = 1000
+op
+load bias.raw
+let gain = v(out)[3] / v(in)[3]
+.endc
+.end
+```
+
+Download `spice-results.zip` from the **Archive** output to inspect `Tables/Transfer.dat`, `report.txt`, and `bias.raw` alongside the computed `gain` trace.
+
+## Inspect a model or circuit
+
+Attach a netlist or Modelica file in Project Chat to preview proposed blocks, wiring, and import notes before confirming an import (or import directly from Flows to keep a read-only disk link). For Modelica simulation blocks, Chat can preview translation with custom array sizes or parameter overrides without altering the saved block. With Environments and electrical circuits enabled in project scope, Chat can also build schematics, check wiring, adjust component values, and attach saved circuit simulations to an environment timeline for inspection in <UIPath path="Environments > Circuits" />.

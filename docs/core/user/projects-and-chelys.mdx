@@ -1,0 +1,136 @@
+---
+title: "Projects, storage and Chelys"
+sidebar_position: 3
+---
+
+# Projects, storage and Chelys
+
+Every project groups its own datasets, saved sessions, Flows, interactive environments, code repositories, and model bindings. Switching projects updates both the visible resources and the actions available inside Project Chat.
+
+## Manage projects
+
+From the Projects dashboard you can create an empty project, import a project archive, open a shared remote project, or clone an entry from the example catalogue. Tags, favourites, and filters keep larger workspaces organized, while project properties define the project's identity and enabled tool scopes.
+
+<Screenshot id="projects-dashboard" />
+
+### Choose the project scope
+
+Open <UIPath path="Edit project details > Scope" /> next to the project title to choose which tools appear in pickers and menus. Select a broad field for general tooling, a specific task, or a narrower research collection, combine multiple selections if your study spans domains, and select <UIPath path="Apply" />.
+
+<Screenshot id="project-scope" />
+<Walkthrough id="project-scope" />
+
+For instance, an aerodynamics study can combine <UIPath path="Experimental protocols" /> with <UIPath path="Gas dynamics" />. To show or hide a single block or importer while keeping the overall scope intact, expand <UIPath path="Resource visibility exceptions" />, search by name, and select <UIPath path="Always show" />, <UIPath path="Hide" />, or <UIPath path="Use scope" />. Adjusting scope filters the controls offered for new work and keeps existing Flows and their execution settings intact.
+
+### Back up or transfer a project
+
+1. Open the project you want to back up or move.
+2. Open the project download menu in the top header.
+3. Choose an archive option and save the resulting ZIP file.
+4. Import that ZIP from the Projects dashboard in the destination workspace.
+
+<Screenshot id="project-export" />
+<Walkthrough id="manage-project-archive" />
+
+Choose <UIPath path="Download with device references" /> to keep large local files outside the ZIP archive, back up those source files separately, and re-grant browser file access if prompted after importing on another machine.
+
+### Share a live page
+
+Use a page broadcast to show a collaborator how you work. For example, run Robot chess in Explore while a colleague watches the board from Sessions. They can follow the moves and keep their own session list open.
+
+The badge on **Share project** counts live feeds from other collaborators. Hover over the button to see who is sharing and which sources are available. **Project call** in Chat shows the same count. A private broadcast shared only by link does not appear in the list.
+
+1. Open the page you want to show. Check the visible names, results and images for private information.
+2. Choose <UIPath path="Share project > Live broadcasts" />. Check the page name and leave **Share with project collaborators** selected to list the feed in the project.
+3. Choose **WebRTC** for a direct media connection or **WebSocket** for a relay. Select **Share current page** and check the preview.
+4. On the other device, open the same project and choose <UIPath path="Share project > Live broadcasts" />. Find the presenter and page, then select **Watch live**.
+5. Choose **Gallery** to compare feeds or **Floating window** to keep working. Select **Stop watching** on a view to close it.
+
+<Walkthrough id="share-page" />
+
+#### What viewers receive
+
+LyreLabs draws the visible workspace page into a silent video. It includes supported text, images, charts, video frames and 3D canvases. Scrolling or switching tabs within the page changes the picture. Switching to another workspace page ends the broadcast.
+
+The project header, sidebar and separate dialogs stay outside the picture. Embedded frames, editable text and some controls can appear blank. Check the preview before sharing sensitive material. Text drawn inside a chart, image or video can still be legible.
+
+For sound, a camera angle or an entire browser tab, [share a live input](explore-and-sessions.mdx#share-a-live-input). For a meeting with an invitation, [start a project call](chat-and-walkthroughs.mdx#start-or-join-a-project-call). Chat and the IDE have their own collaboration tools.
+
+#### Access and concurrent work
+
+**Copy broadcast link** lets anyone with the link watch that feed until you stop it. Clear **Share with project collaborators** before starting to distribute the link yourself. Keep the project link private when someone only needs to watch.
+
+Each person chooses which feeds to open. A viewer can change the layout and playback quality locally. Watching grants no remote control, file access or editing rights. Collaborators who already have project access can still edit shared work independently. Those edits follow the usual document, file and revision rules.
+
+#### Slow connections and interruptions
+
+The project lists available broadcasts through presence updates. Each viewer connects separately for media, so additional viewers use more of the presenter's upload capacity. WebRTC adapts to network conditions. WebSocket sends encrypted media through the configured server, which needs enough capacity for all viewers.
+
+Leave **Stream quality** on **Automatic** to start. Try **Compact** on a slow connection, or close unused views. Quality settings specify upper limits. When capture or delivery falls behind, the picture can lose detail or skip frames to stay near the live action.
+
+During a brief interruption, keep the view open while LyreLabs retries. Playback resumes at the live position. If the presenter restarted sharing, reopen **Live broadcasts** and choose the new feed. A Flow that reports a disconnected input needs that source reconnected in **Manage sources**. For playback later, record the session in Explore.
+
+#### Stop sharing or watching
+
+**Stop watching all** closes incoming views and keeps your own broadcasts running. An input added separately through **Manage sources** stays connected until you remove that input. Use **Stop broadcasting** to end one outgoing feed for everyone. **Close all broadcasts** ends your outgoing feeds and closes your incoming views.
+
+### Share workspace files
+
+Open <UIPath path="Share project > Copy project link" /> in the project header to invite collaborators, or choose **Show QR code** to open the link on a phone or tablet. The link opens the active page and allows anyone who joins to read [shared chat messages](chat-and-walkthroughs.mdx#talk-with-collaborators) and [edit linked documents](ide-and-tasks.mdx#edit-shared-files). To mirror your current IDE layout, check **Include open file names, pane layout and cursor positions** before copying. Review all open and inactive tab names first, since recipients need access to those files to restore the layout.
+
+1. Inspect every saved file project, including closed ones, to verify no private files are included.
+2. Under <UIPath path="Share project > Saved workspace files" />, select a transfer route: direct peer transfer over the project room, or encrypted project storage when all collaborators share the same storage service and project key.
+3. Enable <UIPath path="Share all saved file projects until this workspace closes" /> so the offer refreshes whenever you save a revision.
+4. On the receiving side, choose **Review files** from the notification (or reopen <UIPath path="Share project > Saved workspace files" />) to check project names, sizes, and revision status.
+5. Select **Receive** on a single project or **Receive missing projects** for a batch. When updating an existing local project, save drafts first and confirm <UIPath path="Replace saved files…" />. Replacement removes transferable files absent from the incoming revision while leaving hidden, temporary, and linked files untouched.
+
+Received projects enable **Automatically update received files** by default, applying newer revisions automatically only while your local copy still matches the last received revision. Disable automatic updates to review every incoming change manually, and save or close local drafts before replacing files. To push edits back to the sender, enable **Share saved changes to received file projects** in the transfer review while keeping your other local projects private, and toggle **Receive new file projects automatically** independently for the current offer.
+
+Transfers support **Pause**, **Resume**, and **Cancel transfer**. After a reload or drop, LyreLabs verifies already-staged chunks in browser storage and requests only missing parts from peers offering the same revision. Configure matching collaboration providers on every device under <UIPath path="Settings > Connectivity > Collaboration" /> and reopen the workspace after switching. **WebRTC** requires a shared signaling server list (also used by Chelys) with configurable peer limits and ICE timeouts, while **WebSocket** uses a shared **Yjs WebSocket server** for live edits and offers alongside shared encrypted storage for saved files.
+
+<Screenshot id="project-sharing" />
+
+To distribute saved Flows separately from file projects, select **Share saved collection** in **Share project** so recipients can download and import the JSON in **Flows**, and click **Update shared copy** to publish newer snapshots while transferring referenced media separately. File transfers include binary files and empty directories and skip hidden paths, temporary files, editor backups, and `node_modules`. Drafts, prior revisions, and device file permissions remain local to the originating device.
+
+### Share datasets and session media
+
+1. Open <UIPath path="Share project > Saved workspace files > Explore tabs, datasets and session media" /> and select **Choose resources**.
+2. Select open Explore tabs, datasets, recordings, or saved reviews and click **Share selected**. Linked reviews include their original files and native dataset folders include every file inside the folder, so check for private content first.
+3. On the receiving device, select **Review resources**, inspect transfer sizes, and choose **Download** next to each item you want. Datasets and sessions always download only on explicit user confirmation.
+
+Shared Explore tabs preserve sources, annotations, and viewer layout, creating a saved session and opening a new tab when Explore is active. Downloads use the same pause, resume, and integrity verification as file transfers, and existing local datasets or sessions with matching IDs remain preserved. Direct WebRTC transfers stream data on demand, whereas encrypted storage uploads snapshots immediately upon sharing. Selecting **Stop sharing resources** withdraws the offer while keeping completed recipient copies and remote uploads intact. Keep linked files reachable until downloads finish. Recipients receive independent browser copies bound to their own device permissions.
+
+### Share a Chelys service
+
+1. Start the target service inside Chelys using a dedicated WebRTC room or a WebSocket URL reachable by your collaborators.
+2. Open <UIPath path="Share project > Share services with collaborators" /> and check the service, sharing only endpoints authorized for everyone in the project.
+3. On the receiving device, inspect the service name, owner, and host in the notification, then select **Use** to accept or **Reject** to dismiss. You can revisit decisions anytime under <UIPath path="Share project" />.
+4. Select the shared service (labeled with the collaborator's name) in the standard language server, compiler, storage, chat, or task pickers.
+
+Clearing the checkbox withdraws the shared service, and recipients can click **Stop using** to disconnect. Any endpoint or configuration change requires fresh approval on receiving devices. Sharing a storage service keeps encryption key control under **Encrypted project storage**.
+
+## Choose a storage destination
+
+| Destination | Typical use | Practical considerations |
+| --- | --- | --- |
+| Browser storage | Everyday local review and development | Bound to the current browser profile and quota |
+| Device storage | Large datasets and existing local directories | Requires browser File System Access support and user permission |
+| Remote storage | Multi-device synchronization and shared projects | Requires a connected storage service and valid credentials |
+
+Monitor browser storage consumption in the sidebar and choose the appropriate destination when saving inside Datasets, Sessions, or the IDE. Refresh connected remote collections before overwriting shared files and resolve reported conflicts before continuing.
+
+<Screenshot id="storage-settings" />
+
+## Connect Chelys
+
+Connect Chelys whenever you want remote storage or native tasks, language servers, and document compilers on another machine. Browser-based runtimes run locally inside the workspace on their own.
+
+1. Open <UIPath path="Settings > Connectivity > Chelys connection" external />.
+2. Verify <UIPath path="Signaling servers (WebRTC)" />. For custom servers, enter comma-separated WebSocket URLs and choose <UIPath path="Save signaling servers" />.
+3. Under <UIPath path="Pair account" />, enter your account password, use your browser passkey or enter a key under <UIPath path="Temporary PRF (optional)" />, and select <UIPath path="Connect Chelys" />.
+4. Confirm that <UIPath path="Account paired" /> appears. If a sync session drops later, select <UIPath path="Reconnect account" />.
+
+<Screenshot id="chelys-settings" />
+<Walkthrough id="connect-chelys" />
+
+Once paired, start the required service inside Chelys and choose it in your [task runner](ide-and-tasks.mdx#execute-a-script), [Flow](publishing.mdx#compile-in-a-flow), or [document compiler](publishing.mdx#connect-a-typesetter).

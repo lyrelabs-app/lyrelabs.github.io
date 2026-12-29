@@ -1,0 +1,90 @@
+# Publication and authoring benchmarks
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>39</strong><span>Entries in the combined bibliography</span></div>
+  <div className="benchmark-stat"><strong>2.91 ms</strong><span>Median Lezer parse time for all five bibliographies</span></div>
+  <div className="benchmark-stat"><strong>275.7 ms</strong><span>Median WebAssembly conversion time for the Springer Nature article</span></div>
+  <div className="benchmark-stat"><strong>120 ms</strong><span>Native TeX Live pdflatex baseline (ArXiv)</span></div>
+</div>
+
+The benchmark converts the AsciiDoc and Djot starters, a Quarto report and five LaTeX documents to HTML. Node.js runs the same Pandoc WebAssembly package as the browser. The Springer Nature article takes 275.7 ms at the median after warm-up. Native Pandoc takes 86.0 ms for the same file. See [PDF documents](./viewer-results/documents.mdx) for the separate Chromium viewer tests.
+
+<PlotlyChart
+  title="Pandoc conversion time by document"
+  caption="The bars show median HTML conversion times across nine runs. The first WebAssembly call takes 91 ms and precedes the timed runs."
+  height={360}
+  data={[{"type":"bar","name":"LyreLabs Pandoc WASM (warm, ms)","x":["AsciiDoc starter","Djot starter","TeXlyre Quarto","TeXlyre ArXiv","ArXiv 2020","Tufte Handout","IEEE Conference","Springer Nature"],"y":[10.5,40.6,50.3,23.8,85.7,158.4,157.1,275.7],"marker":{"color":"#087d72"}},{"type":"bar","name":"Native local Pandoc (ms)","x":["AsciiDoc starter","Djot starter","TeXlyre Quarto","TeXlyre ArXiv","ArXiv 2020","Tufte Handout","IEEE Conference","Springer Nature"],"y":[null,null,25.4,25.5,45.5,55,75.1,86],"marker":{"color":"#3b82f6"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Academic template document","tickangle":-18},"yaxis":{"title":"Median conversion time (ms)"}}}
+/>
+
+## HTML conversion with Pandoc
+
+Each input comes from the main source file in a bundled project. The benchmark runs two warm-up conversions per file before it records nine samples. WebAssembly reuses one instance, while each native conversion starts a new process. The table marks unavailable native readers with `n/a`. The times cover conversion to HTML and exclude browser layout, Asciidoctor.js rendering and PDF typesetting.
+
+| Template | Input format | Source bytes | Pandoc WASM median (ms) | Pandoc WASM p95 (ms) | Native Pandoc median (ms) | WASM / Native ratio |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| AsciiDoc starter | asciidoc | 280 | 10.5 | 47.3 | n/a | n/a |
+| Djot starter | djot | 232 | 40.6 | 77.1 | n/a | n/a |
+| TeXlyre Quarto | markdown | 835 | 50.3 | 88.7 | 25.4 | 1.98× |
+| TeXlyre ArXiv | latex | 1040 | 23.8 | 26.1 | 25.5 | 0.93× |
+| ArXiv 2020 | latex | 6874 | 85.7 | 141.7 | 45.5 | 1.88× |
+| Tufte Handout | latex | 11689 | 158.4 | 189.3 | 55.0 | 2.88× |
+| IEEE Conference | latex | 16374 | 157.1 | 216.6 | 75.1 | 2.09× |
+| Springer Nature | latex | 34065 | 275.7 | 324.0 | 86.0 | 3.20× |
+
+## Native TeX Live compilation baseline
+
+The native PDF test extracts each LaTeX project into a temporary directory. It runs `pdflatex` once to prepare the project files and then times individual passes in non-interactive mode. Each pass includes process startup and file access. The source size refers to the main file in the archive.
+
+| Template project | Main source bytes | Native pdflatex median (ms) | Native pdflatex p95 (ms) |
+| --- | ---: | ---: | ---: |
+| TeXlyre ArXiv | 1040 | 120.0 | 122.5 |
+| TeXlyre IEEE | 1108 | 118.2 | 121.5 |
+| TeXlyre Beamer | 987 | 634.4 | 650.9 |
+
+## Bibliography parsing and formatting
+
+The sample includes BibTeX files from IEEE, arXiv, Tufte Handout, Rover CV and Springer Nature projects. The benchmark measures Lezer parsing and field alignment with `bib-editor` separately. Each test uses three warm-up runs and 15 timed runs. When Python has `bibtexparser` installed, the benchmark checks each entry count against the Python result before it reports the timings.
+
+<PlotlyChart
+  title="BibTeX parsing and formatting time by bibliography"
+  caption="Each bar shows the median of 15 runs. The combined file contains entries from all five templates."
+  height={350}
+  data={[{"type":"bar","name":"LyreLabs Lezer parse (ms)","x":["Charged IEEE","ArXiv 2020","Tufte Handout","Rover CV","Springer Nature","Combined (5 templates)"],"y":[0.32,0.14,0.37,1.02,1.01,2.91],"marker":{"color":"#087d72"}},{"type":"bar","name":"LyreLabs bib-editor tidy (ms)","x":["Charged IEEE","ArXiv 2020","Tufte Handout","Rover CV","Springer Nature","Combined (5 templates)"],"y":[0.32,0.27,0.55,0.9,1.25,2.49],"marker":{"color":"#d97706"}},{"type":"bar","name":"Native Python bibtexparser (ms)","x":["Charged IEEE","ArXiv 2020","Tufte Handout","Rover CV","Springer Nature","Combined (5 templates)"],"y":[11.52,14.2,23,60.07,59.02,139.15],"marker":{"color":"#3b82f6"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Template bibliography corpus","tickangle":-18},"yaxis":{"title":"Median latency (ms)"}}}
+/>
+
+| Template corpus | Entries | Bytes | LyreLabs Lezer parse (ms) | LyreLabs bib-editor tidy (ms) | Native Python bibtexparser (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Charged IEEE | 2 | 573 | 0.32 | 0.32 | 11.52 |
+| ArXiv 2020 | 3 | 1034 | 0.14 | 0.27 | 14.20 |
+| Tufte Handout | 7 | 1400 | 0.37 | 0.55 | 23.00 |
+| Rover CV | 14 | 3886 | 1.02 | 0.90 | 60.07 |
+| Springer Nature | 13 | 4959 | 1.01 | 1.25 | 59.02 |
+| Combined (5 templates) | 39 | 11854 | 2.91 | 2.49 | 139.15 |
+
+## Linked reports and formula conversion
+
+The report test creates a linked project with ten PNG charts and ten Markdown tables. It checks that the source retains `{{chart:N}}` and `{{table:N}}` references until compilation. The formula test converts LaTeX to Typst with `tex2typst` and checks each result for the expected token. A second conversion with `typst2tex` must produce a nonempty LaTeX expression.
+
+| Invariant check | Measured result |
+| --- | --- |
+| 10-figure LaTeX source bundle generation | 0.207 ms median |
+| 10-figure Typst source bundle generation | 0.267 ms median |
+| 21-file linked IDE snapshot + compile-time token expansion | 2.905 ms median |
+| Formula token and return conversion checks | 6 / 6 reference equations verified |
+
+## Environment and reproduction
+
+Run `npm run compile` in the TeXlyre directory, then run `npm run docs:benchmarks -- --report=publication` to regenerate this page. The script uses the installed TeXlyre dependencies and the projects from the generated workspace. For local comparisons, install Pandoc, pdfLaTeX and the Python package `bibtexparser` in the current environment.
+
+| Component | Version or value |
+| --- | --- |
+| Node.js runtime | v24.13.1 |
+| Operating system | linux x64 |
+| Processor | 11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz |
+| Pandoc | 3.14 |
+| pandoc-wasm | 1.2.0 |
+| Native Pandoc | pandoc 2.2.3.2 |
+| Native Python bibtexparser | v1.4.1 |
+| Native TeX Live | pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) |

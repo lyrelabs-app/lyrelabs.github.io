@@ -1,0 +1,229 @@
+# Robot descriptions
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>55</strong><span>Matched previews</span></div>
+  <div className="benchmark-stat"><strong>2</strong><span>Formats checked</span></div>
+  <div className="benchmark-stat"><strong>108</strong><span>Pinned input files</span></div>
+  <div className="benchmark-stat"><strong>18.8%</strong><span>Public survey opened (3/16)</span></div>
+</div>
+
+All 55 reference previews across 2 formats matched their independent reference readers. Input sizes include companion files. See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
+
+<PlotlyChart
+  title="Robot descriptions: verified previews by format"
+  caption="55 previews matched independent reference readers across 2 formats."
+  height={320}
+  data={[{"type":"bar","name":"Matched previews","x":["URDF","MJCF"],"y":[51,4],"marker":{"color":"#087d72"}}]}
+  layout={{"yaxis":{"title":"Matched previews"},"xaxis":{"tickangle":0}}}
+/>
+
+## Robot descriptions
+
+The URDF and MJCF checks compare links, joints, visual shapes and mesh references, with dimensions and translations rounded to six decimal places. They evaluate forward kinematics and open each scene with its companion files. The MJCF references cover hinge and slide joints, inherited joint defaults and capsule dimensions. These checks evaluate rigid poses without running a dynamics simulation.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [aliengo.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/aliengo.urdf) | URDF | 392,121 | 18 links · 17 joints · 18 visuals | XML | Chromium |
+| [block.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/block.urdf) | URDF | 757 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [cartpole.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cartpole.urdf) | URDF | 1,899 | 3 links · 2 joints · 3 visuals | XML | Chromium |
+| [cloth_z_up.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cloth_z_up.urdf) | URDF | 2,961 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [cube.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube.urdf) | URDF | 1,619 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [cube_concave.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_concave.urdf) | URDF | 1,657 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [cube_convex.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_convex.urdf) | URDF | 1,641 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [cube_gripper_left.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_gripper_left.urdf) | URDF | 1,975 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [cube_gripper_right.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_gripper_right.urdf) | URDF | 1,980 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [cube_no_friction.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_no_friction.urdf) | URDF | 1,621 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [domino.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/domino/domino.urdf) | URDF | 4,297 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [link1.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link1.urdf) | URDF | 190,385 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [link3_com.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link3_com.urdf) | URDF | 214,815 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [link4.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link4.urdf) | URDF | 231,296 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [link4_com.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link4_com.urdf) | URDF | 231,314 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [link6.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link6.urdf) | URDF | 132,164 | 2 links · 1 joint · 1 visual | XML | Chromium |
+| [minitaur_single_motor.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/quadruped/minitaur_single_motor.urdf) | URDF | 14,697 | 4 links · 3 joints · 8 visuals | XML | Chromium |
+| [model.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model.urdf) | URDF | 900,049 | 8 links · 7 joints · 8 visuals | XML | Chromium |
+| [model_free_base.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/model_free_base.urdf) | URDF | 749,732 | 8 links · 7 joints · 8 visuals | XML | Chromium |
+| [model_free_base.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model_free_base.urdf) | URDF | 900,049 | 8 links · 7 joints · 8 visuals | XML | Chromium |
+| [model_vr_limits.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model_vr_limits.urdf) | URDF | 749,730 | 8 links · 7 joints · 8 visuals | XML | Chromium |
+| [mug.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/objects/mug.urdf) | URDF | 41,328 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [pendulum5.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/pendulum5.urdf) | URDF | 3,979 | 6 links · 5 joints · 5 visuals | XML | Chromium |
+| [plane.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane.urdf) | URDF | 1,028 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [planeMesh.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/planeMesh.urdf) | URDF | 1,047 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plane_implicit.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_implicit.urdf) | URDF | 1,272 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plane_implicit.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/plane_implicit.urdf) | URDF | 1,139 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plane_transparent.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_transparent.urdf) | URDF | 1,053 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plane_with_collision_audio.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_with_collision_audio.urdf) | URDF | 1,330 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plane_with_restitution.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_with_restitution.urdf) | URDF | 1,025 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [plate.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/dinnerware/plate.urdf) | URDF | 42,472 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [pr2_gripper.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/pr2_gripper.urdf) | URDF | 33,925 | 5 links · 4 joints · 5 visuals | XML | Chromium |
+| [prismatic.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/prismatic.urdf) | URDF | 1,210 | 2 links · 1 joint · 2 visuals | XML | Chromium |
+| [sphere2.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere2.urdf) | URDF | 112,402 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [sphere_small_zeroinertia.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere_small_zeroinertia.urdf) | URDF | 112,374 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [sphere_transparent.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere_transparent.urdf) | URDF | 112,414 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [spirit40.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/spirit40.urdf) | URDF | 19,548 | 17 links · 16 joints · 17 visuals | XML | Chromium |
+| [spirit40newer.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/spirit40newer.urdf) | URDF | 19,066 | 21 links · 20 joints · 17 visuals | XML | Chromium |
+| [teddy_large.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/teddy_large.urdf) | URDF | 73,160 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [terrain.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/terrain.urdf) | URDF | 65,164 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [test_joints_MB.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/test_joints_MB.urdf) | URDF | 1,961 | 3 links · 2 joints · 3 visuals | XML | Chromium |
+| [threecubes.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/threecubes/threecubes.urdf) | URDF | 2,579 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [tray.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray.urdf) | URDF | 7,082 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [tray_textured2.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray_textured2.urdf) | URDF | 6,900 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [traybox.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/traybox.urdf) | URDF | 6,423 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [vision60.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/vision60.urdf) | URDF | 17,175 | 17 links · 16 joints · 17 visuals | XML | Chromium |
+| [wsg50_one_motor_gripper_right_finger.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/gripper/wsg50_one_motor_gripper_right_finger.urdf) | URDF | 4,935 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [01-myfirst.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/01-myfirst.urdf) | URDF | 198 | 1 link · 0 joints · 1 visual | XML | Chromium |
+| [02-multipleshapes.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/02-multipleshapes.urdf) | URDF | 460 | 2 links · 1 joint · 2 visuals | XML | Chromium |
+| [03-origins.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/03-origins.urdf) | URDF | 535 | 2 links · 1 joint · 2 visuals | XML | Chromium |
+| [04-materials.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/04-materials.urdf) | URDF | 1,102 | 3 links · 2 joints · 3 visuals | XML | Chromium |
+| [damper.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/test/engine/testdata/actuation/damper.xml) | MJCF | 456 | 2 links · 1 joint · 4 visuals | XML | Chromium |
+| [dampratio.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/test/engine/testdata/actuation/dampratio.xml) | MJCF | 1,034 | 5 links · 4 joints · 4 visuals | XML | Chromium |
+| [fixed.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/mjx/mujoco/mjx/test_data/tendon/fixed.xml) | MJCF | 720 | 4 links · 3 joints · 9 visuals | XML | Chromium |
+| [no_tendon.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/mjx/mujoco/mjx/test_data/tendon/no_tendon.xml) | MJCF | 514 | 4 links · 3 joints · 9 visuals | XML | Chromium |
+
+## Public file survey
+
+Each link opens the upstream file. Bytes include the selected companions. The last column gives the first twelve digits of the entry file’s SHA-256 checksum. A rejection describes the file and the resources supplied for this test.
+
+<details>
+<summary>Robots · 3 opened · 13 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [05-visual.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/05-visual.urdf) | URDF | 5,941 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `ac1864a1d007` |
+| [05-visual.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/05-visual.urdf) | URDF | 5,901 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `75072b226b39` |
+| [06-flexible.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/06-flexible.urdf) | URDF | 6,361 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `86e71eb5e847` |
+| [06-flexible.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/06-flexible.urdf) | URDF | 6,401 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `b5a5580a1290` |
+| [07-physics.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/07-physics.urdf) | URDF | 10,980 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `78e6744b67ee` |
+| [07-physics.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/07-physics.urdf) | URDF | 10,932 | Rejected | Missing, ambiguous or oversized mesh: /meshes/l&#95;finger.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger&#95;tip.dae · Missing, ambiguous or oversized mesh: /meshes/l&#95;finger | `5992918c7e34` |
+| [bike.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/bicycle/bike.urdf) | URDF | 4,056 | Rejected | Invalid URDF robot XML | `e3471f193b7e` |
+| [deform&#95;cube.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/reduced_cube/deform_cube.urdf) | URDF | 424 | Rejected | URDF model exceeds link or geometry limits | `062c0d1b6746` |
+| [laikago&#95;toes&#95;zup&#95;lores.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/laikago/laikago_toes_zup_lores.urdf) | URDF | 16,070 | Rejected | Invalid URDF size | `16c6218f4c4d` |
+| [samurai.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/samurai.urdf) | URDF | 706 | Rejected | Invalid URDF robot XML | `b16b44f277e3` |
+| [sphere&#95;1cm.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere_1cm.urdf) | URDF | 508 | Rejected | Kinematic preview (no visual meshes) | `bbac5c6184e0` |
+| [sphere&#95;with&#95;restitution.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/sphere_with_restitution.urdf) | URDF | 801 | Rejected | Invalid URDF robot XML | `185c892bdf17` |
+| [xarm6&#95;robot&#95;white.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/xarm6_robot_white.urdf) | URDF | 11,270 | Rejected | Missing, ambiguous or oversized mesh: /meshes/xarm6/visual/base.stl · Missing, ambiguous or oversized mesh: /meshes/xarm6/visual/link1.stl · Missing, ambiguous or oversized mesh: / | `3880d3874daa` |
+| [03-origins.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/03-origins.urdf) | URDF | 539 | Opened | 2 links, 1 joints, 2 visuals | `3077023f390a` |
+| [branched.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/branched.urdf) | URDF | 1,813 | Opened | 6 links, 5 joints, 5 visuals | `2de15b2b49fe` |
+| [planar2b.urdf](https://raw.githubusercontent.com/petercorke/robotics-toolbox-matlab/06fddf5228cbfa1132fa63b8e336b43c5ed04899/urdf/planar2b.urdf) | URDF | 1,176 | Opened | 4 links, 3 joints, 3 visuals | `0a681c487055` |
+
+</details>
+
+## Sources
+
+Each link points to a fixed revision. The inventory includes attachments and inputs that test error handling.
+
+<details>
+<summary>Files and revisions (108)</summary>
+
+| File | Repository | Revision | SHA-256 prefix |
+| --- | --- | --- | --- |
+| [aliengo.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/aliengo.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `8a9e9005c946babf` |
+| [calf.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/meshes/calf.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `304567fc2c34fa4e` |
+| [hip.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/meshes/hip.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `dc748250939d0d35` |
+| [thigh.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/meshes/thigh.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `a81188e79264991e` |
+| [thigh_mirror.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/meshes/thigh_mirror.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `86b7d31a044e11d0` |
+| [trunk.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/aliengo/meshes/trunk.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `5265063a8e088e9a` |
+| [block.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/block.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `e8acc37606ea733a` |
+| [cartpole.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cartpole.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `a8aec0f0c62df1d3` |
+| [cloth_z_up.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cloth_z_up.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `9f126eaf94674254` |
+| [cloth_z_up.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cloth_z_up.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `210cc6956aec2cda` |
+| [cube.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `b16ee7077b66a645` |
+| [cube.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `bc49d37fdba98c97` |
+| [cube_concave.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_concave.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `52f3fa9ea7df01a1` |
+| [cube_convex.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_convex.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `7d1ab616a864d962` |
+| [cube_gripper_left.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_gripper_left.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `5263138966df068e` |
+| [cube_gripper_right.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_gripper_right.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `6fafcb84432169d1` |
+| [cube_no_friction.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/cube_no_friction.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `14759e0bc6b84830` |
+| [domino.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/domino/domino.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `7cd013f90dc68022` |
+| [domino.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/domino/domino.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `8b564249c25cb265` |
+| [link1.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link1.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `0cc6e365abd71a28` |
+| [link1.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/xarm_description/meshes/xarm6/visual/link1.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `103a81f9f00c2172` |
+| [link3_com.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link3_com.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `6eff796fe0a946d4` |
+| [link3.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/xarm_description/meshes/xarm6/visual/link3.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `f1503bc0c1fe8d39` |
+| [link4.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link4.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `d3cdcde7ba421232` |
+| [link4.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/xarm_description/meshes/xarm6/visual/link4.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `2a9952085fef9104` |
+| [link4_com.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link4_com.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `385995326d3c1211` |
+| [link6.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/link6.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `afa1f412d3f68dfa` |
+| [link6.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/xarm/xarm_description/meshes/xarm6/visual/link6.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `b90cb1b373e65c03` |
+| [minitaur_single_motor.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/quadruped/minitaur_single_motor.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `7a3003a73d8f4745` |
+| [tmotor3.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/quadruped/tmotor3.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `d7b2bd9e83bb150a` |
+| [model.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `5c13c5b4bb88b526` |
+| [link_0.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_0.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `e495e8fe803853bb` |
+| [link_1.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_1.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `75c9b665dd044f61` |
+| [link_2.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_2.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `faa936a81988397e` |
+| [link_3.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_3.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `28cb1d299f91ca11` |
+| [link_4.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_4.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `72d770418620ddaf` |
+| [link_5.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_5.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `18125b239be2b56a` |
+| [link_6.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_6.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `fce98398a5028441` |
+| [link_7.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_7.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `8256c76e8703ab92` |
+| [model_free_base.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/model_free_base.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `ee2f3e48ee34de25` |
+| [link_0.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_0.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `541e131185c398ba` |
+| [link_1.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_1.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `9539f9491e1abf7c` |
+| [link_2.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_2.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `75d61826aa89de76` |
+| [link_3.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_3.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `88aa914d0396e8ec` |
+| [link_4.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_4.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `505815a8ee317510` |
+| [link_5.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_5.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `e26c3cbefa46e24e` |
+| [link_6.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_6.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `f29869219bdf92a0` |
+| [link_7.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/kuka_iiwa/meshes/link_7.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `13a2c25ba8a1ae6b` |
+| [model_free_base.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model_free_base.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `6bccc430a18505a2` |
+| [model_vr_limits.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/model_vr_limits.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `355f5f2721711546` |
+| [link_0.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_0.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `541e131185c398ba` |
+| [link_1.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_1.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `9539f9491e1abf7c` |
+| [link_2.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_2.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `75d61826aa89de76` |
+| [link_3.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_3.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `88aa914d0396e8ec` |
+| [link_4.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_4.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `505815a8ee317510` |
+| [link_5.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_5.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `e26c3cbefa46e24e` |
+| [link_6.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_6.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `f29869219bdf92a0` |
+| [link_7.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/kuka_iiwa/meshes/link_7.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `13a2c25ba8a1ae6b` |
+| [mug.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/objects/mug.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `6a906bc0d26139dc` |
+| [mug.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/objects/mug.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `6f87a33f38382301` |
+| [pendulum5.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/pendulum5.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `ed081cb8cfd97def` |
+| [plane.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `19a5ebd65358a254` |
+| [plane.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `0cc3ec11a128956c` |
+| [planeMesh.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/planeMesh.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `e726de42065156e7` |
+| [plane_implicit.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_implicit.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `f4e672791e3bb5a0` |
+| [plane100.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane100.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `0ef1366701af4d23` |
+| [plane_implicit.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/plane_implicit.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `e9166320ec75908e` |
+| [plane100.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/plane100.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `0ef1366701af4d23` |
+| [plane_transparent.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_transparent.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `c6990d658ceab212` |
+| [plane_transparent.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_transparent.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `6fe951f552f7475d` |
+| [plane_with_collision_audio.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_with_collision_audio.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `80b2bb2801b26c39` |
+| [plane_with_restitution.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/plane_with_restitution.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `06942600583fd950` |
+| [plate.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/dinnerware/plate.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `a813c2bd8d619591` |
+| [plate.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/dinnerware/plate.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `9a19b43701f01202` |
+| [pr2_gripper.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/pr2_gripper.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `94ba62ad6bd156c1` |
+| [l_finger_collision.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/l_finger_collision.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `6f082636f9aa5332` |
+| [l_finger_tip.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/l_finger_tip.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `33444159f066197a` |
+| [prismatic.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/prismatic.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `ac36337fae805863` |
+| [sphere2.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere2.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `ff67b723af36dfae` |
+| [textured_sphere_smooth.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/textured_sphere_smooth.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `a5958ff7ea9772aa` |
+| [sphere_small_zeroinertia.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere_small_zeroinertia.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `89e4860c356089d7` |
+| [sphere_transparent.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/sphere_transparent.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `f797200d3d35d6a0` |
+| [spirit40.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/spirit40.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `b9c9bcbf1e551e6e` |
+| [spirit40newer.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/spirit40newer.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `03990a150420971e` |
+| [teddy_large.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/teddy_large.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `dd4de8efe34d1381` |
+| [teddy2_VHACD_CHs.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/teddy2_VHACD_CHs.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `f1aa961b002b84dd` |
+| [terrain.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/terrain.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `93458f495000e2c2` |
+| [terrain.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/terrain.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `13ca221f9c67bf7c` |
+| [test_joints_MB.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/test_joints_MB.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `21f615b5e4193288` |
+| [threecubes.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/threecubes/threecubes.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `bdd367b335cb18e4` |
+| [three_cubes.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/threecubes/three_cubes.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `a3c7360cf036e196` |
+| [tray.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `3660b2ed2d63d217` |
+| [tray_textured4.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray_textured4.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `8f5bb6b027b26708` |
+| [tray_textured2.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray_textured2.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `9ba0d8b8cfae512d` |
+| [tray_textured2.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray_textured2.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `4e9a2cfdcd497059` |
+| [traybox.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/traybox.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `c022a2ff20a4376e` |
+| [tray_textured.obj](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/tray/tray_textured.obj) | bulletphysics/bullet3 | `d3afe76132fc` | `462551ab5a0d8ff0` |
+| [vision60.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/gym/pybullet_data/quadruped/vision60.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `c8199c5ebc202db0` |
+| [wsg50_one_motor_gripper_right_finger.urdf](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/gripper/wsg50_one_motor_gripper_right_finger.urdf) | bulletphysics/bullet3 | `d3afe76132fc` | `6dd4ed28526fcd36` |
+| [l_gripper_tip_scaled.stl](https://raw.githubusercontent.com/bulletphysics/bullet3/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/data/gripper/meshes/l_gripper_tip_scaled.stl) | bulletphysics/bullet3 | `d3afe76132fc` | `cc7b67be35949b8f` |
+| [01-myfirst.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/01-myfirst.urdf) | ros/urdf_tutorial | `050f1e47cfdb` | `f18e9312d554f605` |
+| [02-multipleshapes.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/02-multipleshapes.urdf) | ros/urdf_tutorial | `050f1e47cfdb` | `72eae1a4b93936b9` |
+| [03-origins.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/03-origins.urdf) | ros/urdf_tutorial | `050f1e47cfdb` | `25649eb63194a40a` |
+| [04-materials.urdf](https://raw.githubusercontent.com/ros/urdf_tutorial/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/urdf/04-materials.urdf) | ros/urdf_tutorial | `050f1e47cfdb` | `c5c0e110a3e0da92` |
+| [damper.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/test/engine/testdata/actuation/damper.xml) | google-deepmind/mujoco | `f282b94579a3` | `130165b378062b04` |
+| [dampratio.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/test/engine/testdata/actuation/dampratio.xml) | google-deepmind/mujoco | `f282b94579a3` | `e34cba9341810a8f` |
+| [fixed.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/mjx/mujoco/mjx/test_data/tendon/fixed.xml) | google-deepmind/mujoco | `f282b94579a3` | `a6a5279aa514b4d2` |
+| [no_tendon.xml](https://raw.githubusercontent.com/google-deepmind/mujoco/f282b94579a3818c7aa13b42f30fad1e9f0b97ef/mjx/mujoco/mjx/test_data/tendon/no_tendon.xml) | google-deepmind/mujoco | `f282b94579a3` | `f5b6d2042a9fcb29` |
+
+</details>
+

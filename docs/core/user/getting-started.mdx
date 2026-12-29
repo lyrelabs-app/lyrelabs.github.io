@@ -1,0 +1,65 @@
+---
+title: "Getting started"
+sidebar_position: 2
+---
+
+# Getting started
+
+This guide covers starting LyreLabs locally, creating a local account, and opening the *Photographic inspection* example project.
+
+## Install and start LyreLabs
+
+Install Node.js 24 or later and keep a Chromium-family browser available. Start in an empty directory. Your GitHub account needs read access to the component repositories while they are private.
+
+```sh
+git clone https://github.com/lyrelabs-app/lyrelabs.git
+cd lyrelabs
+npm run install:apps
+npm run build:full
+npm run preview
+```
+
+Open the local address printed by the preview server. The first build stages browser runtimes locally, including [BusyTeX for LaTeX](latex.mdx). To run a standalone application instead, open its repository directory and run `npm ci` followed by `npm run build`. Its installed packs determine which pages and examples appear. The screenshots and steps below use the full workbench. If you prefer the Chromium extension, open `chrome://extensions`, turn on <UIPath path="Developer mode" />, choose <UIPath path="Load unpacked" />, and select `dist/extension/` from the full workbench or ExpLyre build.
+
+## Create a local account
+
+1. On the sign-in screen, select <UIPath path="Create account" />.
+2. Enter a username and password, confirm the password, and select <UIPath path="Create local account" />.
+3. Sign in to reach the Projects dashboard.
+
+<Screenshot id="sign-in" />
+
+Local accounts keep project data inside your browser profile. If you already run a [Chelys account](projects-and-chelys.mdx#connect-chelys), you can sign in with it instead to synchronize remote storage and compute services.
+
+:::warning
+Back up important projects regularly. Clearing browser site data or deleting the browser profile removes locally stored resources.
+:::
+
+## Use a guest session
+
+When an application enables guest access, select the guest option on the sign-in screen and review its storage rules and privacy notice. Guest sessions store projects in a separate temporary library. When the deployment allows account upgrades, convert the guest session into a local account before the session timer expires to keep your work.
+
+## Open your first project
+
+1. Select <UIPath path="Example projects" /> from the Projects dashboard.
+2. Search for *Photographic inspection* and check its description for data and runtime requirements.
+3. Select <UIPath path="New project" /> on the gallery card and wait for the workspace to load.
+4. Follow the project walkthrough if one opens, or choose <UIPath path="Skip for now" /> to explore on your own.
+
+<Screenshot id="project-gallery" />
+
+<Walkthrough id="example-project" />
+
+Opening an example always creates an independent working copy, so you can edit files and settings freely without altering the catalogue entry.
+
+## Find your way around
+
+The Projects dashboard lists local, imported, and remote projects with search, filters, tags, and favourites. Selecting <UIPath path="Projects" /> in the project header brings you back here from any page.
+
+<Screenshot id="projects-dashboard" />
+
+Inside a project, the navigation sidebar switches between workspace pages while the central viewport renders the active resource and adjacent docks show context, properties, and tools. Explore opens individual sources and saved sessions, Datasets manages collections of records, Flows builds computation graphs, Environments edits interactive experiments, and IDE handles scripts and file history.
+
+<Screenshot id="explore-workspace" />
+
+Open a second source tab or inspect the active viewer controls to explore the workspace layout. Next, read [Explore and sessions](explore-and-sessions.mdx) to save your first review, or browse [Example projects](examples.mdx) to try another domain.

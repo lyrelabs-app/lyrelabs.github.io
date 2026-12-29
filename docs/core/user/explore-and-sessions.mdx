@@ -1,0 +1,257 @@
+---
+title: "Explore and sessions"
+sidebar_position: 4
+---
+
+# Explore and sessions
+
+Use Explore to inspect sources, run ad-hoc analyses, and compare observations side by side. Saving a session preserves the viewer layout, playback position, and annotations so you can resume the exact same review later.
+
+## Open a source
+
+Open <UIPath path="Explore" /> and select a source from the choices enabled by your installed packs. LyreLabs picks an appropriate viewer from the file format and metadata, and you can open multiple session tabs to compare separate sources independently.
+
+| Action | Purpose |
+| --- | --- |
+| <UIPath path="Open file" /> | Inspect a local sample copied into the workspace |
+| <UIPath path="Link device file" /> | Review a large file on disk without copying it into browser storage |
+| <UIPath path="Datasets" /> | Open a record from an existing dataset |
+| <UIPath path="Live capture" /> | Connect a camera, microphone, screen, or live signal input |
+
+<Screenshot id="explore-workspace" />
+
+The <UIPath path="Inspector" /> dock lists compatible analyses, result layers, selection properties, and source metadata. Select <UIPath path="Choose analyses" /> to configure and run an analysis on the active source, then inspect the generated layers before saving your review.
+
+## Work with viewers
+
+Select <UIPath path="Display sizing" /> in the viewer toolbar to control how media scales inside the viewport, or switch to fullscreen when inspecting fine detail. Plots, 3D scenes, and scientific image viewers expose their own camera and axis controls inside the viewport.
+
+<Screenshot id="viewer-sizing" />
+
+To compare related observations, open them in separate tabs or group them into a source collection where each viewport keeps its own zoom and fit settings. Display cropping changes only what is rendered on screen and leaves underlying source files and annotation coordinates intact. When the data pack is installed, see [Media and streams](media-and-streams.mdx) for presentation edits and [Annotations](annotations.mdx) for labeling tools.
+
+### Try live Explore viewers
+
+For a resistor and capacitor in series, the capacitor reaches about 63% of the input voltage after one time constant. Select <UIPath path="Open in LyreLabs viewer" /> and compare the curves at one second. Both circuits start with an uncharged capacitor and a unit step at the input. The normalised voltage at time `t` is `1 − exp(−t / τ)`, where `τ = RC`.
+
+```json title="response.plotly.json" viewer height=360
+{
+  "data": [
+    {
+      "type": "scatter",
+      "mode": "lines+markers",
+      "name": "τ = 1 s",
+      "x": [0, 1, 2, 3, 4, 5],
+      "y": [0, 0.6321, 0.8647, 0.9502, 0.9817, 0.9933]
+    },
+    {
+      "type": "scatter",
+      "mode": "lines+markers",
+      "name": "τ = 2 s",
+      "x": [0, 1, 2, 3, 4, 5],
+      "y": [0, 0.3935, 0.6321, 0.7769, 0.8647, 0.9179]
+    }
+  ],
+  "layout": {
+    "title": "Capacitor voltage after a step input",
+    "xaxis": { "title": "Time (s)" },
+    "yaxis": { "title": "Fraction of input voltage", "tickformat": ".0%" }
+  }
+}
+```
+
+The network traces the calculation from a common time grid to the two voltage series. Follow each branch to see which time constant produced each curve. The comparison uses matching timestamps so the difference between the two voltages refers to the same instant.
+
+```json title="pipeline.network.json" viewer height=360
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    { "id": "time", "label": "Time grid", "position": [0.15, 0.5] },
+    { "id": "fast", "label": "RC = 1 s", "position": [0.48, 0.25] },
+    { "id": "slow", "label": "RC = 2 s", "position": [0.48, 0.75] },
+    { "id": "plot", "label": "Voltage plot", "position": [0.83, 0.5] }
+  ],
+  "edges": [
+    { "id": "e1", "source": "time", "target": "fast", "label": "t" },
+    { "id": "e2", "source": "time", "target": "slow", "label": "t" },
+    { "id": "e3", "source": "fast", "target": "plot", "label": "Fast" },
+    { "id": "e4", "source": "slow", "target": "plot", "label": "Slow" }
+  ]
+}
+```
+
+## Share a live input
+
+To show the whole Explore workspace, [share a live page](projects-and-chelys.mdx#share-a-live-page). To keep a camera or input running as you switch pages, share that source directly.
+
+Open **Live broadcasts** in the Explore toolbar. Select a connected input or choose **Share a source** to open the source picker. For example, open the Robot chess workcell and select the board-side camera under **3D cameras** to share that perspective while you work in another view.
+
+Choose **WebRTC** for a direct connection. Use **WebSocket** if you need a relay and your first configured signaling server supports the additional traffic. Choose **Start broadcasting**. Project collaborators can find the source in **Live broadcasts**. To share only by link, clear **Share with project collaborators** before starting.
+
+**Copy broadcast link** gives anyone with that link access to the source until you stop broadcasting. Share it only with people who should see and hear the feed. The link opens a separate player without granting project access.
+
+### Use a broadcast in a Flow
+
+1. Open **Live capture**. To start without a local camera, choose **Local / other sources** and **Connect source**.
+2. Open **Manage sources** and select **Live broadcast**. Choose a collaborator’s source or a live experiment you host. For an external feed, paste its broadcast link. Participant invitations are for taking part in experiments.
+3. Select the quality and choose **Connect source**. Use **Open input flow** to connect the input to processing blocks. The saved Flow retains the input type. Reconnect the source when you reopen it.
+
+Use **Start recording** to keep a local recording. A live view can skip samples on a slow connection. Experiment submissions and their recordings continue to use the delivery settings you chose when publishing.
+
+## Navigate a timed session
+
+The timeline aligns the primary stimulus with synchronized streams, observation markers, and annotation tracks. Use the controls on the left to play a recording, change its speed, or advance a simulation by one step. A still image needs a duration only in a timed composition. Set its duration in the media editor or attach a timed annotation or animation.
+
+In **Live capture**, connect a camera, microphone or display. Open **Manage sources** to add a network stream, a recorded packet stream or another device. Select **Open input flow** to connect the **Live device** blocks in **Explore inputs** to processing blocks.
+
+The flow stores each source type and channel. Browser permissions, device identifiers, network addresses and recorded packets stay outside the flow. To reconnect a source, choose its existing **Input block** in **Manage sources**. This keeps the connections to downstream blocks.
+
+When a source supports recording, choose the input or recording content before selecting <UIPath path="Start recording" /> on the right. For related video, audio, and telemetry streams, verify the time offsets in <UIPath path="Manage sources" />.
+
+Use the layout menu in the timeline header to place the timeline above or below the views. Collapse the timeline to give the viewer more space, or expand it to edit tracks.
+
+For timed tracks, open the same menu and set **Visible time range**. **Full duration** shows the whole session and adjusts the scale as a live session grows. Choose a fixed interval such as **Last 5 s** to follow the playhead at a steady scale. Changing the range leaves the recording and annotations intact.
+
+## Present an Explore session
+
+Open **Participant view** in Explore to choose the visible views and their layout. Keep the Explore layout or choose **Edit layout** to arrange the selected outputs. Drag a handle to move a view, resize it from a corner or set its width. **Auto arrange** restores equal columns. The same controls apply to outputs from circuits, CAD and environment flows. Choose whether participants can interact with the views, use the available controls or start in full screen.
+
+For a live task, configure the inputs and start the flow before choosing **Present on this device**. The participant uses the running session. Select **Finish** to return to Explore. In the environment, circuit or CAD editor, use **Participant view** to choose from the outputs that the flow declares. Open the flow in Explore to include views that appear during a run.
+
+To run a live flow on another device, choose **Preview live flow**. Check the inputs and outputs, close the preview and choose **Publish experiment**. In **Experiments**, open **Participants > Manage invitations**. Participants select **Start** and grant access to the inputs on their device. The invitation includes the flow, its settings, linked subflows, scene definitions and bound ONNX models. Check that you can share these files before sending the link.
+
+**Record inputs and flow outputs** is selected by default for live flows. Participants see the input list before they choose **Start**. **Finish** stops capture and sends the recording with the session times. If the transfer fails, keep the window open and select **Retry** to send the same recording again. A preview sends no results.
+
+Clear **Record inputs and flow outputs** to collect only session times. Choose this option when the experiment does not need a copy of the input or output data.
+
+Use a local camera, display, microphone, keyboard or mouse. For a flow that uses sound from a shared tab, include audio when you select the tab. If the flow needs other project files, linked services or external tasks, present it in the original workspace or share a snapshot.
+
+To share a result that can be viewed independently, select its output views and choose **Preview snapshot**. Review the data, then close the preview and choose **Publish experiment**. A snapshot contains the selected output values or files at the time of capture. It does not run the flow on the participant’s device.
+
+## Design an experiment
+
+In **Experiments**, select **Create experiment**. If the project already has a design, use the plus button beside the experiment list. Choose a saved environment, a self-contained viewer session or a local image, audio clip or video. Enter a name and select **Create experiment**.
+
+Each project in the **Experiments** example category opens with a design ready to preview. Select **Experiments** in the sidebar or **Open experiment** in Explore to work on that design.
+
+When you create an experiment from an environment, the design session stores the saved scene, flow and media at that point. To use later edits, save the environment and create another experiment from it. Existing drafts and published invitations keep their original content.
+
+To start from the current Explore layout and timeline, select **Create experiment** in the Explore header. In **Experiments**, choose **Open design session** to arrange sources or **Open experiment flow** to edit trial logic. By default, the participant sees each visible source in order of start time.
+
+In **Experiments**, choose **Participant view** to edit instructions, attempts, navigation and visible sources. Use **Separate trials** for individual responses or branches. To compare still images or documents in one trial, choose **Side by side** or **Grid**. Select **Save and preview** to check the result.
+
+Choose **Walkthrough before the first trial** to introduce the task. Create or edit a [project walkthrough](author-walkthroughs.mdx#introduce-an-experiment) first. Participants can read the steps and play the media before they start. Links and commands that open project tools stay in the designer’s workspace. Select **None** to start without a guide.
+
+Use an image, an audio clip, a video or a browser environment for each trial. In **Environments**, design the scene, movement, scoring and protocol. A saved 2D or 3D environment runs as one trial in the same viewer as Explore. For a PsychoPy Builder import, select the saved environment as the source. The protocol keeps its routines, conditions and response timing.
+
+In **World**, open **Participant inputs** and select the input methods for the task. Enable **Let participants choose inputs** to offer a choice before the trial. Inputs required to advance the protocol stay selected. Enable **Start automatically when ready** to begin as soon as the scene loads and the participant has made any required choices. Browser permissions still apply.
+
+Preview the experiment before sharing it. The invitation includes the pinned images, sound, video, web resources and meshes used by the scene. A missing revision prevents publication. Environments that need a project script or an external simulation service require the workspace.
+
+In **Timed stimulus**, enter **Trial instructions** and optionally list **Response choices** separated by commas. Enable **Require playback or environment completion** to wait for a clip to finish or an environment to reach its end condition or step limit. New protocol trials require completion by default. For an image search task, enable **Require a point on each image** in **Participant view**. Participants can select a point with a mouse or touch and adjust it with the arrow keys.
+
+In **Participant view**, enter instructions for the whole experiment, choose whether to show progress and allow a return to the previous trial, and set **Attempts per invitation**. The default is one completed session. Opening the link, previewing the experiment or retrying the same submission leaves the allowance unchanged.
+
+### Choose the next trial from a response
+
+For a choice between watching a movement and hearing a cue, enter `Watch, Listen` as the responses to the first trial. Keep each **Timed stimulus** connected to **Experiment timeline**.
+
+1. Connect the first trial to **first** on **Sequence blocks**.
+2. Add a **Conditional block**. Set the field to `response`, the operator to `equals` and the value to `Watch`. Connect the video to **then** and the audio to **otherwise**.
+3. Connect the condition to **second** on **Sequence blocks**. Replace the direct connection from the timeline to **Participant view** with the output of **Sequence blocks**.
+
+The condition reads the preceding trial. You can also compare a selected coordinate, elapsed time, trial duration, step count, reward or termination status. To repeat a trial within the same attempt, connect it to **body** on a **Repeat block** and set the count.
+
+Save the Flow draft, then choose **Experiments > Preview as participant**. Select **Open in new window** to test each path without workspace controls. Neither preview sends responses.
+
+## Invite participants and collect responses
+
+In **Experiments**, select the design and choose **Check experiment**. Use **Conditions** to vary instructions, repeat trials or reverse a simple timeline. Preview each condition before assigning it manually, randomly or by balancing the number of invitations. Members of a shared group receive the same condition.
+
+In **Completion**, set the minimum duration or number of answers, selected points or files. You can also require a recording or check for timeouts. A failed check flags a submission for review. The session remains available.
+
+Choose **Publish experiment** to save a version in the project and open the invitation settings. Existing invitations keep their original settings. To manage an existing version, choose **Participants > Manage invitations**. You can also reach Participants from **Share project > Experiments**. Send the participant invitation privately. The project link gives access to the workspace.
+
+**Direct transfer** uses a separate WebRTC room for each invitation. Participants need only the invitation link. Keep the issuing browser and project open. After reopening the project, choose **Resume direct transfer** for the invitation.
+
+If a link works only in a second tab, check that the WebRTC signaling server accepts connections from the address where you opened LyreLabs. A participant preview opened in a new window works only in the same browser profile. Use **Copy link** in **Manage invitations** to test another browser.
+
+To run a study while the designer is offline, connect the project to Garage in **Remote storage**. Choose **Chelys storage** for both the experiment and the responses. Enter the public WebSocket address of the participant service. The participant page and Chelys must remain reachable. Choose **Project and Chelys storage** to receive a copy directly when connected and keep a copy in Garage.
+
+Select **Create invitation**, then **Copy link**. Send each person a separate link privately. Anyone with the link can download the published materials and use the remaining attempts. Changes to the design or the attempt limit require a new invitation. **Stop direct transfer** leaves files published in Garage available.
+
+### Invite a group
+
+In **Participants**, choose **Manage invitations** for the published version. Enter an email address for one person or expand **Invite several participants** and paste a spreadsheet including its header row. You can also paste CSV. The following rows assign two people to conditions named Morning and Evening.
+
+```csv
+email,name,condition,language
+lee@example.org,Lee,Morning,en
+kim@example.org,Kim,Evening,de
+```
+
+Only `email` is required. Leave a condition blank to use the assignment selected for this version. An explicit condition name overrides that assignment for one row. **Create invitations** creates a separate link for each person. If creation stops, the remaining rows stay in the input.
+
+Select recipients and choose **Compose invitations**. Use **Insert variable** in the subject or message. The default message includes the personal link. You can also insert the experiment name, condition, attempt limit or any column from the spreadsheet. Use short column names without spaces.
+
+Choose **Add rule** to adapt the message. For example, enter `language=de` for a German invitation or `language=de, condition=Evening` for a German invitation with evening instructions. The rule with the most matching columns takes priority. The first rule wins a tie. The default applies when no rule matches.
+
+Preview each recipient and choose **Save templates** to reuse the messages in this browser profile. **Open email** opens a plain text draft for the current recipient and advances the preview. Review and send each draft in your email app. To keep formatting, select **HTML**, format the message and choose **Export drafts**. A batch downloads as a ZIP with one EML file per person. Keep these drafts private because each contains a working invitation.
+
+### Review submissions
+
+Each completed attempt creates one session. Direct returns appear in **Sessions**. To collect stored attempts, open **Experiments > Participants > Manage invitations** in the browser profile that created the invitation and select **Retrieve sessions**. If a session arrived directly, retrieving it again keeps the same session and review decision.
+
+In **Experiments > Submissions**, inspect the completion checks and accept or reject each submission. **Open session** opens the same recording or response file you can find in **Sessions**. Choose **Open experiment** on the session row to return to the review. With **Datasets** enabled, group the sessions you want to analyse and choose **Create dataset from session group**.
+
+Designers who open the same shared project exchange published versions, submission checks and review decisions automatically. Keep a device with the version open until the other device receives its assets. A review can appear before the recorded session is available on that device. Transfer the session separately to review its media. Recipient lists, message templates and invitation credentials stay in the issuing browser profile.
+
+A full project download includes saved experiment settings, published versions and review decisions. Importing the archive links the reviews to the imported sessions. Invitation links contain access keys and stay in the browser profile that issued them. Keep that profile available to resume direct transfers or retrieve outstanding submissions. An imported project can issue new invitations.
+
+Open a live recording in **Sessions** to review the media and associated observations. **Local recordings** keeps the full set of tracks, including input packets and tracks that exceed the editor’s playback limits. For the radio receiver, compare the microphone track with the processed audio on the same timeline. The recording also preserves control changes.
+
+In `responses.csv`, each row records a visit, its timing in milliseconds, the response and completion status. Image coordinates range from 0 to 1 from the upper left. Environment trials include the step count, total reward and termination status. For a protocol, the `protocol_events` column records responses and timeouts, including response time and accuracy when available.
+
+For a standalone questionnaire, submitting the final page sends the answers and opens the closing message. For an experiment with several trials, follow the navigation controls through **Finish**.
+
+If delivery fails, choose **Retry**. When browser storage is available, the device retains the pending submission until delivery succeeds. Reopen the same invitation in the same browser profile and select **Start experiment** to retry a pending submission. Wait for **Session submitted** before clearing browser data.
+
+### Watch a task live
+
+<Walkthrough id="experiment-live" />
+
+Open **Experiments · Live visual search**. In **Experiments**, choose **Publish experiment**. Select **Show live activity in Sessions** before creating the invitation. Ask the participant to find the ring with a gap at the bottom. In **Sessions**, choose **Watch live** on the row marked **Broadcasting live**.
+
+To follow a single experiment, open <UIPath path="Experiments > Submissions" />. **Sessions** lists live sessions across experiments in the project. When several people are sharing, choose **Watch all** to open their views together.
+
+Use **Layout** to switch between **Gallery**, **Side panel** and **Floating window**. Drag the handle to move the floating window or focus the handle and use the arrow keys. **Picture in picture** pairs two views. **Stop watching** closes one view and leaves the participant’s session running. The final recording follows the invitation’s delivery settings.
+
+Choose **WebRTC** for direct audio and video. For a WebSocket relay, choose <UIPath path="Transport > WebSocket" />. The first configured WebRTC signaling server must support encrypted media traffic over its publish and subscribe service. Use a server you manage or one that allows this traffic. The media setting leaves asset and result delivery unchanged.
+
+The live view shows the participant’s task, pointer and clicks. It can include visible camera or display content. **Include audio when available** shares supported audio playing in the task. Tell participants what you intend to observe before they start.
+
+Choose **Stream quality** to change the resolution and frame rate limits while watching. Use **Audio** to listen when playback audio is enabled. Closing the monitor stops media capture for that viewer. After **Finish**, open the saved session to check the selected coordinates and search time. The final session goes to the destinations you chose even if you close the live view.
+
+### Review code in pairs
+
+Open **Experiments · Paired gaze analysis**. Create an invitation, copy the link and choose **Invite to this group** to create a second link. Give each participant a different link. One person corrects how the fixation detector handles a missing reading and a point on the boundary. The other writes tests for both cases.
+
+The participants edit one document in CodeMirror. **Share a file with the group** offers a file of up to 64 MiB for others to download while the sender stays connected. Each new offer replaces the previous one. Ask both participants to check that they see the agreed code before either selects **Finish**. Each submission contains the document at that moment and a count of local edits.
+
+To set up a similar task, open a source file in Explore. In the experiment flow, insert **Participant exchange** between **Experiment timeline** and **Participant view**. Enable **Edit a shared document** for a single text file up to 64 KiB. Choose **Exchange files** to allow file offers. Group members connect to one another during the same attempt.
+
+For a live task such as moving pieces together, connect a JSON object to **Shared participant state** in the running flow. Send only values the group may see. Use a separate channel for each kind of update. The **group** output contains an `others` array with the latest object from each connected peer on that channel. Each object may contain up to 4,096 characters. Rapid changes are combined over 50 ms. Record the flow outputs if you need to keep a history.
+
+## Save a review and reopen it
+
+1. Open a source, configure its view, and record any annotations or analysis layers.
+2. Select <UIPath path="Save session" /> and enter a clear name.
+3. Choose browser, device, or remote storage depending on what is connected.
+4. Open <UIPath path="Sessions" />, find the saved review by name, and reopen it to verify that the view state and annotations restore accurately.
+
+<Screenshot id="save-session" />
+<Screenshot id="sessions-library" />
+<Walkthrough id="session-library" />
+
+Use session groups to organise related observations. Creating a dataset from a group preserves the original sessions. When a session references a linked device file, LyreLabs stores the reference rather than copying the file and prompts you to reconnect the original when opening the session on another machine. Continue with [Datasets](datasets.mdx) to process collections across multiple records.

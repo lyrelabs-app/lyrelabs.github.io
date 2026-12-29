@@ -1,0 +1,62 @@
+{
+    "id": "circlyre",
+    "title": "CircLyre",
+    "sections": [
+        "developer/reference/benchmarks.mdx",
+        "developer/reference/import-results/circuits.mdx",
+        "developer/reference/import-results/equations.mdx",
+        "developer/reference/import-results/systems.mdx",
+        "developer/reference/numerical-modelling.md",
+        "user/circuit-simulation.mdx",
+        "user/circuit-design.mdx",
+        "developer/testing-models.md"
+    ],
+    "navigation": {
+        "user/circuit-design.mdx": {
+            "category": "CircLyre",
+            "order": 10
+        },
+        "user/circuit-simulation.mdx": {
+            "category": "CircLyre",
+            "order": 20
+        },
+        "developer/reference/numerical-modelling.md": {
+            "category": "CircLyre",
+            "order": 10
+        },
+        "developer/testing-models.md": {
+            "category": "CircLyre",
+            "order": 20
+        },
+        "developer/reference/benchmarks.mdx": {
+            "category": "CircLyre",
+            "order": 30
+        },
+        "developer/reference/import-results/circuits.mdx": {
+            "category": "CircLyre",
+            "order": 40
+        },
+        "developer/reference/import-results/equations.mdx": {
+            "category": "CircLyre",
+            "order": 50
+        },
+        "developer/reference/import-results/systems.mdx": {
+            "category": "CircLyre",
+            "order": 60
+        }
+    },
+    "benchmarks": {
+        "imports": {
+            "circuits": "Circuit designs",
+            "modelica": "Modelica",
+            "dae": "Differential-algebraic equations",
+            "spice": "SPICE netlists",
+            "octave": "MATLAB and Octave workspaces",
+            "block-diagrams": "Simulink and Xcos",
+            "fmi": "Functional Mock-up Units"
+        },
+        "reports": {
+            "physical": "benchmarks.mdx"
+        }
+    }
+}

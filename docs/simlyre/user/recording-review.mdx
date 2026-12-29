@@ -1,0 +1,32 @@
+---
+title: "Review linked recordings"
+---
+
+# Review linked recordings
+
+Linking a recording leaves the original archive in place on your workstation so you can inspect, seek, and annotate multi-gigabyte ROS and navigation bags without duplicating them into browser storage.
+
+## Replay ROS and navigation recordings
+
+Link a supported ROS recording from disk, select a topic, and inspect synchronized camera feeds, point clouds, robot poses, and navigation costmaps. Scrub along the timeline and pause on the exact frame before drawing annotations, checking source metadata to see which sensor topics exist in a given recording.
+
+<Screenshot id="session-timeline" />
+<Screenshot id="ros-recording" />
+<Screenshot id="ros-costmap" />
+
+See the [vehicle recording example](examples.mdx#external-recordings) for a worked device-linked bag, or [Explore and sessions](explore-and-sessions.mdx) for general session management.
+
+## Review a synchronized observation
+
+1. Open the linked recording from <UIPath path="Explore" /> or <UIPath path="Datasets" />.
+2. Select a primary camera or sensor topic and open companion views to compare synchronized streams side by side.
+3. Pause on the observation of interest and verify both timestamp alignment and coordinate frame on each view.
+4. Draw and label annotations in the active viewer, refining metadata in <UIPath path="Inspect" />.
+5. Choose <UIPath path="Save session" /> and reopen the review from <UIPath path="Sessions" /> to confirm that the link and annotations restore accurately.
+
+<Screenshot id="annotation-timeline" />
+<Screenshot id="recording-annotations" />
+
+Saved sessions store your annotations alongside a reference to the original file rather than copying the bag. Collaborators need local access to the matching recording to reopen the full stream, or you can export annotations alone when they only need the labels.
+
+See [Annotations](annotations.mdx) for spatial and temporal drawing tools and [Projects, storage and Chelys](projects-and-chelys.mdx) for storage options.

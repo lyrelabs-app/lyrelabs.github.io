@@ -1,0 +1,155 @@
+# Design parts and assemblies
+
+## Edit a CAD model
+
+Enable **Computer-aided design** under **Engineering** in the project scope, then open <UIPath path="Environments > CAD" />. To step through a complete part, open **CAD · Slotted mounting plate** from the example gallery.
+
+1. Add a **Box** feature and set width, depth, and height in millimetres.
+2. Add a **Cylinder**, set its boolean operation to **Cut**, position its axis through the box, and extend its height past both faces to form a through-hole.
+3. Select **Build model** to inspect the solid in 3D alongside its bounding box, surface area, and volume.
+4. Edit dimensions, suppress features, or reorder history entries, rebuilding to verify each change.
+5. Select **Save design**, then open the design in **Flows** to inspect the underlying parametric feature graph and build block.
+
+Select an operation in **Feature history** or on the feature timeline to edit its parameters in **Inspector**. On narrow screens, switch between **Feature history**, **Model preview**, and **Inspector** above the canvas.
+
+Select a feature and use **Ctrl+C** to copy it or **Ctrl+X** to cut it. **Ctrl+V** appends the feature to the history. **Delete** removes the selected feature. Use **Ctrl+Z** to undo and **Ctrl+Shift+Z** to redo. On macOS, use **Command** in place of **Ctrl**.
+
+The <UIPath path="Flow" /> tab shows the connections between features, and <UIPath path="Properties" /> shows the build output as JSON. Select <UIPath path="Expand view" /> to fill the canvas with the model, then <UIPath path="Restore views" /> to compare it with the Flow. After a build, select <UIPath path="Open in Explore" /> to inspect the solid and its measurements.
+
+To offer a dimension in Explore, select the feature and expand **Explore controls** in **Inspector**. Select the dimension, set its limits in millimetres, and save the design. In Explore, adjust the dimension to preview the solid and its measurements. Choose **Save to Flow** to keep the change. If the design depends on imported files and the dimension shows **Next run**, save the change and select **Build model** in CAD.
+
+<Screenshot id="cad-plate-preview" />
+<Walkthrough id="cad-slotted-plate" />
+
+### Edit a drawing in the IDE
+
+With **Everything editors** enabled, select <UIPath path="Open in IDE" /> to edit the XY profiles of boxes, extrusions, cylinders and spheres. For example, move a circle on the **Cut** layer to reposition a hole. Save the drawing and return to CAD. Select **Build model** to inspect the hole, then **Save design** to keep the change. Use <UIPath path="Open in IDE > Apply saved IDE file" /> to recover an edit after closing the environment.
+
+Draw new circles or closed polygons in millimetres on the **Add**, **Cut**, **Intersect** or **New body** layers. Set their heights in CAD. You can move a constrained profile as a unit and edit its dimensions in the sketch editor. Later operations such as fillets stay in the design.
+
+To bring in another drawing, select <UIPath path="Open in IDE > Import design file" /> and choose a `.cad` file. For DXF or DWG drawings, open the file in the IDE and save a native drawing first. Use [Import and reuse a part](#import-and-reuse-a-part) for solid models.
+
+Imported solids and tilted features appear as projected blocks. Move a block in the XY plane or rotate it about the Z axis. The original depth, tilt and source geometry stay with the feature in the Flow. Keep the block intact and use CAD to change its shape. A drawing by itself contains only the projection.
+
+### Replace a solid in a design
+
+Select an imported feature and choose <UIPath path="Open in IDE > Open 3D source in IDE" />. The IDE opens a working copy of the source in its registered viewer. Editing tools depend on the file format. For a read-only model, edit the part externally and choose <UIPath path="Import > Replace 3D source" /> in CAD.
+
+Rebuild the model and check later cuts and fillets against the new geometry. The feature keeps its connections and other parts keep their saved revisions. Save the design to keep the new source. The drawing editor handles planar profiles only.
+
+### Draw a profile
+
+Use **Extrude** to sweep a closed 2D polygon along a height by dragging vertices on the sketch grid or editing space-separated `x,y` pairs (selecting a vertex inserts or deletes points, with the final vertex automatically closing back to the first). Export any 2D profile to DXF for downstream drawings. For rotational geometry, open **CAD · Flanged bushing**, where **Revolve** interprets each `x,y` pair as radius and axial height. Inspect the bore, suppress the keyway cut to observe the volume change, or use **Loft** to blend between two profiles at separate elevations.
+
+<Screenshot id="cad-bushing-preview" />
+<Walkthrough id="cad-flanged-bushing" />
+
+### Constrain a sketch
+
+Select an **Extrude**, **Revolve**, or **Loft** feature and click a numbered vertex to inspect its outgoing edge length, then select a constraint, enter vertex indices in order, and click **Add constraint** (lengths use millimetres and angles use degrees, with separate constraint sets per profile in a loft). To lock a 40 × 20 mm rectangle anchored at the origin from four counter-clockwise vertices starting at the lower left, add these constraints:
+
+| Constraint | Vertices | Value |
+| --- | --- | --- |
+| Fix vertex | `1` | `0 0` |
+| Horizontal | `1 2` | |
+| Vertical | `2 3` | |
+| Horizontal | `3 4` | |
+| Vertical | `4 1` | |
+| Distance | `1 2` | `40` |
+| Distance | `2 3` | `20` |
+
+Once the sketch reports **Fully constrained**, change the first distance from `40` to `60` and click **Apply constraint** to widen the rectangle while keeping vertex 1 fixed, or delete a constraint to free its dimension.
+
+**Degrees of freedom** reports how many independent coordinates remain free to drag, while redundant equations flag conditions already satisfied by other constraints. **Angle** measures the counter-clockwise turn from the first directed edge to the second (for instance `1 2 2 3` with `90` turns left at vertex 2, and `-90` turns right). **Length ratio** constrains the ratio of two edge lengths, **Signed offset** positions a point at a signed perpendicular distance left of a directed line, **Symmetric** mirrors two points across a two-vertex axis, and **Midpoint** and **Point on line** place a point relative to two endpoints. Whenever a new constraint conflicts with existing dimensions, the sketch retains its last valid geometry so you can edit the conflicting dimension instead. Profiles support up to 512 vertices with up to 96 vertices per connected constraint group.
+
+### Mate parts in an assembly
+
+Open **CAD · Shaft and collar**, where the flanged shaft and split collar are modeled as separate solids positioned by three **Assembly mate** features.
+
+1. Select the **Concentric** mate to see how the collar bore tracks the shaft centreline while remaining free to slide and rotate.
+2. Select the **Coincident** mate, change **Offset** from `2` to `6` mm, and click **Build model** to inspect the increased gap above the flange.
+3. Adjust **Angle** on the final mate to rotate the clamp, or suppress that mate to leave rotational freedom open.
+
+<Screenshot id="cad-shaft-preview" />
+<Walkthrough id="cad-shaft-collar" />
+
+When assembling custom parts, set each independent solid's creation operation to **New** (numbered sequentially from 1 in feature order) and add consecutive mates to solve them together. A body referenced exclusively as a target remains fixed, and in a closed loop with no external reference body 1 stays anchored.
+
+| Mate type | Geometric effect |
+| --- | --- |
+| Coincident | Aligns two planes with an optional signed offset along the reference normal |
+| Concentric | Aligns two axes onto a shared line |
+| Parallel | Aligns two directions without constraining origins |
+| Angle | Fixes the included angle between two directions from 0° to 180° |
+| Point | Matches two origins with an optional offset along the reference normal |
+| Rigid | Locks both position and orientation, using **Angle** to twist around the reference normal |
+
+Specify **Moving frame** and **Reference frame** using `center`, a bounding-box side (`-z`, `+x`), or a numbered topological entity (`face:1`, `edge:2`, `vertex:3`, where planar faces supply normals and cylindrical faces or circular edges supply axes, re-checking indices if an upstream cut alters topology). You can also enter explicit coordinates in millimetres as origin, normal, and optional X axis (for example `0,0,6 0,0,1 1,0,0`) before the mate group, choosing **Aligned**, **Opposed**, or **Nearest** orientation.
+
+### Change dimensions from the command line
+
+Select **Command** at the bottom of the CAD editor or press **Alt+/**. Type `HELP` for syntax and use the up and down arrows for command history. Refer to features by their list numbers. In a new design, create a plate with a centred through-hole in one line:
+
+```text
+BOX 80 40 8; CYLINDER radius=5 height=#1.height+2 x=40 y=20 z=-1 operation=cut
+```
+
+Then experiment with individual edits:
+
+| Command | Result |
+| --- | --- |
+| `SET 1 width=4in` | Sets feature 1 width to 101.6 mm |
+| `LET margin=12mm; SET 2 x=#1.width-$margin` | Places the hole centre 12 mm inside the right edge |
+| `MOVE 2 y=5mm` | Shifts the hole +5 mm along Y |
+| `SELECT 2; SET radius=6` | Selects feature 2 and updates its radius to 6 mm |
+| `SUPPRESS 2` and `RESUME 2` | Suppresses or restores the cut |
+| `UNDO` and `REDO` | Steps backward or forward through edit history |
+
+Expressions support `+`, `-`, `*`, `/`, parentheses, length units (`mm`, `cm`, `m`, `in`, `ft`), and angle units (`deg`, `rad`), defaulting to the field's native unit and quoting values that contain spaces. Chaining statements with `;` applies them atomically and keeps the last valid model if any step fails. Command variables remain in the active editor session while designs persist resolved numbers. To control a dimension dynamically across runs, wire a numeric block into the feature inside **Flows**. Sketch constraints can also be set from the command line via `CONSTRAIN 1 horizontal 1 2`, `CONSTRAIN2` for a loft's second profile, and `CLEARCONSTRAINTS` or `CLEARCONSTRAINTS2`.
+
+### Import and reuse a part
+
+Select **Import** (or its format-filtered dropdown) to bring external geometry into the active design, clicking **New design** first when starting fresh from an imported part.
+
+| Source format | Editing behaviour in the CAD workspace |
+| --- | --- |
+| STEP, STP, BREP, BRP | Imports the solid as a base feature ready for downstream cuts and bosses, leaving native construction history in the originating CAD tool |
+| IGES, IGS | Imports boundary representation, turning closed shells into solids while keeping open shells as surfaces and storing both original and BREP files (use BREP to preserve curves, points, and planes) |
+| Mesh formats | Imports tessellated geometry as a faceted base (boolean solid operations require a closed mesh, while open surfaces belong in the file viewer) |
+| DXF | Converts closed XY outlines into editable **Extrude** profiles (set heights and mark inner loops as **Cut**), or opens 3D face drawings as BREP |
+
+Inspect imported DXF surfaces so closed shells edit as solids while open sheets remain surface geometry, fixing missing faces upstream whenever the [drawing viewer](./cad-design.mdx#inspect-cad-geometry) reports **Partial preview**. For multi-file STEP assemblies, select the root assembly and all referenced STEP files together in the same folder with original filenames so placements and repeated instances stay intact. Keep standalone construction curves and surfaces separate from solid bodies when adding **Assembly mate** features. Export curves and points via **STEP** or **BREP**, since **STL** stores triangulated surfaces only (closed shells enclose measurable volume).
+
+Imported solids pin their source revision inside the project so saved designs stay independent of later disk edits. Select **Add to scene** beside **Export** in the model preview to place a mesh in a 3D environment. Rebuild and add the mesh again after editing the design. The CAD build block exports STL, STEP, IGES, or BREP alongside computed measurements. While the CAD editor opens a single linear feature chain, you can wire dynamic parameters or additional branches inside **Flows**, or attach a part in **Chat** to inspect features, test dimension changes, and preview mass properties before saving.
+
+## Inspect CAD geometry
+
+Open STEP (`.step`, `.stp`), IGES (`.iges`, `.igs`), or Open CASCADE BREP (`.brep`, `.brp`) files directly in <UIPath path="Explore > Open file" /> (selecting all referenced STEP part files together for assemblies). A local worker parses geometry and preserves part placements so you can orbit, zoom into joints, and toggle orthographic projection while keeping the original file for manufacturing precision.
+
+ASCII and binary DXF files (`.dxf`) display model-space points, labels, outlines, and surfaces, exposing a **DXF block** selector whenever named blocks are present alongside empty model space. When **Partial preview** appears, read the status notice beneath the canvas before taking measurements. Empty templates, empty IGES groups, or placement-only STEP documents show summary metadata with expandable **Source preview** records. Export proprietary formats to DXF before opening, and check units carefully: STEP, IGES, and DXF files with declared units convert to millimetres, whereas unitless drawings and BREP files keep raw coordinates. To modify geometry, switch to [Edit a CAD model](./cad-design.mdx#edit-a-cad-model).
+
+### Measure a part
+
+Open a CAD model in **Explore** or build a part in <UIPath path="Environments > CAD" />, then click the ruler (**Measure dimensions**) at the bottom right. **Bounds** lists overall extents on each visible axis. Choose **3D** for spatial measurements or **XY**, **XZ**, and **YZ** for planar projections (planar DXF files default to **XY**, while 3D models start in **3D**).
+
+| Tool | Usage |
+| --- | --- |
+| **Edge** | Click a straight edge (on curved geometry, measures the picked display mesh segment) |
+| **Distance** | Click two points, snapping near vertices or holding **Alt** to pick freely on any surface |
+| **Angle** | Click a point on the first leg, the vertex, and a point on the second leg |
+
+For unitless sources, select the matching **Model unit** and choose preferred display units (metres, feet, degrees, or radians). Measurements stay local to each open viewport and can be stepped back with **Undo measurement** or reset with **Clear measurements**. Editor-built parts derive overall bounds directly from exact BREP geometry, whereas viewer measurements reflect the displayed tessellation and can fall slightly inside curved surfaces.
+
+## Inspect a lattice or a USD scene
+
+Open `.3mf` packages in <UIPath path="Explore" /> to inspect straight and tapered lattice beams, end caps, joint spheres, and clipping planes (providing a closed, consistently oriented triangle mesh for inside/outside clipping and keeping multipart references in consistent units). For Universal Scene Description, select the root `.usd`, `.usda`, or `.usdc` file along with local sublayers, references, and textures, or open a self-contained `.usdz` or single-root ZIP preserving relative paths (all external assets resolve locally).
+
+Under **Material layers -> USD variants**, switch model, finish, or detail-level variant sets per prim or restore **Use authored selection**, rebuilding the preview non-destructively. Playback controls handle varied layer frame rates, time offsets, and reversed playback, and materials preview supported USD Preview Surface, MaterialX, and Arnold parameters directly inside the built-in renderer.
+
+## Check a CAD design
+
+Enable **Computer-aided design** in the project scope together with **Environments** and **Flows**, then ask Chat to inspect a saved design or attached CAD file with a concrete change or measurement goal:
+
+> Open the shaft and collar design. Increase the clearance to 6 mm and check how many degrees of freedom remain. Show me the preview before saving.
+
+Inspect the reported dimensions and preview before approving a save, after which Chat validates the revision and provides a direct link to the [CAD editor](./cad-design.mdx#edit-a-cad-model).

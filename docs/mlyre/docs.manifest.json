@@ -1,0 +1,33 @@
+{
+    "id": "mlyre",
+    "title": "MLyre",
+    "sections": [
+        "user/benchmarking.mdx",
+        "user/evaluation.mdx",
+        "developer/reference/inference-packages.md",
+        "developer/reference/evaluation-benchmarks.mdx"
+    ],
+    "navigation": {
+        "user/benchmarking.mdx": {
+            "category": "MLyre",
+            "order": 10
+        },
+        "user/evaluation.mdx": {
+            "category": "MLyre",
+            "order": 20
+        },
+        "developer/reference/inference-packages.md": {
+            "category": "MLyre",
+            "order": 10
+        },
+        "developer/reference/evaluation-benchmarks.mdx": {
+            "category": "MLyre",
+            "order": 20
+        }
+    },
+    "benchmarks": {
+        "reports": {
+            "evaluation": "evaluation-benchmarks.mdx"
+        }
+    }
+}

@@ -1,0 +1,68 @@
+{
+    "id": "data",
+    "title": "DataLyre",
+    "sections": [
+        "developer/data-and-storage.md",
+        "developer/reference/viewer-results/media.mdx",
+        "developer/reference/viewer-results/tables.mdx",
+        "user/annotations.mdx",
+        "user/datasets.mdx",
+        "user/media-and-streams.mdx",
+        "developer/testing-media.md"
+    ],
+    "navigation": {
+        "user/datasets.mdx": {
+            "category": "DataLyre",
+            "order": 10
+        },
+        "user/annotations.mdx": {
+            "category": "DataLyre",
+            "order": 20
+        },
+        "user/media-and-streams.mdx": {
+            "category": "DataLyre",
+            "order": 30
+        },
+        "developer/data-and-storage.md": {
+            "category": "DataLyre",
+            "order": 10
+        },
+        "developer/testing-media.md": {
+            "category": "DataLyre",
+            "order": 20
+        },
+        "developer/reference/viewer-results/tables.mdx": {
+            "category": "DataLyre",
+            "order": 30
+        },
+        "developer/reference/viewer-results/media.mdx": {
+            "category": "DataLyre",
+            "order": 40
+        }
+    },
+    "benchmarks": {
+        "viewers": {
+            "tables": [
+                "Tables, signals and charts",
+                [
+                    "table",
+                    "signal",
+                    "figure"
+                ]
+            ],
+            "media": [
+                "Images and media",
+                [
+                    "image",
+                    "audio",
+                    "video"
+                ]
+            ]
+        },
+        "fixtures": [
+            "audio-video",
+            "images",
+            "tables"
+        ]
+    }
+}

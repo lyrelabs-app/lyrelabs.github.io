@@ -1,0 +1,194 @@
+---
+title: "Bibliographies with BibLaTeX and Biber"
+---
+
+# Bibliographies with BibLaTeX and Biber
+
+Use `biblatex` to choose how citations appear in a manuscript. Biber reads the records, applies the sorting rules and writes the `.bbl` file that LaTeX reads on the next pass. If a journal template already calls `\bibliographystyle` and `\bibliography`, follow the [BibTeX example](latex.mdx#cite-a-bibtex-library) for that template.
+
+## Compile an author–year bibliography
+
+1. Save the records below as `references.bib` beside `main.tex`. The examples on this page already include that file.
+2. Open <UIPath path="Compile options" /> and select <UIPath path="Engine > LuaLaTeX" />. Under <UIPath path="Package bundle" />, select <UIPath path="Extra (includes biblatex)" />.
+3. Leave <UIPath path="Bibliography" /> and <UIPath path="Rerun LaTeX" /> on <UIPath path="Automatic" />. Select <UIPath path="Compile" /> and check the names and years in the text against the entries at the end.
+
+```bibtex title="references.bib" viewer height=280
+@article{knuth1984literate,
+  author       = {Knuth, Donald E.},
+  title        = {Literate Programming},
+  journaltitle = {The Computer Journal},
+  date         = {1984},
+  volume       = {27},
+  number       = {2},
+  pages        = {97--111}
+}
+
+@book{chatelet1740,
+  author   = {du Châtelet, Émilie},
+  title    = {Institutions de physique},
+  date     = {1740},
+  publisher = {Louis-François Prault}
+}
+
+@book{kierkegaard1843,
+  author   = {Kierkegaard, Søren},
+  title    = {Frygt og Bæven},
+  date     = {1843}
+}
+
+@xdata{macmillan,
+  publisher = {Macmillan and Co.},
+  location  = {London}
+}
+
+@book{wonderland,
+  author = {Carroll, Lewis},
+  title  = {Alice's Adventures in Wonderland},
+  date   = {1866},
+  xdata  = {macmillan}
+}
+
+@book{lookingglass,
+  author = {Carroll, Lewis},
+  title  = {Through the Looking-Glass, and What Alice Found There},
+  date   = {1872},
+  xdata  = {macmillan}
+}
+```
+
+The `backend=biber` option selects the bibliography processor. Include the `.bib` extension in `\addbibresource`. Use `\textcite` when the author forms part of the sentence and `\parencite` when the whole citation belongs in parentheses.
+
+```latex compile engine=lualatex bundle=extra
+\documentclass[11pt]{article}
+\usepackage[paperwidth=16cm,paperheight=14cm,margin=14mm]{geometry}
+\usepackage{xcolor}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{references.bib}
+\definecolor{bay}{HTML}{16567A}
+\pagestyle{empty}
+\begin{document}
+\noindent{\sffamily\small\color{bay} TYPESETTING \hfill NOTE 01}
+\section*{Ordering an index}
+\textcite{knuth1984literate} describes the role of an index in a
+literate program. An index to the two Alice books needs a way
+to distinguish passages by the same author
+\parencite{wonderland,lookingglass}.
+\renewcommand{\bibfont}{\small}
+\setlength{\bibitemsep}{5pt}
+\printbibliography[title={\textcolor{bay}{Sources}}]
+\end{document}
+```
+
+## Sort names with accents
+
+Save the file as UTF-8 and keep the original spelling of each name. For [Institutions de physique](https://fr.wikisource.org/wiki/Institutions_de_physique), enter the author as `du Châtelet, Émilie`. Biber sorts `nyt` entries by name, then year and title. The selected font must contain the characters in the records. For a collection in several scripts, assign a font to each language as in [Fonts and languages](latex.mdx#fonts-and-languages).
+
+```latex compile engine=lualatex bundle=extra
+\documentclass[11pt]{article}
+\usepackage[paperwidth=16cm,paperheight=11cm,margin=14mm]{geometry}
+\usepackage{xcolor}
+\usepackage[backend=biber,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+\definecolor{plum}{HTML}{582D54}
+\pagestyle{empty}
+\begin{document}
+\noindent{\sffamily\small\color{plum} SPECIAL COLLECTIONS \hfill READING ROOM}
+\par\medskip
+{\color{plum}\hrule}
+\nocite{kierkegaard1843,chatelet1740,knuth1984literate}
+\setlength{\bibitemsep}{9pt}
+\printbibliography[title={From Châtelet to Knuth}]
+\medskip
+\noindent\textit{Catalogue note.} Look under C for Émilie du Châtelet.
+The catalogue prints the particle \emph{du} before the surname.
+\end{document}
+```
+
+## Share publication details with xdata
+
+The London editions of [Alice’s Adventures in Wonderland](https://www.loc.gov/item/30004663/) and [Through the Looking-Glass](https://www.gutenberg.org/ebooks/12) share a publisher. Each record points to `macmillan` through `xdata`. Biber fills in the shared fields before formatting the entries. A value on an individual book takes precedence, so an edition published in a different city can override `location` alone.
+
+```latex compile engine=lualatex bundle=extra
+\documentclass[11pt]{article}
+\usepackage[paperwidth=16cm,paperheight=10cm,margin=14mm]{geometry}
+\usepackage{xcolor}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{references.bib}
+\definecolor{sea}{HTML}{11665F}
+\pagestyle{empty}
+\begin{document}
+\noindent{\sffamily\small\color{sea} LEWIS CARROLL \hfill LONDON}
+\section*{Two ways into Wonderland}
+Alice follows a rabbit down a hole in the first book. In the
+second, she climbs through a looking-glass into a room where
+the writing runs backwards.
+\nocite{wonderland,lookingglass}
+\printbibliography[title={\textcolor{sea}{London editions}}]
+\end{document}
+```
+
+## Abbreviate a journal for one manuscript
+
+A publisher may ask for shortened journal names while the shared library stores full titles. Apply a source map to `journaltitle` in the preamble. Biber substitutes `Comput. J.` in the generated entry and keeps the full title in `references.bib`.
+
+```latex compile engine=lualatex bundle=extra
+\documentclass[11pt]{article}
+\usepackage[paperwidth=16cm,paperheight=10cm,margin=14mm]{geometry}
+\usepackage{xcolor}
+\usepackage[backend=biber]{biblatex}
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldsource=journaltitle,
+            match=\regexp{^The\s+Computer\s+Journal$},
+            replace={Comput. J.}]
+    }
+  }
+}
+\addbibresource{references.bib}
+\definecolor{rust}{HTML}{98421F}
+\pagestyle{empty}
+\begin{document}
+\noindent{\sffamily\small\color{rust} COPY DESK \hfill PROOF 02}
+\section*{Room for a shorter title}
+The library card gives the journal's full name,
+\emph{The Computer Journal}. In the narrow column of the
+printed review, the editor uses the short form below.
+\nocite{knuth1984literate}
+\printbibliography[title={\textcolor{rust}{Print edition}}]
+\end{document}
+```
+
+## Print two lists from the same records
+
+Use a separate `refcontext` for each ordering. The first list groups the two books by Carroll ahead of the article by Knuth. The second starts with the 1984 article and follows publication years in descending order. Within a year, `ydnt` sorts entries by name and title.
+
+```latex compile engine=lualatex bundle=extra
+\documentclass[11pt]{article}
+\usepackage[paperwidth=16cm,paperheight=14cm,margin=14mm]{geometry}
+\usepackage{xcolor}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{references.bib}
+\definecolor{ink}{HTML}{254F72}
+\pagestyle{empty}
+\begin{document}
+\noindent{\sffamily\small\color{ink} LIBRARY INDEX \hfill 1866--1984}
+\par\medskip
+{\color{ink}\hrule}
+\nocite{wonderland,lookingglass,knuth1984literate}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibitemsep}{5pt}
+\begin{refcontext}[sorting=nyt]
+  \printbibliography[title={\textcolor{ink}{By author}}]
+\end{refcontext}
+\bigskip
+{\color{ink}\hrule}
+\begin{refcontext}[sorting=ydnt]
+  \printbibliography[title={\textcolor{ink}{Newest first}}]
+\end{refcontext}
+\end{document}
+```
+
+## Check unresolved citations
+
+If the PDF shows a citation key in bold, open <UIPath path="Execution > Compiler log" />. Check the spelling of the key and the path in `\addbibresource`, then look for the first Biber error. After correcting a record, compile again with automatic passes. For a submission that requires the generated bibliography, [export the BBL file](latex.mdx#export-a-pdf-or-submission-files) from the successful build.

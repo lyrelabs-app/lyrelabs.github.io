@@ -1,0 +1,49 @@
+{
+    "id": "scilyre",
+    "title": "SciLyre",
+    "sections": [
+        "user/scientific-viewers-and-simulation.mdx",
+        "developer/reference/viewer-results/measurements.mdx",
+        "developer/reference/viewer-results/maps.mdx"
+    ],
+    "navigation": {
+        "user/scientific-viewers-and-simulation.mdx": {
+            "category": "SciLyre",
+            "order": 10
+        },
+        "developer/reference/viewer-results/measurements.mdx": {
+            "category": "SciLyre",
+            "order": 10
+        },
+        "developer/reference/viewer-results/maps.mdx": {
+            "category": "SciLyre",
+            "order": 20
+        }
+    },
+    "benchmarks": {
+        "viewers": {
+            "measurements": [
+                "Scientific data",
+                [
+                    "volume",
+                    "field",
+                    "fits",
+                    "molecule",
+                    "sequence"
+                ]
+            ],
+            "maps": [
+                "Maps and networks",
+                [
+                    "network",
+                    "map"
+                ]
+            ]
+        },
+        "fixtures": [
+            "maps",
+            "measurements",
+            "science"
+        ]
+    }
+}

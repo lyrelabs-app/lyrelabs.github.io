@@ -1,0 +1,92 @@
+---
+title: "Follow and create walkthroughs"
+---
+
+# Follow and create walkthroughs
+
+A walkthrough is a saved sequence of guided steps stored inside a project to onboard collaborators, document an analysis, or demonstrate a repeatable workflow. Each step can pair written instructions with on-screen spotlights, user-triggered actions, and static screenshots or short recordings.
+
+## Follow a project guide
+
+Example projects can open their main walkthrough automatically on first visit. Read each step, use its spotlight or action button to reach the relevant control, or choose <UIPath path="Skip for now" /> to explore freely. Open <UIPath path="Walkthroughs" /> in the project sidebar at any time to search, resume, replay, or edit guides.
+
+Select **Set as main walkthrough** on the guide that new visitors should encounter first, since only the main guide launches automatically. Changing the main guide keeps individual reader progress intact across all other guides. Deleting the main guide promotes the original guide when present, or selects the first remaining guide in file order. Disabling the Walkthroughs plugin hides the feature while preserving saved guides inside the project.
+
+<Screenshot id="walkthrough-start" />
+
+## Create a walkthrough
+
+1. Open <UIPath path="Walkthroughs" /> and select <UIPath path="Create walkthrough" />, or open an existing guide to edit.
+2. Add a step with a concise title, clear instructions, and the expected visible outcome.
+3. Attach a modal explanation, an on-screen spotlight, or a direct workspace action.
+4. For spotlight steps, select <UIPath path="Pick on screen" /> and choose a supported UI target.
+5. Attach a screenshot when a single view suffices (or record a short clip for multi-step interactions), then preview the sequence before saving.
+
+<Screenshot id="walkthrough-editor" />
+<Screenshot id="walkthrough-spotlight" />
+
+## Introduce an experiment
+
+Keep setup instructions in the project walkthrough. Create a second walkthrough for participants to show how to start the task, respond and finish. Use a practice trial so the recording does not reveal the answers.
+
+1. Open the design in <UIPath path="Experiments" /> and choose <UIPath path="Participant view" />.
+2. Select <UIPath path="Save and preview" />, then <UIPath path="Open in new window" />. Check which inputs and controls participants can use.
+3. In the participant walkthrough, [record the preview window](#record-a-visual-instruction) or import a clip. Add a short written instruction so participants can start without playing the video.
+4. Return to <UIPath path="Participant view" />. Under <UIPath path="Walkthrough before the first trial" />, select the participant walkthrough. Save and preview the experiment again.
+
+The introduction includes the step titles, instructions and media. Project actions and spotlights stay in the workspace. Participants select <UIPath path="Continue" /> to enter the task.
+
+## Record a visual instruction
+
+Choose <UIPath path="Screenshot" /> when a single frame answers the step, <UIPath path="Record" /> when motion or state changes need demonstration, or <UIPath path="Import media" /> to reuse an existing asset.
+
+1. Select <UIPath path="Record" /> on the target step.
+2. Under <UIPath path="Recording and presentation timing" />, select a frame rate and enable <UIPath path="Prepare and focus before clicks" />.
+3. Select <UIPath path="Choose source" />, select a source type in the input source manager, and select <UIPath path="Choose source" /> again to connect. To capture workspace interactions, choose Display, share the current LyreLabs tab, and click <UIPath path="Start recording" />. The controls hide automatically before recording starts.
+4. Move to the target control, pause briefly so its label or tooltip is legible, and click. Keep dynamic scenes running long enough for the resulting state change to register clearly.
+5. Select <UIPath path="Finish" /> or press Alt+Shift+X, then wait for publication to finish.
+
+<Screenshot id="walkthrough-capture" />
+<Walkthrough id="author-walkthrough" />
+
+### Set the pace
+
+Presentation timing defaults control how clicks are framed during publication:
+
+| Option | Default |
+| --- | --- |
+| <UIPath path="Cursor approach (seconds)" /> | 0.55 s |
+| <UIPath path="Zoom transition (seconds)" /> | 0.45 s |
+| <UIPath path="Pre-click reading time (seconds)" /> | 1.8 s |
+| <UIPath path="Post-click focus (seconds)" /> | 1 s |
+| <UIPath path="Magnification" /> | 1.8× |
+
+For silent captures of the current tab, the publisher holds the pre-click frame briefly so the cursor approaches the target and focus settles before showing the click while leaving the original session untouched. Captures with audio keep original wall-clock timing instead, so pause briefly over each target before clicking while recording. While LyreLabs or the floating bar has focus, press Alt+Shift+Z to insert a manual focus highlight, Alt+Shift+P to pause or resume, and Alt+Shift+X to finish.
+
+When recording an independent source such as a camera or embedded viewer, the control bar stays inside the workspace and outside the captured frame. When sharing a browser tab or window, supported browsers open the bar in an always-on-top window. If that window is unavailable or you share an entire monitor, the bar hides during capture and reappears when paused. External screens keep the native cursor. When capturing the active LyreLabs tab, enable <UIPath path="Present cursor, click rings and focus zoom when sharing this LyreLabs tab" /> so the publisher draws a high-contrast custom pointer and expanding click rings when the browser omits its own cursor, or adds rings and zoom over the retained native cursor (shown on the ready bar before capture starts).
+
+### Choose an input
+
+The capture picker reuses the connectors from <UIPath path="Manage sources" />, supporting displays, cameras, microphones, network streams, authorized remote channels, recorded packet streams, and project views or 3D cameras. Selecting a display captures the chosen screen or window, whereas selecting a project view isolates only that viewport. Microphone captures render an audio waveform, and non-visual packet streams render as a data monitor. The underlying editable session stores packets up to the portable media budget while the walkthrough step holds the rendered illustration.
+
+### Review the published illustration
+
+Open the presentation editor on a recorded illustration and toggle <UIPath path="Preview published timing" /> to check zoom transitions and reading pauses. Turn the preview off to edit focus intervals and callouts directly on the original recording timeline. Adjust frame rate, magnification, cursor styling, focus regions, and callouts as needed, and use <UIPath path="Click rings (native cursor retained)" /> to tune click markers separately whenever the browser kept its native pointer. Select <UIPath path="Render illustration" /> to publish updates while keeping the raw source session intact for future revisions.
+
+<Screenshot id="walkthrough-presentation" />
+
+Scope each recording to a single task. Pause so labels remain readable before every click, and keep the finished outcome on screen long enough to verify.
+
+For detailed timeline, grading, or annotation edits, select <UIPath path="Edit in Explore" />, modify the media using standard Explore tools, and choose <UIPath path="Apply edits and save walkthrough" /> to render the composition, save a new editable session, and update the walkthrough step while preserving the original capture. See [Settings and plugins](settings-and-plugins.mdx) for capture quality presets.
+
+## Ask Chat to author a guide
+
+Project Chat can read the walkthrough schema, validate step definitions, save edits, and publish illustrations from an approved saved recording or media composition using the same pipeline invoked by documentation automation.
+
+Browser screen-sharing permissions remain under user control. Chat cannot open the screen-capture picker or grant recording access on its own, so capture a source or attach an approved saved session before asking Chat to render an illustration.
+
+Always review assistant-generated steps and rendered media before publishing. Maintainers automating walkthrough creation can read the [developer walkthrough contract](../developer/project-walkthroughs.md).
+
+## Share and revise a guide
+
+Save changes before exporting the project and step through the guide in a fresh working copy. Every direct-action step should also describe how to perform the operation manually in case recipients work with different local paths or permissions. Preserve step IDs when revising an existing walkthrough so reader progress reconciles accurately, and refresh illustrations whenever the UI or procedure changes.

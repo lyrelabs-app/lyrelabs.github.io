@@ -1,0 +1,234 @@
+---
+title: "TeXlyre workspace and compilation"
+---
+
+# TeXlyre workspace and compilation
+
+Open a manuscript in TeXlyre to edit its source and preview the compiled document in the same workspace. The preview appears beside the source on a wide screen and below it on a narrow screen.
+
+<Screenshot id="texlyre-source" />
+
+To try the presentation in the walkthrough, open **Presentations · Touying Metropolis** from the project gallery and select `main.typ`. In <UIPath path="Compile options > Output format" />, choose **SVG** and select <UIPath path="Compile" />. Scroll over the preview to move through the slides and watch the illustrations animate.
+
+<Walkthrough id="texlyre-source" />
+
+## Workspace layout and starter templates
+
+Use the menu beside the file tabs to select <UIPath path="Save" /> or <UIPath path="Save all" />. Select <UIPath path="Download project" /> to save an archive of the project files. For the compiled document, open <UIPath path="Download project options" /> beside the download button and select <UIPath path="Export" />. Open <UIPath path="Export options" /> beside that action to choose [LaTeX submission files](latex.mdx#export-a-pdf-or-submission-files) or run a new export.
+
+On a phone, use <UIPath path="Files" />, <UIPath path="IDE" />, <UIPath path="Output" /> and <UIPath path="Chat" /> to switch views. In the file tree, select <UIPath path="Move explorer to IDE" /> to show files beside the editor or <UIPath path="Move explorer to Files" /> to restore the separate view.
+
+The project gallery includes manuscripts, conference papers, talks, theses, field notes and reports. A guest session lasts 24 hours, and an account upgrade preserves open projects. When you sign in on the same browser origin, TeXlyre migrates local accounts and projects from version 1. See [Projects, storage and Chelys](projects-and-chelys.mdx) for local accounts, project transfers and passkey pairing across devices.
+
+## Compile a file project or dashboard report
+
+Open the root file and select <UIPath path="Compile options" /> beside <UIPath path="Compile" />. For a manuscript with several chapters, set <UIPath path="Main document" /> to the parent file. Select <UIPath path="Compiler" /> and <UIPath path="Output format" />, then check the version details for the selected output. If two releases support the same file, choose the release you need. TeXlyre saves the compiler, format and settings for each main document in the current browser profile.
+
+Choose a side panel, an external window or both under <UIPath path="Preview location" /> and select <UIPath path="Compile" />. Each build reads the current editor contents, so you can preview changes before you save them. Keep chapters, images, bibliographies and fonts at the paths in your source. In the full LyreLabs workspace, open <UIPath path="Tools > Run file" /> to choose the compiler and format, then select <UIPath path="Run file" /> or <UIPath path="Export" />.
+
+| Source | Browser engine | Output |
+| --- | --- | --- |
+| LaTeX `.tex` | BusyTeX with TeX Live | PDF and optional auxiliary files |
+| Typst `.typ` | Typst | PDF, SVG, HTML or paged HTML |
+| AsciiDoc `.adoc`, `.asciidoc`, `.ad`, `.asc` | Pandoc or Asciidoctor.js | HTML, PDF via Typst, Word, OpenDocument or EPUB 3 |
+| Djot `.dj`, `.djot` | Pandoc | HTML, PDF via Typst, Word, OpenDocument or EPUB 3 |
+| Quarto `.qmd`, Markdown, Jupyter `.ipynb` | Pandoc for static documents | HTML, Word or OpenDocument |
+| Quarto `.qmd` or `.Rmd` with Python or R | TeXlyre execution adapter and Pandoc | HTML, Word or OpenDocument |
+
+For a dashboard report, open <UIPath path="Evaluation > Reports" />, choose the report and select <UIPath path="Compile" />. Under <UIPath path="Source format" />, select <UIPath path="Quarto" />, <UIPath path="LaTeX" /> or <UIPath path="Typst" />. Choose the compiler and output format, review <UIPath path="Compiler settings" /> and select <UIPath path="Compile" /> to preview the report. Select <UIPath path="Edit in IDE" /> to copy the source and its `charts/chart-N.png` and `tables/table-N.md` assets into the linked file project.
+
+## AsciiDoc and Djot
+
+Open <UIPath path="Publication · AsciiDoc starter" /> or <UIPath path="Publication · Djot starter" /> in the gallery. Edit `main.adoc` or `main.dj` and compile the file to see your changes. For a table in a separate file and a cross-reference, open <UIPath path="Publication · AsciiDoc tide gauge report" />. Open <UIPath path="Publication · Djot seed trial" /> for a pipe table, equation, footnote and code listing.
+
+For AsciiDoc, open <UIPath path="Compile options > Compiler" /> and choose the Pandoc or Asciidoctor.js release. Select <UIPath path="Output format > HTML" /> to preview Asciidoctor.js styles, attributes, conditional text and admonitions. Use `include::chapter.adoc[]` to include a project file relative to the current file. Asciidoctor.js restricts includes to the project. For Ruby extensions or custom PDF themes, [connect a typesetter](#connect-a-typesetter) that supports them.
+
+Djot uses Pandoc in the browser. For AsciiDoc, Asciidoctor.js passes its rendered content to Pandoc for bibliography processing and exports to other formats. Select <UIPath path="Output format > PDF" /> to typeset either language with Typst. The temporary Typst source stays in memory, and the PDF layout can differ from the HTML preview. Enable <UIPath path="Compiler settings > Load project fonts" /> to use fonts from the project.
+
+<Screenshot id="texlyre-asciidoc-compiler" />
+
+### Calculate a voltage divider in AsciiDoc
+
+Select <UIPath path="Compile HTML" /> for the Asciidoctor.js layout. The attribute `{supply}` sets the input voltage in the introduction and the table caption. Save the circuit diagram beside `divider.adoc` when copying the files to a project. Switch to <UIPath path="PDF" /> to compare the table and the calculation after conversion through Pandoc and Typst.
+
+<details>
+<summary>Circuit diagram for the voltage divider</summary>
+
+```svg title="divider.svg"
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190">
+  <rect width="440" height="190" rx="10" fill="#edf5fa"/>
+  <g stroke="#194464" stroke-width="3" fill="white">
+    <path d="M100 25H205V165H100M205 95H332" fill="none"/>
+    <rect x="194" y="38" width="22" height="44"/>
+    <rect x="194" y="108" width="22" height="44"/>
+    <circle cx="100" cy="25" r="5"/>
+    <circle cx="100" cy="165" r="5"/>
+    <circle cx="205" cy="95" r="4" fill="#194464"/>
+    <circle cx="332" cy="95" r="5" fill="#f7ac53"/>
+  </g>
+  <g font-size="16" font-family="Libertinus Serif, serif" fill="#15374f">
+    <text x="54" y="31">5 V</text><text x="54" y="171">0 V</text>
+    <text x="231" y="66">R1 = 1 kΩ</text><text x="231" y="136">R2</text>
+    <text x="347" y="101">Vout</text>
+  </g>
+</svg>
+```
+
+</details>
+
+```asciidoc compile compiler=browser.asciidoctor format=html,pdf title="divider.adoc" height=560
+= A two-resistor voltage divider
+:supply: 5 V
+:table-caption!:
+
+Two resistors in series divide a {supply} input.
+The output is the voltage across the lower resistor, R2.
+The upper resistor, R1, has a resistance of *1 kΩ*.
+
+image::divider.svg[Output taken at the junction of R1 and R2,440]
+
+== Output voltage
+
+With no load connected, both resistors carry the same current.
+The voltage ratio follows from Ohm's law.
+
+ Vout = Vin × R2 / (R1 + R2)
+
+.Outputs for a {supply} supply
+[cols="2,>1,>1",options="header"]
+|===
+| R2 | Fraction | Output
+| 1 kΩ | 1/2 | 2.50 V
+| 3 kΩ | 3/4 | 3.75 V
+| 4 kΩ | 4/5 | 4.00 V
+|===
+
+NOTE: A load across R2 changes the lower resistance.
+Use the parallel combination of R2 and the load in the calculation.
+```
+
+### Compare robot arm positions in Djot
+
+Compile the kinematics note and compare the link lengths with the positions in the [LaTeX slide deck](latex.mdx#present-a-tagged-slide-deck). The Djot table adds the intermediate position with a right angle at the elbow. Follow the footnote for the angle convention. When copying the files, save the arm diagram beside `reach.dj`.
+
+<details>
+<summary>Link positions for the robot arm</summary>
+
+```svg title="arm.svg"
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <rect width="480" height="160" rx="10" fill="#edf5fa"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <path d="M20 95H95 M188 95H263 M360 95H435" stroke="#194464"/>
+    <path d="M95 95H145 M263 95V45 M435 95H385" stroke="#a63b20"/>
+  </g>
+  <g fill="white" stroke="#163e54" stroke-width="3">
+    <circle cx="20" cy="95" r="8"/><circle cx="95" cy="95" r="6"/>
+    <circle cx="188" cy="95" r="8"/><circle cx="263" cy="95" r="6"/>
+    <circle cx="360" cy="95" r="8"/><circle cx="435" cy="95" r="6"/>
+  </g>
+  <g font-size="16" text-anchor="middle" font-family="Libertinus Serif, serif" fill="#15374f">
+    <text x="80" y="134">0° · 50 cm</text>
+    <text x="240" y="134">90° · 36.1 cm</text>
+    <text x="400" y="134">180° · 10 cm</text>
+  </g>
+</svg>
+```
+
+</details>
+
+```djot compile format=html,pdf title="reach.dj" height=520
+# How far can the tip reach?
+
+A planar arm has a *30 cm* upper link and a *20 cm* lower link.
+The shoulder remains fixed while the elbow rotates.[^zero]
+
+![The shorter link extends, turns upwards and folds back over the longer link.](arm.svg)
+
+## Distance from the shoulder
+
+| Elbow angle | Configuration | Reach |
+|:------------|:--------------|------:|
+| 0°          | Extended      | 50 cm |
+| 90°         | Right angle   | 36.1 cm |
+| 180°        | Folded        | 10 cm |
+
+At a right angle, the links form the two short sides of a
+right triangle. The distance to the tip is the square root
+of `30² + 20²`, rounded to the nearest millimetre.
+
+> The tip can reach the outer edge of a circle of radius
+> 50 cm. It cannot reach the central 10 cm around the shoulder.
+
+[^zero]: Zero degrees means both links point in the same
+  direction. The model ignores joint stops and link thickness.
+```
+
+Place a BibTeX file beside the main document and enter its name under <UIPath path="Compiler settings > Bibliography file" />. Enable <UIPath path="Process citations" /> and write `cite:[smith]` in AsciiDoc or `[@smith]` in Djot. To change the citation style, enter the path to a CSL file in <UIPath path="Citation style file" />. See [References, formulas, and visual editors](references-and-editors.mdx) for bibliography tools, equation syntax and formatting.
+
+## Preview navigation and animations
+
+The preview shows the latest successful build while you edit or switch tabs. If compilation fails, open <UIPath path="Execution > Compiler log" /> and select a diagnostic with a file and line number. The editor opens the source at that line. Select <UIPath path="Raw output" /> to read the full compiler transcript.
+
+Under <UIPath path="Settings > IDE > Renderers" />, configure <UIPath path="Selectable text" /> and <UIPath path="Interactive overlays" /> for each renderer. Overlays include links to source and media controls. Hover over the preview or press `Tab` to reveal <UIPath path="Zoom in" />, <UIPath path="Zoom out" />, <UIPath path="Full screen" /> and <UIPath path="Display sizing" />. Use <UIPath path="Pan page" /> to move across a magnified page and <UIPath path="Select text" /> to copy a passage.
+
+For PDF, SVG and paged HTML, switch between <UIPath path="Continuous scrolling" /> and single pages. Hold `Ctrl` and scroll to zoom, then select a thumbnail in <UIPath path="Page overview" /> to change pages at the same scale. For LaTeX PDFs with `animate` widgets, icons or optional content groups, select <UIPath path="Play animation" /> and adjust the frame rate. The viewer blocks arbitrary PDF JavaScript. Typst SVG and HTML previews support internal links, relative audio and video links, and playback controls for animated SVG images.
+
+In the LaTeX animation example, select **Toggle annotation** on the second page to show or hide a note. Use **Swap view** to switch between layers. These controls use the layer actions stored in the PDF.
+
+Open an EPUB file in the IDE to read the chapters in publication order. The preview loads images from the book and follows links between chapters.
+
+## Source and preview synchronization
+
+Double-click a source line to see its place in the preview, or double-click the preview to open the corresponding source. The toolbar offers <UIPath path="Show in preview" /> and <UIPath path="Go to source" /> for the same actions. Under <UIPath path="Settings > IDE > Languages" />, choose a single, double or triple click for each language, or turn the trigger off. Compile again after edits to update the positions.
+
+| Output | How the viewer locates the source |
+| --- | --- |
+| LaTeX PDF | SyncTeX maps lines to regions on each page. |
+| Typst PDF and SVG | Text spans and headings identify passages across pages and included files. |
+| Quarto HTML | Headings, paragraphs and cell outputs map to source lines. |
+| Djot HTML | Pandoc supplies source positions. |
+| AsciiDoc HTML and AsciiDoc or Djot PDF | Distinct headings and text identify lines. Repeated or transformed passages can lack a unique match. |
+| PDF named destinations | Each destination needs a unique label, such as `= Results <results>` in Typst. |
+
+Enable <UIPath path="Compile on save" /> for each format under <UIPath path="Tools > Run file" /> or <UIPath path="Settings > IDE > Languages" />. Markdown, Quarto and R Markdown have separate settings. Set <UIPath path="Open main file after compilation" /> to <UIPath path="Always" /> to return to the root or <UIPath path="Never" /> to keep the current tab. Choose <UIPath path="When no matching source is active" /> to stay in a chapter of the same format.
+
+## Word count and keyboard shortcuts
+
+Set <UIPath path="Main document" /> and expand <UIPath path="Files > Statistics" /> below the outline. Counts include unsaved edits and use the active file if you leave the main document unset. TeXcount follows LaTeX `\input` commands and Wordometer follows Typst includes. AsciiDoc and Djot use the Pandoc reader for word, character, sentence, heading and equation counts, even when Asciidoctor.js compiles the document.
+
+Open <UIPath path="Detailed statistics" /> to compare sections by heading. LaTeX totals include headings and captions, while Typst reports heading counts separately. For a large document, turn off <UIPath path="Refresh statistics after editing" /> in <UIPath path="Settings > IDE > Languages" /> and select <UIPath path="Refresh" /> when you need a new count.
+
+Open <UIPath path="Settings > IDE > Viewers > Text Editor > Keyboard mode" /> to choose <UIPath path="Normal" />, <UIPath path="Emacs" />, <UIPath path="Helix" /> or <UIPath path="Vim" />. The table lists shortcuts for <UIPath path="Normal" /> mode. For a fresh build, select <UIPath path="Clear cache and compile" /> in the compiler settings. The cache stores downloaded packages separately from project files, archives and Git commits.
+
+| Keys | Action |
+| --- | --- |
+| F9 / Shift+F9 / F8 | Compile, clear cache and compile, or stop compilation |
+| Ctrl+S / Ctrl+Shift+S | Save active file or save all |
+| Ctrl+F / Ctrl+H | Find or replace in the active file |
+| Ctrl+Shift+F / Ctrl+Shift+H | Search or replace across the workspace |
+| Ctrl+I / Ctrl+Shift+I | Expand syntax selection or format document |
+| Alt+C | Toggle line comment on selection |
+| Tab / Shift+Tab | Indent or unindent |
+| Ctrl+Z / Ctrl+Y | Undo or redo |
+
+## Connect a typesetter
+
+Pair your account under <UIPath path="Settings > Connectivity > Chelys connection" /> and start a typesetter in Chelys. For a direct WebSocket connection, open <UIPath path="Settings > External tools > Typesetters" /> and import the client configuration. Check the host before you send project files, store credentials in account secrets and enable incremental transfers if available. Enabled services for the active file extension appear under <UIPath path="Compiler" /> alongside the browser engines.
+
+<Screenshot id="typesetter-settings" />
+
+For services with export formats, choose <UIPath path="Action > Export" /> and select a format. Run <UIPath path="Run file" /> in the IDE or <UIPath path="Run export" /> in the report editor. Select <UIPath path="Export" /> to save the result. For engine settings and source examples, see [LaTeX typesetting](latex.mdx), [Typst typesetting](typst.mdx) and [Quarto and notebooks](quarto-and-notebooks.mdx).
+
+## Compile in a Flow
+
+Save the file project before you choose a revision in a Flow. Keep the manuscript, analysis script, bibliography and figures in the same project so the compiler can read the script outputs. For a single document, use <UIPath path="Programming > Compile document" /> on its own. Select a saved revision and a source file, then choose <UIPath path="Edit source" />. You can edit and compile a document or run a script with the IDE disabled. Use <UIPath path="Preview" /> to inspect a document or <UIPath path="Output" /> to read a script’s log.
+
+A trial run uses your edits without saving them. Select <UIPath path="Save revision" /> to save the file, then <UIPath path="Apply settings" /> to use that revision and its settings in the block. A compiler connected to an upstream project uses the files from that block.
+
+To regenerate figures before each build, connect the two blocks in order.
+
+1. Add <UIPath path="Programming > Run project script" /> and choose the revision, entry script and runtime. Enter arguments and non-secret environment variables under <UIPath path="Launch options" />.
+2. Add <UIPath path="Programming > Compile document" />. Connect the script’s <UIPath path="project" /> output to the compiler’s <UIPath path="project" /> input. The output includes files declared in `.lyrelabs/tasks.json`.
+3. Enter a project-relative path such as `reports/analysis.typ`, choose a compiler and format, select <UIPath path="Apply settings" /> and run the Flow.
+
+Read diagnostics from <UIPath path="log" /> on either block and open the compiled document from <UIPath path="file" />. Connect <UIPath path="files" /> to <UIPath path="Pack file project" /> to archive split pages and assets. Connect a text block to <UIPath path="source" /> to override the entry file for one run. See [Build and run Flows](flows-and-environments.mdx) for execution controls.

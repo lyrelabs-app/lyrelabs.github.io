@@ -1,0 +1,38 @@
+---
+title: "Annotations"
+sidebar_position: 6
+---
+
+# Annotations
+
+Annotations attach structured observations to images, videos, recordings, and spatial scenes so you can mark regions of interest, classify entities, bracket time intervals, and record calibrated measurements. Available drawing tools adapt to the active viewer and project scope.
+
+## Draw and edit a region
+
+1. Open an image or video inside <UIPath path="Explore" />.
+2. Select a compatible geometry tool from the viewer toolbar, such as point, box, polygon, path, or mask.
+3. Draw directly on the canvas, then select the shape to drag handles or reposition it.
+4. Open <UIPath path="Inspect" /> to set labels, categories, entity identifiers, or review status.
+
+<Screenshot id="annotation-tools" />
+<Screenshot id="annotation-inspector" />
+
+Selection stays synchronized between the annotation list and the viewport. Clicking a list item focuses that shape in the viewer, clicking a shape selects its inspector fields, and undo/redo tracks geometry edits. Save a session to keep an independent review, or save the dataset when annotating a collection record.
+
+<Walkthrough id="annotate-and-save" />
+
+## Annotate temporal or paged data
+
+Pause playback on the frame you want to label, draw the geometry, and assign start and end bounds through <UIPath path="Inspect > Timing" /> or directly on the timeline. Still images do not require a time interval, whereas paged documents and ordered stacks bind each annotation to its page or observation index.
+
+## Annotate spatial data
+
+Native 3D scenes and volumetric slices support spatial points, paths, cuboids, and plane-locked labels. Always verify the active coordinate frame and display units before recording physical measurements. Molecular and simulation viewers support entity-relative labels, gaze viewers preserve ray origins, directions, and target intersections, and map viewers store coordinates in longitude and latitude.
+
+## Review a recording topic
+
+When annotating a ROS recording, choose the target camera or projected sensor topic first. Camera labels store pixel coordinates, projected LiDAR and occupancy grids store projected coordinates, and native spatial measurements retain the topic's coordinate frame alongside its topic name and timestamp. See [Review linked recordings](recording-review.mdx) for the full multi-topic workflow. Export observations independently with <UIPath path="Download annotations" />, save a session, or group finished reviews into a dataset.
+
+## Apply a Flow to a selection
+
+Select an existing annotation and run <UIPath path="Run on selection" /> to pass its geometry and source context directly into a compatible Flow (for example converting a hand-drawn polygon into an editable segmentation mask). Inspect generated shapes and labels before saving. See [Datasets](datasets.mdx) for schema completion criteria and [Build and run Flows](flows-and-environments.mdx) for reusable pipelines.

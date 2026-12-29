@@ -1,0 +1,69 @@
+{
+    "id": "texlyre",
+    "title": "TeXlyre",
+    "sections": [
+        "user/publishing.mdx",
+        "user/latex.mdx",
+        "user/biblatex.mdx",
+        "user/typst.mdx",
+        "user/quarto-and-notebooks.mdx",
+        "user/references-and-editors.mdx",
+        "developer/reference/publication-benchmarks.mdx",
+        "developer/reference/viewer-results/documents.mdx",
+        "developer/testing-publication.md"
+    ],
+    "navigation": {
+        "user/publishing.mdx": {
+            "category": "TeXlyre",
+            "order": 10
+        },
+        "user/latex.mdx": {
+            "category": "TeXlyre",
+            "order": 20
+        },
+        "user/biblatex.mdx": {
+            "category": "TeXlyre",
+            "order": 25
+        },
+        "user/typst.mdx": {
+            "category": "TeXlyre",
+            "order": 30
+        },
+        "user/quarto-and-notebooks.mdx": {
+            "category": "TeXlyre",
+            "order": 40
+        },
+        "user/references-and-editors.mdx": {
+            "category": "TeXlyre",
+            "order": 50
+        },
+        "developer/testing-publication.md": {
+            "category": "TeXlyre",
+            "order": 10
+        },
+        "developer/reference/publication-benchmarks.mdx": {
+            "category": "TeXlyre",
+            "order": 20
+        },
+        "developer/reference/viewer-results/documents.mdx": {
+            "category": "TeXlyre",
+            "order": 30
+        }
+    },
+    "benchmarks": {
+        "viewers": {
+            "documents": [
+                "PDF documents",
+                [
+                    "pdf"
+                ]
+            ]
+        },
+        "reports": {
+            "publication": "publication-benchmarks.mdx"
+        },
+        "fixtures": [
+            "documents"
+        ]
+    }
+}

@@ -1,0 +1,64 @@
+---
+title: "Project Chat"
+sidebar_position: 12
+---
+
+# Project Chat
+
+Project Chat separates team discussion from model assistance. Select **Collaborators** to message people in the shared project room, or switch to **AI chat** to work with a configured model on project resources.
+
+## Talk with collaborators
+
+Open <UIPath path="Chat > Collaborators" /> and post in **General**, pressing **Enter** to send or **Shift+Enter** to insert a newline. Select **New conversation** to branch a dedicated topic whose title comes from its first message. Everyone holding the project link can read shared messages and display names, and the project retains the most recent 512 messages across topics. Messages written offline sync once a peer reconnects, while unsent drafts stay local to the current window.
+
+Choose **Attach files** to share up to four files totalling 16 MiB per message. You can send files on their own. Keep the project open while collaborators download the files. After a download, that device can share the file with other project members. Removing a file from a draft leaves the original file on your device.
+
+The **Chat** badge counts unread messages from collaborators and replies from the assistant. Opening a conversation clears its count on this device. Other conversations retain their counts.
+
+Choose **Draft an AI prompt** on a collaborator’s message to copy its text into **AI chat**. Review the prompt, history and attachments before sending. To share an assistant’s reply with colleagues, choose **Draft a message to collaborators** and check the active topic. Both actions preserve your existing drafts. Only the text you send appears in the destination chat.
+
+## Start or join a project call
+
+Open <UIPath path="Chat > Collaborators" /> and choose **Project call** beside **Attach files**. Select **Share a source** and leave **Call project collaborators** selected. Everyone connected to the project receives a separate invitation for each source, even when you start the call in a conversation with one person. Each recipient can accept or decline each invitation.
+
+To show a presentation and a camera together, keep the source selector open while you add the two feeds.
+
+1. Choose **Camera**, select the device and enter a name. Select **Include audio** if you want to speak through its microphone.
+2. Choose **Share and add another**. The camera starts broadcasting and appears above the selector. Use the preview button to check the picture.
+3. Select **Display** and choose **Start broadcasting**. In the browser prompt, choose the tab, window or display to share. If both sources capture the same sound, turn off audio on one of them.
+4. Choose **Gallery** to view both feeds. To end one feed, choose **Stop broadcasting** on its tile.
+
+Accepting opens the incoming view. Your own camera and microphone stay off until you share a source. Use **Add broadcast** to share your own feed or watch another collaborator. Choose **Gallery** to see everyone, or **Focus view** to keep a presentation large with a second camera inset. You can also switch to a floating window, side panel or full screen. Drag the handle on the floating window to move it, or focus the handle and use the arrow keys.
+
+**Mute broadcast audio** silences the sound you send while keeping the original Explore input active. **Mute** on an incoming view changes only your playback. Use **Stop broadcasting** to end one source or **Leave call** to close the call views and stop the sources you shared in the call. Other broadcasts and participant monitors stay open. Inputs connected separately in Explore stay connected.
+
+To let colleagues watch a workspace page at their convenience, [share a live page](projects-and-chelys.mdx#share-a-live-page).
+
+For a movement review, attach the scoring sheet in **Collaborators**, then share the camera view. A colleague can download the sheet before accepting the call. Open **Add broadcast** again to share a second source, such as a plot from Explore.
+
+<Walkthrough id="project-call" />
+
+The camera feed uses a cropped excerpt from [Strength Training Circuit – Forward Lunge](https://commons.wikimedia.org/wiki/File:Strength_Training_Circuit-_Forward_Lunge.webm) by the US Army Combat Fitness Test, in the public domain in the United States.
+
+## Work with the project assistant
+
+Switch to **AI chat**, open <UIPath path="Chat > Configure chat provider" /> in the header, and choose a provider and model. Select **Project actions** in the same header to inspect which workspace tools are exposed to the assistant, then attach the files or observations you want to examine and submit your prompt.
+
+<Screenshot id="project-chat" />
+
+Review every proposed tool action and its scope before approving modifications. When a completed action returns a resource card, open the resource in its workspace page to verify the result directly. For concrete workflows, see [Check a CAD design](cad-design.mdx#check-a-cad-design) and [Inspect a model or circuit](circuit-design.mdx#inspect-a-model-or-circuit).
+
+### Manage approvals
+
+Open <UIPath path="Chat permissions" /> to audit previously granted approvals, pre-approve routine read actions, or revoke permissions so future calls ask for confirmation again.
+
+<Screenshot id="chat-permissions" />
+<Walkthrough id="chat-approval" />
+
+## Inspect and share a view
+
+You can ask the assistant to read the active project selection, locate a resource, or open a supported workspace view. When an action returns a navigation card, open it to work directly inside that page, and approve view captures before attaching them to a conversation. The assistant executes saved Flows through their standard execution contract, while playback and viewer interactions that have no registered project command stay under manual workspace control.
+
+## Author a project walkthrough
+
+Follow [Follow and create walkthroughs](author-walkthroughs.mdx) to build interactive guides by hand or collaborate with the assistant to assemble and validate steps.

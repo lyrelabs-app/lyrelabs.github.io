@@ -1,0 +1,29 @@
+{
+    "id": "explyre",
+    "title": "ExpLyre",
+    "sections": [
+        "developer/reference/import-results/experiments.mdx",
+        "user/psychopy.mdx",
+        "developer/testing-experiments.md"
+    ],
+    "navigation": {
+        "user/psychopy.mdx": {
+            "category": "ExpLyre",
+            "order": 10
+        },
+        "developer/testing-experiments.md": {
+            "category": "ExpLyre",
+            "order": 10
+        },
+        "developer/reference/import-results/experiments.mdx": {
+            "category": "ExpLyre",
+            "order": 20
+        }
+    },
+    "benchmarks": {
+        "imports": {
+            "psychopy": "PsychoPy Builder",
+            "form-imports": "Questionnaires and polls"
+        }
+    }
+}

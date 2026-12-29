@@ -1,0 +1,46 @@
+{
+    "id": "simlyre",
+    "title": "SimLyre",
+    "sections": [
+        "developer/reference/simulation-and-viewers.md",
+        "user/environment-design.mdx",
+        "user/simulation-and-training.mdx",
+        "user/recording-review.mdx",
+        "developer/reference/viewer-results/robots.mdx"
+    ],
+    "navigation": {
+        "user/environment-design.mdx": {
+            "category": "SimLyre",
+            "order": 10
+        },
+        "user/simulation-and-training.mdx": {
+            "category": "SimLyre",
+            "order": 20
+        },
+        "user/recording-review.mdx": {
+            "category": "SimLyre",
+            "order": 30
+        },
+        "developer/reference/simulation-and-viewers.md": {
+            "category": "SimLyre",
+            "order": 10
+        },
+        "developer/reference/viewer-results/robots.mdx": {
+            "category": "SimLyre",
+            "order": 20
+        }
+    },
+    "benchmarks": {
+        "viewers": {
+            "robots": [
+                "Robot descriptions",
+                [
+                    "robot"
+                ]
+            ]
+        },
+        "fixtures": [
+            "robots"
+        ]
+    }
+}

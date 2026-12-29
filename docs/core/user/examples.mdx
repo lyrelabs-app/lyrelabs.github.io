@@ -1,0 +1,66 @@
+---
+title: "Example projects"
+sidebar_position: 14
+---
+
+# Example projects
+
+Every example in the catalogue opens an independent working copy containing datasets, saved sessions, Flows, environments, source files, and an optional project walkthrough. Open <UIPath path="Example projects" /> from the Projects dashboard, filter by research area or execution backend, and select <UIPath path="New project" /> to start.
+
+<Screenshot id="project-gallery" />
+
+## Choose an example by task
+
+Check each project's runtime requirements before opening it, since some examples depend on staged browser engines, a connected Chelys service, or an external recording file.
+
+| Area | Example and suggested task |
+| --- | --- |
+| Image analysis | <UIPath path="Photographic inspection and preprocessing" />: inspect photos, annotate regions, and grade or crop a source |
+| Multivariate analysis | <UIPath path="Wine chemical fingerprints" />: vary PCA parameters and compare explained variance and projections |
+| Numerical modelling | <UIPath path="Simulink &amp; Xcos control workbench" />, <UIPath path="Xcos filter &amp; spectral workbench" />: simulate models and compare responses or spectra |
+| Physical modelling | <UIPath path="Shock waves and phase change" />: inspect pressure waves, heat exchange, and phase conversion |
+| Modelica | <UIPath path="Modelica constraints and circuits" />: inspect joint reactions or modify an RC circuit |
+| Physical data | <UIPath path="Optical diffraction and interference" />, <UIPath path="Volumetric CT electrode inspection" />: explore wavefields and volumetric slices |
+| Robotics | <UIPath path="Franka FR3 human–robot interaction replay" />, <UIPath path="SO-101 hardware and mock replay" />: replay robot telemetry and inspect joint trajectories |
+| 3D inspection | <UIPath path="Survey rover articulation and materials" />, <UIPath path="Protein structure and residue contacts" />: orbit 3D geometry and inspect material or residue properties |
+| Interactive environments | <UIPath path="Living Maze 3D expedition" />, <UIPath path="Robot chess" />, <UIPath path="Continuous multi-agent navigation" />: launch environments and interact with active scenes |
+| Learning control | <UIPath path="Grid-world reinforcement learning" />, <UIPath path="CartPole reinforcement learning" />, <UIPath path="Humanoid balance and standing" />: examine training setups and evaluate policies |
+| Code development | <UIPath path="Python scripting" />, <UIPath path="Multi-language application development" />: edit, run, and debug tasks in the IDE |
+
+## Play an interactive environment
+
+Open <UIPath path="Living Maze 3D expedition" />, start the experiment in Explore, and click inside the input focus area to drive the scene with the mapped movement and interaction keys. Follow the alien through the maze with WASD or the arrow keys. When it turns to face you in the clearing, press E to talk. Press 1 to continue or 2 for a hint. Open the gate with E, collect each orb with E, and match its signal at the relay with 1 or 2. Jump the conduit with Space. Once all three relays are online, walk up the ramp and press E to board the ship.
+
+Open the accompanying environment design and Flow to see how physics, rules, and input bindings connect.
+
+<Screenshot id="maze-running" />
+<Walkthrough id="maze-movement" />
+
+The <UIPath path="Continuous multi-agent navigation" /> example adds step-by-step and continuous playback controls for examining multi-agent dynamics.
+
+<Screenshot id="simulation-scene" />
+
+## Inspect a 3D model
+
+Open <UIPath path="Survey rover articulation and materials" /> and drag inside the 3D viewport to orbit the camera. Use the material-layer controls to toggle surface layers and inspect appearance independently of the underlying mesh geometry.
+
+<Screenshot id="rover-orbit" />
+<Screenshot id="rover-materials" />
+<Walkthrough id="rover-view" />
+
+## Replay a robot recording
+
+Open <UIPath path="Franka FR3 human–robot interaction replay" />. Because the arm remains nearly stationary during the opening segment, scrub the timeline to roughly 12 seconds, select <UIPath path="Play" /> to watch the manipulation sequence, and pause to examine joint states and pose controls.
+
+<Screenshot id="robot-replay-motion" />
+<Screenshot id="robot-pose-controls" />
+<Walkthrough id="robot-recording-replay" />
+
+## External recordings
+
+The <UIPath path="Vehicle recording (device link)" /> example uses a compatible ROS MCAP recording stored on disk. Follow its walkthrough to fetch and link the file (or skip the download step if you already have it), then open the linked dataset from Explore or Datasets to select recording topics while keeping the original archive on your device.
+
+<Screenshot id="vehicle-link-menu" />
+<Walkthrough id="vehicle-link" />
+
+See [Media and streams](media-and-streams.mdx) for playback and annotation tools, or [Project walkthroughs](../developer/project-walkthroughs.md) when maintaining example projects.

@@ -1,0 +1,72 @@
+---
+title: "Run simulations and train policies"
+---
+
+# Run simulations and train policies
+
+Environments can run interactively with manual controls, under a saved controller, or inside a reinforcement learning training loop. Always validate initial conditions and observation channels on a single trial before running policy evaluations or multi-episode sweeps.
+
+## Run and inspect a simulation
+
+Open an environment in Explore. Available browser simulation engines include Rapier, MuJoCo, Godot, grid worlds, and continuous arenas depending on staged runtime assets and project settings. The viewport renders live state while synchronized observation traces and actuator controls appear in the viewer docks and timeline.
+
+To configure playback for a saved scene, select **Environment scene** in the Flow view and open **Explore controls** in **Inspector**. Choose whether to show **Run speed**, **Unlimited live preview**, **Episode retention**, and **Run preview on control change**. A speed range of 0.5 to 2 limits the selector to supported rates from half speed to double speed. Save the environment and reopen it in Explore.
+
+<Screenshot id="simulation-scene" />
+
+1. Set actuator inputs or select a policy (neutral inputs hold agents at rest, and in the continuous multi-agent arena open <UIPath path="Simulation actuators" /> to set per-agent X and Y acceleration).
+2. Advance one step to verify immediate state transitions.
+3. Play continuously to observe trajectory evolution.
+4. Pause at an event of interest to inspect state variables, or reset for another run.
+5. Record and save episodes whenever you need replay, annotation, or cross-run comparisons.
+
+<Screenshot id="simulation-step" />
+<Screenshot id="simulation-running" />
+<Screenshot id="simulation-paused" />
+<Walkthrough id="simulation-play" />
+
+### Choose a robot model
+
+Open a `.urdf` or `.mjcf` file in <UIPath path="URDF and MJCF robot scene" />. For a MuJoCo model saved as `.xml`, choose the viewer manually. Move a joint to inspect the pose, or connect the file and joint coordinates to <UIPath path="URDF and MJCF forward kinematics" /> in a Flow. The block returns link transforms in metres and radians and a pose annotation for the viewer.
+
+The MJCF reader handles nested bodies, hinge and slide joints, joint limits, and box, sphere, cylinder and capsule geometry. It converts angular ranges from degrees unless the compiler specifies radians. For meshes, included files, free joints, class defaults or simulations with actuators and contacts, open a MuJoCo project with the XML entry file and its dependencies at their original relative paths.
+
+### Position an articulated arm
+
+Open <UIPath path="Robotic inspection arm (MuJoCo, Browser)" />, where shoulder and elbow position actuators move an inspection head between teal and amber target stations:
+
+1. Open <UIPath path="Simulation actuators" /> and set shoulder to `0.65` rad and elbow to `1.05` rad.
+2. Play until the arm settles over the teal station, then pause.
+3. Set shoulder to `-0.95` rad and elbow to `-0.9` rad to move over the amber station.
+4. To execute the full inspection sequence reproducibly and export an episode of joint states and controls, run <UIPath path="Flows > Inspect two stations and return home" />.
+
+Inspect or edit the pinned `scene.xml` MJCF model in the IDE to experiment with joint limits, link lengths, or actuator gains under a new revision. The backing Flow defines action routing, observation logging, and timing, while the environment editor adjusts initial state and physics parameters.
+
+<Screenshot id="mujoco-drive-control" />
+<Screenshot id="mujoco-actuator-motion" />
+<Screenshot id="mujoco-second-station" />
+<Screenshot id="mujoco-actuator-paused" />
+<Walkthrough id="mujoco-actuator" />
+
+### Record a trial
+
+Begin every capture from a known initial state, display the active controller or actuator settings briefly, run until the physical outcome settles, and stop the recording. When demonstrating a specific control, zoom onto that control first and pull back to the scene overview before the motion begins. If video playback looks uneven during capture, check the simulation rate and capture frame-rate preset before altering physics parameters, since video frame rate stays independent of the physics integration step. See [Follow and create walkthroughs](author-walkthroughs.mdx) to package recorded trials into step guides.
+
+## Train and evaluate a policy
+
+Open a reinforcement learning example such as Grid-world reinforcement learning or CartPole, inspect the environment and training parameters, and start training while watching reward progress.
+
+<Screenshot id="training" />
+<Screenshot id="grid-training-run" />
+<Walkthrough id="grid-train" />
+
+Once training writes a checkpoint, load that policy for live playback or evaluate it inside the accompanying Flow, saving promising checkpoints before altering hyperparameters. Observed returns depend on training budget and runtime configuration. See [Example projects](examples.mdx) for robotic and game replays and [Build and run Flows](flows-and-environments.mdx) for authoring control graphs.
+
+## Compare repeatable trials
+
+1. Pin and save the exact environment and Flow revisions being compared.
+2. Match initial conditions, random seeds, and logged observation channels across runs where the engine supports them.
+3. Step or pause individual trials to verify boundary states before comparing aggregates.
+4. Save recordings and compare metrics under identical coordinate frames and physical units.
+
+Switching simulation backends can alter available actions, solver tolerances, and trajectories, so always document the engine and settings alongside exported findings.

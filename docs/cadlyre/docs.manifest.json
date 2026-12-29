@@ -1,0 +1,49 @@
+{
+    "id": "cadlyre",
+    "title": "CADLyre",
+    "sections": [
+        "developer/reference/cad-modelling.md",
+        "developer/reference/viewer-results/geometry.mdx",
+        "user/cad-design.mdx",
+        "developer/testing-cad.md"
+    ],
+    "navigation": {
+        "user/cad-design.mdx": {
+            "category": "CADLyre",
+            "order": 10
+        },
+        "developer/reference/cad-modelling.md": {
+            "category": "CADLyre",
+            "order": 10
+        },
+        "developer/testing-cad.md": {
+            "category": "CADLyre",
+            "order": 20
+        },
+        "developer/reference/viewer-results/geometry.mdx": {
+            "category": "CADLyre",
+            "order": 30
+        }
+    },
+    "benchmarks": {
+        "viewers": {
+            "geometry": [
+                "3D models",
+                [
+                    "mesh",
+                    "cad",
+                    "lattice",
+                    "cloud"
+                ]
+            ]
+        },
+        "fixtures": [
+            "beams",
+            "cad",
+            "clouds",
+            "geometry",
+            "meshes",
+            "usdz"
+        ]
+    }
+}

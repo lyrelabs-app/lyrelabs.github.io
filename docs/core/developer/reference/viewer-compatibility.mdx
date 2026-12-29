@@ -1,0 +1,181 @@
+# Viewer compatibility
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>1,270</strong><span>Verified preview matches</span></div>
+  <div className="benchmark-stat"><strong>57</strong><span>File formats checked</span></div>
+  <div className="benchmark-stat"><strong>1,375</strong><span>Distinct public inputs</span></div>
+  <div className="benchmark-stat"><strong>73.0%</strong><span>Public survey opened (521/714)</span></div>
+</div>
+
+Across 1,375 distinct public inputs covering 57 file formats, 1,270 previews matched independent reference readers in Chromium (including PyMuPDF, Pillow, FFprobe, NiBabel, Astropy, Biopython, Open CASCADE, OpenUSD, and NumPy). Geometry and 3D models (608 matches across 24 formats) and images and media (311 matches across 18 formats) together represent 72.4% of all verified previews, with zero unexpected failures. In the separate 714-file public survey, 521 files opened (73.0%) while rejections cluster in legacy or specialized encodings such as compressed FITS extensions, binary VTK scalar variants, and unsupported audio/video codecs.
+
+<PlotlyChart
+  title="Verified viewer previews and format coverage by domain"
+  caption="3D models (608 matches) and images/media (311 matches) make up nearly three-quarters of the 1,270 verified previews."
+  height={350}
+  data={[
+    {"type":"bar","name":"Matched previews","x":["3D models","Images & media","Tables, signals & charts","Scientific data","Robot descriptions","PDF documents","Maps & networks"],"y":[608,311,125,110,55,31,30],"marker":{"color":"#087d72"}},
+    {"type":"bar","name":"Formats covered","x":["3D models","Images & media","Tables, signals & charts","Scientific data","Robot descriptions","PDF documents","Maps & networks"],"y":[24,18,4,5,2,1,3],"marker":{"color":"#3b82f6"}}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Domain group","tickangle":-18},"yaxis":{"title":"Count"}}}
+/>
+
+Choose a domain table below to inspect individual files, reference readers, and SHA-256 checksums, or see [Import compatibility](./import-compatibility.mdx) for Flow translation benchmarks.
+
+| Results | Formats | Matches | Expected rejections | Input bytes |
+| --- | ---: | ---: | ---: | ---: |
+| [PDF documents](./viewer-results/documents.mdx) | 1 | 31 | 0 | 1,041,670 |
+| [Tables, signals and charts](./viewer-results/tables.mdx) | 4 | 125 | 0 | 2,883,582 |
+| [Images and media](./viewer-results/media.mdx) | 18 | 311 | 0 | 28,537,651 |
+| [Scientific data](./viewer-results/measurements.mdx) | 5 | 110 | 0 | 23,095,577 |
+| [Maps and networks](./viewer-results/maps.mdx) | 3 | 30 | 0 | 714,087 |
+| [3D models](./viewer-results/geometry.mdx) | 24 | 608 | 0 | 162,997,371 |
+| [Robot descriptions](./viewer-results/robots.mdx) | 2 | 55 | 0 | 5,423,769 |
+
+The suite uses 1,375 distinct public inputs. Byte totals include attachments for each matching preview. Expected rejections check a specific error and are counted separately.
+
+## Public file survey
+
+Across 714 additional upstream files tested directly in Chromium, 521 opened and 193 were rejected with a diagnostic recorded on the corresponding results page. Readers with broad format coverage include PDF (10/10), Plotly (14/14), Sequences (20/20), Images (63/64), CAD (156/165), Maps (26/29), and Point clouds (17/20). Rejections concentrate in Meshes and USD (83/168, largely external-asset USD stages or proprietary extensions), Audio (25/63), FITS (12/13 multi-extension tables), Robots (13/16 missing external mesh paths), and VTK scalar fields (10/10 unsupported legacy layouts).
+
+<PlotlyChart
+  title="Public file survey outcomes by viewer reader"
+  caption="Stacked counts of opened versus rejected files across 714 uncurated upstream inputs tested in Chromium."
+  height={390}
+  data={[
+    {"type":"bar","name":"Opened","x":["CAD","Meshes & USD","Images","Audio","Video","Maps","Tables","NIfTI","Sequences","Point clouds","Signals","Plotly","PDF","Robots","FITS","Structures","Scalar fields","Networks"],"y":[156,85,63,38,29,26,23,16,20,17,15,14,10,3,1,5,0,0],"marker":{"color":"#087d72"}},
+    {"type":"bar","name":"Rejected","x":["CAD","Meshes & USD","Images","Audio","Video","Maps","Tables","NIfTI","Sequences","Point clouds","Signals","Plotly","PDF","Robots","FITS","Structures","Scalar fields","Networks"],"y":[9,83,1,25,11,3,5,8,0,3,3,0,0,13,12,5,10,2],"marker":{"color":"#ef4444"}}
+  ]}
+  layout={{"barmode":"stack","xaxis":{"title":"Viewer reader","tickangle":-28},"yaxis":{"title":"Files"}}}
+/>
+
+Opening a file confirms that Chromium decodes the bytes and mounts the preview component, without claiming numerical or pixel-level equivalence. Every manifest pins an exact upstream commit and SHA-256 digest so missing downloads or altered bytes fail the check before publication. Expand the per-file tables on each results page to examine individual file sizes, outcomes, and rejection diagnostics.
+
+| Reader | Files | Opened | Rejected | Input bytes |
+| --- | ---: | ---: | ---: | ---: |
+| PDF | 10 | 10 | 0 | 593,706 |
+| Audio | 63 | 38 | 25 | 2,884,999 |
+| Plotly | 14 | 14 | 0 | 15,035 |
+| Images | 64 | 63 | 1 | 3,054,005 |
+| Tables | 28 | 23 | 5 | 725,662 |
+| Video | 40 | 29 | 11 | 4,087,046 |
+| Signals | 18 | 15 | 3 | 896,373 |
+| Scalar fields | 10 | 0 | 10 | 586,114 |
+| FITS | 13 | 1 | 12 | 976,733 |
+| Maps | 29 | 26 | 3 | 627,524 |
+| Structures | 10 | 5 | 5 | 707,698 |
+| Sequences | 20 | 20 | 0 | 369,042 |
+| NIfTI | 24 | 16 | 8 | 4,165,173 |
+| Networks | 2 | 0 | 2 | 32,647 |
+| CAD | 165 | 156 | 9 | 19,560,320 |
+| Point clouds | 20 | 17 | 3 | 1,617,017 |
+| Meshes and USD | 168 | 85 | 83 | 14,564,955 |
+| Robots | 16 | 3 | 13 | 83,879 |
+
+## Coverage by format
+
+### [PDF documents](./viewer-results/documents.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| PDF | PDF documents | 31 | 1,041,670 |
+
+### [Tables, signals and charts](./viewer-results/tables.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| CSV | Delimited tables | 41 | 2,339,729 |
+| TSV | Delimited tables | 25 | 174,398 |
+| Plotly JSON | Plotly figures | 36 | 28,399 |
+| Signal CSV | Sampled signals | 23 | 341,056 |
+
+### [Images and media](./viewer-results/media.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| AAC | Audio | 8 | 149,481 |
+| FLAC | Audio | 17 | 172,365 |
+| M4A | Audio | 12 | 107,463 |
+| MP3 | Audio | 12 | 2,524,366 |
+| OGG | Audio | 12 | 3,445,711 |
+| OPUS | Audio | 5 | 26,932 |
+| WAV | Audio | 25 | 2,719,055 |
+| MOV | Video | 12 | 4,492,456 |
+| MP4 | Video | 45 | 6,762,084 |
+| OGV | Video | 16 | 1,629,542 |
+| WEBM | Video | 26 | 4,219,447 |
+| PNG | Images | 18 | 313,824 |
+| WEBP | Images | 18 | 68,560 |
+| JPEG | Images | 18 | 1,080,681 |
+| AVIF | Images | 18 | 147,032 |
+| GIF | Images | 15 | 28,446 |
+| BMP | Images | 16 | 578,694 |
+| SVG | Images | 18 | 71,512 |
+
+### [Scientific data](./viewer-results/measurements.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| NIfTI-1 | NIfTI volumes | 29 | 6,183,605 |
+| FITS | FITS images | 25 | 14,414,400 |
+| PDB | Protein structures | 25 | 2,007,832 |
+| FASTA | FASTA sequences | 28 | 414,830 |
+| VTK grid | Scalar fields | 3 | 74,910 |
+
+### [Maps and networks](./viewer-results/maps.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| GeoJSON | Geographic features | 24 | 642,245 |
+| Network JSON | Networks | 3 | 24,935 |
+| Adjacency matrix | Networks | 3 | 46,907 |
+
+### [3D models](./viewer-results/geometry.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| 3MF | 3MF beam lattices · Meshes and splats | 133 | 31,828,722 |
+| BREP | CAD drawings and surfaces | 30 | 4,700,448 |
+| STEP | CAD drawings and surfaces | 49 | 3,109,104 |
+| IGES | CAD drawings and surfaces | 14 | 3,243,164 |
+| DXF | CAD drawings and surfaces | 15 | 959,357 |
+| PCD | Point clouds | 10 | 81,566 |
+| PLY | Point clouds · Meshes and splats | 51 | 2,460,530 |
+| XYZ | Point clouds | 8 | 443,598 |
+| STL | Meshes and splats | 28 | 1,957,424 |
+| OFF | Meshes and splats | 19 | 1,690,129 |
+| DAE | Meshes and splats | 9 | 227,309 |
+| OBJ | Meshes and splats | 31 | 1,834,205 |
+| FBX | Meshes and splats | 15 | 1,149,186 |
+| AMF | Meshes and splats | 8 | 12,433 |
+| VTK | Meshes and splats | 11 | 675,964 |
+| VTP | Meshes and splats | 11 | 739,326 |
+| GLB | Meshes and splats | 23 | 1,893,808 |
+| glTF | Meshes and splats | 17 | 5,009,056 |
+| 3DS | Meshes and splats | 6 | 433,725 |
+| SPLAT | Meshes and splats | 14 | 7,883,968 |
+| USDZ | Meshes and splats | 18 | 89,317,400 |
+| USDC | Meshes and splats | 5 | 171,872 |
+| USD | Meshes and splats | 4 | 34,924 |
+| USDA | Meshes and splats | 79 | 3,140,153 |
+
+### [Robot descriptions](./viewer-results/robots.mdx)
+
+| Format | Preview | Matches | Input bytes |
+| --- | --- | ---: | ---: |
+| MJCF | Robot descriptions | 4 | 2,724 |
+| URDF | Robot descriptions | 51 | 5,421,045 |
+
+## Reproduce the checks
+
+Run these commands from the repository root after installing dependencies.
+
+```sh
+npm run compile
+npm run docs:benchmarks -- --viewers-only --browser
+```
+
+Use `npm run docs:benchmarks` to regenerate all benchmark pages. The command compiles the selected app before checking the readers. The browser checks require a full build and Chromium with WebGL 2, H.264 and AAC support. The runner verifies each download and checks up to 16 previews per batch. CAD and video batches contain up to six files and USDZ batches up to three. Run `LYRELABS_COMPAT_CACHE=/path/to/cache node tests/acceptance/local-video.acceptance.mjs` with FFmpeg installed to compare recorded frames at two seek positions with native decoding.
+
+Set `LYRELABS_COMPAT_CACHE` to choose the input cache. Add `--offline` to reuse cached files or `--refresh` to download them again. See [Verify viewer references](../testing.md#verify-viewer-references) for the independent checks.
+

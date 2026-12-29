@@ -1,0 +1,104 @@
+---
+title: "Design environments"
+---
+
+# Design environments
+
+Use Environments when a study requires spatial entities, live participant or controller input, physics rules, or a dynamic scene. The saved environment defines initial geometry and state, while its associated Flow wires observations, transitions, and actions together.
+
+## Design an interactive environment
+
+Open <UIPath path="Environments" />, start from an example or create a new 2D, 3D, form, or web-component environment, and place entities whose geometry and properties you configure in the inspector. Choose <UIPath path="Expand view" /> in the 2D, 3D or Flow header to fill the canvas while keeping the inspector and timeline available. Select <UIPath path="Restore views" /> to return to the previous layout, or <UIPath path="Full screen view" /> to use the entire screen.
+
+<Screenshot id="environment-editor" />
+
+Add animations, input mappings, scene variables, and rules to control how state evolves, attaching rigid bodies and joints for supported physics engines and exposing observation and action ports to the backing Flow.
+
+### Place cameras and lights
+
+Select **Add workspace view -> Native 3D scene**, then choose **Add camera** or **Add light** from the **+** menu (or **Shapes**) and click the ground plane. Adding the first light switches the scene to custom lighting and seeds the ambient and key lights editable in the World inspector. Select any marker directly or through **Entities -> Native 3D objects** to drag handles, aim cameras, directional lights, or spotlights, or enter exact coordinates, field of view, and light intensity in the Entity inspector (point lights radiate in every direction, and ambient light lights the whole scene evenly regardless of marker position).
+
+Click **Create camera from current view** to capture your viewport perspective, check **Camera preview** to verify framing, and select **Set as active camera** or **Restore authored camera** as needed. Toggle camera and light gizmos independently under **Scene options** without affecting runtime rendering, and save the environment to persist your lighting and camera rig.
+
+### Run the design
+
+Launch the design in Explore to play, step, inspect observations, and test configured inputs, saving a revision before modifying parameters for a follow-up experiment.
+
+<Screenshot id="environment-run" />
+<Walkthrough id="environment-design" />
+
+### Import and save a design
+
+Select <UIPath path="Import" /> in the toolbar (or its format dropdown, and the matching menu in <UIPath path="Saved environments" />) to load JSON, JavaScript, or TypeScript drafts or unpack a portable `.lenv` bundle containing environments, Flows, and assets. Choose <UIPath path="Save environment" /> to store edits, or expand its menu to save a copy or publish the environment as a reusable Flow block. Export `.lenv` packages when moving designs across projects, and confirm that any referenced scripts or custom web components exist in the destination project. See [Scientific viewers](scientific-viewers-and-simulation.mdx) for inspection tools and [IDE and tasks](ide-and-tasks.mdx) for custom code blocks.
+
+## Build a questionnaire, exam or poll
+
+Enable <UIPath path="Questionnaires" /> in the project scope. In a new environment, choose <UIPath path="Add view > Forms" />. Use the first page for instructions or a question. Use <UIPath path="Add page" /> to insert a questionnaire, exam, poll or review page. For consent or a licence agreement, choose the matching template, move it to the beginning and replace the bracketed details before sharing.
+
+Use <UIPath path="Type" /> to select the response. For a choice, enter one option per line and enable <UIPath path="Allow multiple answers" /> when appropriate. On the next page, use <UIPath path="Show page when" /> to follow up on a single choice. To skip several pages, open <UIPath path="Go to page by answer" /> on the question page. Choose a later page or <UIPath path="Finish" /> for each answer that changes the route. Set the entry transition for each page. A review page lists earlier responses before the participant confirms submission.
+
+Use **Undo** and **Redo** in the environment header to step through page edits, including a change to the page order or a branch. When a text field has focus, the keyboard shortcuts edit that field. After you apply the pages, the environment history treats the applied changes as one edit.
+
+To combine a question with a scene, open **Experiments · Perceived circle size**. In the Forms editor, choose <UIPath path="Arrange on scene" /> and inspect the panel below the two groups of circles. The 2D scene defines the circles. The form records which centre looks larger.
+
+Select <UIPath path="Apply pages" /> and save the environment. Run the protocol in Explore to check the order, required fields and each conditional path. The environment Flow owns the pages and conditions. In <UIPath path="Experiments" />, select an existing design or choose <UIPath path="Create experiment" /> and select the saved environment. Open <UIPath path="Participant view" /> to configure what participants see. For a PsychoPy import, choose an editable form routine in <UIPath path="Forms" />. This keeps the surrounding loops, timing and conditions in the imported Flow. Edit parameter bindings and custom sequences in <UIPath path="Flow timing" />.
+
+### Arrange questions and format text
+
+Open <UIPath path="Forms > Appearance and messages > Arrange on scene" />. Drag a question by its handle and resize it from an edge or corner. Use the arrow keys on a focused handle for small adjustments. Choose <UIPath path="Auto arrange" /> for equal columns. To place the whole form over the scene, choose <UIPath path="Panel over 2D scene" />, drag the title and resize the panel from its lower corner. Under **Panel and background**, set the exact position and size as percentages or choose a 2D, 3D or mixed scene.
+
+Select a question and choose <UIPath path="Add Explore viewer" />. Pick an item from the scene, then choose <UIPath path="Arrange viewers" /> to move and resize the media within that question. Set **Page text** to align the page and **Question text** for an individual prompt. **Start** and **End** follow the writing direction. **Left** and **Right** keep the same physical edge in each language.
+
+The 2D scene holds the media available to the form. A page with a blank background shows only the media assigned to that page. In **Experiments · LyreLabs utility survey**, the logo appears on the opening page. The two plots appear together on a later page if the respondent agrees to compare themes.
+
+Open the utility survey walkthrough to follow the design and run. On **Reading a plot in Explore**, drag the light plot to the right of the dark plot. Select <UIPath path="Preview page" /> to check both images. On **What should we change?**, give the feedback fields equal widths. Apply the pages, save the environment and run the protocol in Explore.
+
+Choose **Part of it** to see the follow-up question about obstacles. **All of it** goes directly to the usefulness rating. Review the answers and submit. In the participant preview, choose <UIPath path="Open in new window" /> to try the Arabic or German translation, the Midnight palette or a LyreLabs theme. Edit these choices under <UIPath path="Navigation and appearance" />.
+
+Choose <UIPath path="Format text" /> beside a question, under <UIPath path="Answer labels" /> or in the 2D text inspector. Select a phrase in the Markdown editor and apply a style. Use inline math for a short expression or display math for a separate equation. For a numbered list, select one item per line and enter the starting number. The preview uses the current theme until you choose a fixed colour.
+
+Use a banner for instructions, a warning for a constraint or a dialog for a message that participants must dismiss. A page countdown is a visual cue. It follows the protocol clock and pauses with the trial. Local time follows the device clock.
+
+### Schedule attempts
+
+Open <UIPath path="Navigation and appearance > Schedule and editing" /> to set the study window and the designer editing window separately. Enter times in the local time zone. LyreLabs stores each date in UTC. Leave a boundary empty to keep that end of the window open.
+
+The attempt timer starts when the first trial is ready. The earlier of the closing time and the attempt limit ends the session. A timeout returns the available session data, including previously submitted pages. Participants should submit each page before the deadline. The device clock controls access and the browser measures elapsed time locally. Use these settings for supervised or practice activities where local timing is sufficient.
+
+### Import questions
+
+Open <UIPath path="Import > Form imports" /> and select a form definition. Supported inputs include Google Forms API JSON, Microsoft Forms definitions with a questions array, Typeform definitions, SurveyJS, Form.io and exported LyreLabs forms. You can also print a blank Google or Microsoft form to a PDF with selectable text or provide numbered questions in a text file.
+
+Import replaces the draft. Check the inferred question types and choices in printed forms, then recreate the section rules. Google Forms grids become one question per row. Form.io conditional fields become follow-up pages. Check forward section jumps and any SurveyJS page conditions in Explore. External media, timers, randomisation, account permissions and provider scripts require separate setup. Import practice keys only when participants may inspect them.
+
+### Collect media and source answers
+
+Add images, audio or video to the 2D scene. In <UIPath path="Forms" />, choose a page and find the question that refers to the media. Select <UIPath path="Add Explore viewer" /> once for each item. The order of selection determines the order of the viewers. Set <UIPath path="Show controls" /> separately for each viewer.
+
+In **Visual pattern questionnaire**, the comparison question already includes both gratings. To repeat the walkthrough, remove both viewers from the first field on **Compare the patterns**. Keep the images in the scene. Add **horizontal** first and **vertical** second, then clear <UIPath path="Show controls" /> for both. Select <UIPath path="Apply pages" />, save the environment and open it in Explore. Run the protocol and confirm that the horizontal stripes appear on the left.
+
+<Walkthrough id="form-viewers" />
+
+On **Locate the central stripe**, the text field uses <UIPath path="Answer with annotations" /> on the vertical image. Choose <UIPath path="Bounding box" /> and outline the dark stripe nearest the centre. Check the annotation count on the review page, submit the answers and select <UIPath path="Save protocol session" />. To collect a file from the participant instead, choose <UIPath path="File upload" /> and set the accepted file type.
+
+Choose <UIPath path="Source code" /> to supply a document, a browser compiler and an output format. Participants edit the source and compile it beside the editor. Try **Typst layout exam** to prepare a workshop notice, **Visual pattern questionnaire** to compare and annotate images, or **Robotics workshop poll** to collect demonstration files.
+
+### Mark practice answers
+
+Set <UIPath path="Points" /> and enter accepted answers on separate lines. A multiple selection must match the entire set. Numeric answers compare by value. Text answers preserve case and ignore surrounding spaces. Leave the key empty to mark the answer manually. Browser practice keys travel with the experiment and participants can inspect them. Use manual assessment for confidential exams.
+
+In **Robot stopping distance exam**, choose <UIPath path="Python (browser)" /> to edit the starting program. Enter the expected printed result and select <UIPath path="Run Python" /> in Explore. Changing the program clears the result until the next run. The browser runs the script in an isolated, temporary file project with a 30-second timeout. Participants submit their source and printed result for graded questions. Explore records the marks in `protocol-scores.csv`. Returned sessions include the marks in the form submission events.
+
+### Configure participant navigation
+
+On a saved environment, open <UIPath path="Forms > Navigation and appearance" /> to set the defaults for new experiment designs. For an existing experiment, open <UIPath path="Participant view > Navigation and appearance" /> in Explore. Choose button labels, alignment and a completion message. An optional HTTPS link appears after submission. Use <UIPath path="Open in new window" /> to check the participant experience.
+
+Choose an installed theme and language or follow the participant’s preferences. Allow participants to choose their own settings before the trial starts. To translate authored text, enter a JSON object under each language code. Use the exact original text as the key. For example, `{"de":{"Next section":"Nächster Abschnitt"},"ar":{"Next section":"القسم التالي"}}` translates a custom button label. The interface follows the language direction, and responses retain their original values.
+
+## Test an interaction before publishing
+
+1. Start small with one entity and one input binding, launch it in <UIPath path="Explore" />, and verify that the input updates the expected property.
+2. Pause and reset between trials to confirm clean initial state and observation timestamps.
+3. Return to <UIPath path="Environments" /> to refine the design, saving a new revision rather than overwriting one referenced by recorded experiments.
+
+Inspect the generated Flow to verify how inputs, scene state, and observations connect before adding further rules. Continue to [Run simulations and train policies](simulation-and-training.mdx) for execution and training, or explore domain editors for [CAD modelling](cad-design.mdx), [circuit design](circuit-design.mdx), and [PsychoPy experiments](psychopy.mdx).

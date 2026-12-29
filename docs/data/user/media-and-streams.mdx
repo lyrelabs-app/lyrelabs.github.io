@@ -1,0 +1,94 @@
+---
+title: "Media and streams"
+sidebar_position: 7
+---
+
+# Media and streams
+
+Media viewers handle local audio and video files, synchronized multi-source collections, and live capture streams. Non-destructive presentation edits crop, grade, and compose reviews while keeping original source files intact.
+
+## Process a batch of images
+
+In <UIPath path="Flows" />, connect a sample to **Process images with OpenCV**. Choose **Operation** in the inspector. Use a single image to check the settings before supplying a ZIP archive. The block reads PNG, JPEG, WebP, BMP and AVIF images and returns a ZIP of PNG images or JSON measurements with the same folder structure. It skips other files.
+
+To find the edges of a printed mark, use **Gaussian blur** to smooth the scan. Connect its output to a second block set to **Canny edges**. Increase the lower threshold if paper texture produces stray lines. The **Print registration** project includes this Flow.
+
+### Measure a printed mark
+
+Choose **OpenCV API** as the operation and select **countNonZero**. Enter the following arguments to count the white pixels in a binary mask. For a ZIP archive, each mask gets its own measurement.
+
+```json
+{"src":"$gray"}
+```
+
+Use `$image` for the original RGBA pixels, `$gray` for grayscale or `$other` for a second connected image. For example, choose **absdiff** and enter `{"src1":"$image","src2":"$other"}` to compare two aligned scans of the same size. A dark region indicates little change.
+
+The inspector lists the arguments for each function. Use arrays for sizes and points, and names such as `cv.INTER_AREA` for OpenCV constants. The block allocates output matrices. Leave **Result** blank for the first output, enter an output argument name or enter `return` for a function’s return value. An 8-bit grayscale, RGB or RGBA image produces a PNG. Measurements and other supported matrices produce JSON.
+
+To pass an intermediate result directly to another operation, supply a call as an argument. For **countNonZero**, these arguments count pixels along edges. Use **Canny edges** on its own to inspect the mask before choosing thresholds.
+
+```json
+{
+  "src": {
+    "call": "Canny",
+    "args": {"image": "$gray", "threshold1": 50, "threshold2": 150}
+  }
+}
+```
+
+Class methods use `self` for the object. For example, **Mat.t** with `{"self":"$image"}` transposes the image. Objects exist for one image processing call. Use a script for operations that need a model file or state across frames.
+
+## Open a local video
+
+Open any recording in <UIPath path="Explore" />. LyreLabs attempts native browser decoding first and automatically transcodes supported HEVC, Theora, ProRes, MPEG-4 Part 2, Motion JPEG, PNG, or Sorenson video in a local worker when the browser lacks a built-in decoder. The original file stays untouched. Wait for the first frame before seeking. The timeline, frame analyses, and presentation tools all read from the in-memory playback copy. For recordings exceeding the browser conversion budget, trim a shorter segment or transcode externally to a browser-native MP4 or WebM file.
+
+## Open a local audio recording
+
+When a browser lacks native decoding for Apple Lossless or IMA ADPCM audio, LyreLabs converts the track locally to a floating-point WAV playback copy, and recovers missing sample-count durations in FLAC files automatically. Playback and audio analyses share the decoded buffer while keeping the original file intact for export.
+
+## Resize, zoom, and navigate
+
+Open <UIPath path="Display sizing" /> beside the fullscreen control to choose <UIPath path="Fit entire view" />, <UIPath path="Fit width" />, <UIPath path="Fit height" />, or <UIPath path="Actual size" />. Keep the source aspect ratio unless a review specifically needs stretching.
+
+<Screenshot id="viewer-sizing" />
+
+On fitted rasters, scroll to zoom around the cursor and drag to pan, or press **Ctrl++**, **Ctrl+-**, and **Ctrl+0** (**Cmd** on macOS) while focused. In scrollable fit modes, scrolling moves through the frame normally while annotation handles remain active.
+
+## Adjust the presentation of a source
+
+Right-click the active source to open <UIPath path="Appearance and layer" />, <UIPath path="Crop / re-crop" />, <UIPath path="Visual effects" />, <UIPath path="Animation" />, or audio adjustments.
+
+<Screenshot id="media-context-menu" />
+
+The media editor previews original and adjusted frames side by side. Add effects from the library, adjust parameters, reorder or remove stack entries, and toggle <UIPath path="On" /> to compare before and after.
+
+<Screenshot id="media-effects" />
+
+<UIPath path="Crop / re-crop" /> defines retained boundaries in original-frame coordinates while keeping source bytes and annotation coordinates intact. To place a cropped layer inside a larger frame, open <UIPath path="Appearance and layer > Composition placement" /> to set position, scale, rotation, stacking order, and aspect behaviour. Set the output canvas resolution or aspect ratio under <UIPath path="Appearance > Composition canvas" /> (or keep <UIPath path="Automatic (source)" /> to match the primary source and media quality preset). Canvas dimensions apply uniformly across all layers at every viewer zoom level.
+
+Select a time range on the timeline and choose <UIPath path="Insert media at selection or playhead" /> to layer another clip or image, or <UIPath path="Insert text in selected range" /> to overlay a transparent SVG text layer that can be cropped, moved, scaled, and animated like any other layer, then click <UIPath path="Apply" />. Presentation edits remain bound to the session source. To write a new media file, run a media transform block inside a Flow.
+
+<Screenshot id="media-crop" />
+<Walkthrough id="media-effects" />
+
+## Work with a timeline
+
+Use timeline transport controls to play, pause, and seek across timed media, selecting clips or intervals to trim, split, combine, and reorder tracks. Assign an explicit duration to still images only when adding them to a timed composition, and verify alignment across streams after shifting tracks.
+
+## Acquire a live source
+
+1. Select <UIPath path="Live capture" /> in Explore.
+2. Select a supported input such as a camera, microphone, game controller, or network stream.
+3. Grant browser capture permissions and adjust source parameters.
+4. Run the recording or live experiment, stop capture when done, and review or save the captured session.
+
+<Screenshot id="live-capture" />
+<Walkthrough id="capture-source" />
+
+Configure capture resolution, encoding cost, and export size under <UIPath path="Settings > Execution > Media processing > Capture and video export quality" external />, choosing a preset matched to your output needs and hardware headroom.
+
+<Screenshot id="media-quality" />
+
+## Large recordings
+
+Follow [Review linked recordings](recording-review.mdx) to select recording topics, scrub synchronized telemetry, and save portable reviews directly from linked multi-gigabyte archives on disk.

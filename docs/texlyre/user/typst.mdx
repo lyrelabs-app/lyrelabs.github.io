@@ -1,0 +1,236 @@
+---
+title: "Typst typesetting"
+---
+
+# Typst typesetting
+
+Save the circuit calculation as `main.typ` and open <UIPath path="Compile options" />. Choose the browser Typst compiler and select <UIPath path="Output format > PDF" />. Select <UIPath path="Compile" /> to preview the page. In the example below, switch to HTML to see how the same paragraph wraps when the page width changes.
+
+```typst compile format=pdf,svg,html,html-paged
+#let readings = (42, 45, 48)
+#let mean = readings.sum() / readings.len()
+#let sea = rgb("#11665f")
+#show: body => context {
+  set page(width: 16cm, height: 11cm, margin: 14mm) if target() == "paged"
+  body
+}
+#show heading: set text(fill: sea)
+#show heading.where(level: 1): set text(size: 22pt)
+
+= A stepped voltage
+_Circuit analysis · One cycle_
+
+A programmable source supplies three voltage levels in turn.
+Each level lasts one second. Since all three intervals have
+the same length, each contributes equally to the mean.
+
+== Output by interval
+#for (i, value) in readings.enumerate() [
+  - *#i–#(i + 1) s* #h(0.5em) #value mV
+]
+
+The mean over #readings.len() seconds is *#mean mV*.
+```
+
+## Preview and export formats
+
+Choose the format for the intended reader. PDF preserves page breaks for printing. SVG keeps diagrams sharp when you zoom in. HTML reflows to the width of the browser, while <UIPath path="HTML (paged)" /> retains the page layout for presentations. For HTML, <UIPath path="Render unsupported elements as figures" /> converts content without a direct HTML equivalent into images.
+
+For the [Touying Metropolis walkthrough](publishing.mdx), compile the presentation to SVG and scroll over the preview to move between slides. For automatic playback, enable <UIPath path="Animate pages" />, set <UIPath path="Seconds per page" /> and choose whether to <UIPath path="Repeat animation" />. The same playback options apply to paged HTML.
+
+<Screenshot id="texlyre-touying" />
+
+Double-click a heading in the PDF or SVG preview to return to the corresponding source. Use <UIPath path="Page overview" /> to jump to another page at the current zoom level. For other viewing controls, see [Preview navigation and animations](publishing.mdx#preview-navigation-and-animations).
+
+For web output, set <UIPath path="Document language" /> and <UIPath path="Accessible description" />. To retain HTTPS media in an export, enable <UIPath path="Keep remote media links" />. Loading that media in the IDE also requires <UIPath path="Settings > IDE > Renderers > Load remote images and media" />. Use project files when readers need to open the document offline.
+
+## Fonts and inputs
+
+The browser compiler loads its own fonts, including Libertinus Serif. To use another family, add the OpenType or TrueType files to the project and enable <UIPath path="Load project fonts" />. Use the family name in `#set text`. Check the compiler log for unknown families before sharing the project.
+
+For a PDF with space for a signature, enter `{"edition":"print"}` under <UIPath path="Typst inputs (JSON)" />. The example reads the edition from `sys.inputs`. On this page the key is absent, so the proof displays a catalogue reference. Compare the italic title and small capitals with the [LaTeX edition](latex.mdx#load-fonts-by-family-name).
+
+```typst compile
+#set page(width: 16cm, height: 12cm, margin: 15mm, fill: rgb("#fffaf0"))
+#set text(font: "Libertinus Serif", size: 12pt, fill: rgb("#302844"))
+#let edition = sys.inputs.at("edition", default: "screen")
+#let plum = rgb("#663859")
+
+#text(font: "DejaVu Sans Mono", fill: plum, size: 9pt)[
+  THE PRINTED PAGE #h(1fr) #upper(edition) / 07
+]
+#line(length: 100%, stroke: 1pt + plum)
+#text(size: 26pt, style: "italic")[A question of figures]
+
+#smallcaps[In a line of prose] the date 1866 can look quite different
+from the same four digits on a title page. In old-style figures,
+some numerals extend above the height of a lower-case letter.
+Others drop below the line, like the tail of a _g_.
+
+#block(stroke: (left: 2pt + plum), inset: (left: 10pt))[
+  *London, 1866* #h(0.5em) John Tenniel drew 42 illustrations
+  for Lewis Carroll’s _Alice’s Adventures in Wonderland_.
+]
+
+#if edition == "print" [Proofreader: #line(length: 6cm)] else [
+  #text(fill: plum)[Library of Congress · #raw("LCCN 30004663")]
+]
+```
+
+## Use packages offline
+
+A Typst Universe import names the namespace, package and release. Pin the version in the source so collaborators request the same archive. With <UIPath path="Download Typst Universe packages" /> enabled, compile while connected and approve the request to `packages.typst.org` when prompted.
+
+```typst
+#import "@preview/cetz:0.5.2": canvas, draw
+```
+
+To distribute a local copy, unpack the package under `packages/preview/cetz/0.5.2/` with `typst.toml` at the root of that folder. Include any packages the module imports. Disable <UIPath path="Download Typst Universe packages" /> and compile again to check that local and cached files cover every import.
+
+## Share a style and cite a source
+
+Keep `main.typ` selected as <UIPath path="Main document" /> when editing a chapter. Use `#include "sections/results.typ"` for chapter text and `#import` for named definitions. A relative path starts at the file containing the directive. A leading slash starts at the project root.
+
+Save the colour and callout function in `styles/theme.typ`. Each example on this page has access to both named files, so you can compile the manuscript below without creating a project.
+
+```typst title="styles/theme.typ"
+#let accent = rgb("#16567a")
+#let callout(body) = block(
+  width: 100%,
+  fill: accent.lighten(91%),
+  stroke: (left: 3pt + accent),
+  inset: 11pt,
+  body,
+)
+```
+
+Typst reads BibTeX and Hayagriva YAML bibliographies. For a BibTeX record, put the key after `@` in the text. The `#bibliography` call selects the file and style for the list of cited works.
+
+```bibtex title="references.bib" viewer height=180
+@thesis{madje2022typst,
+  author      = {Laurenz Mädje},
+  title       = {Typst: A Programmable Markup Language for Typesetting},
+  institution = {Technische Universität Berlin},
+  type        = {Master's thesis},
+  year        = {2022}
+}
+```
+
+```typst compile format=pdf,svg
+#import "styles/theme.typ": accent, callout
+#set page(width: 16cm, height: 12cm, margin: 15mm)
+#set text(size: 11pt)
+#set heading(numbering: "01")
+#show heading: set text(fill: accent, size: 19pt)
+
+= Proof marks
+A proofreader can mark a missing letter directly above a word.
+Moving a paragraph takes more space. A note in the margin can
+identify the first and last words of the passage and specify its
+new position.
+
+#callout[
+  *Transpose* #h(1fr) _Illustrations list_ \
+  Move the entry for the Mad Hatter’s tea party after the entry
+  for the Cheshire Cat. Keep the page numbers with the titles.
+]
+
+In a digital edition, an editor can use a Typst function to
+format recurring instructions consistently @madje2022typst.
+
+#bibliography("references.bib", style: "ieee")
+```
+
+## Choose a PDF standard
+
+Select <UIPath path="Compile options > Output format > PDF" /> and open <UIPath path="PDF standard" />. Pick the PDF version required by the recipient, then a compatible archival or accessibility profile. The menu excludes incompatible combinations. Leave <UIPath path="Tag document structure" /> enabled to preserve headings and reading order. PDF/UA-1 and the level A archival profiles require tags.
+
+| Requirement | Selection |
+| --- | --- |
+| A reader with a specified PDF version | PDF 1.4, 1.5, 1.6, 1.7 or 2.0 |
+| PDF/A-1a or PDF/A-1b | PDF 1.4 |
+| PDF/A-2a, 2b, 2u, 3a, 3b or 3u | PDF 1.4 through 1.7 |
+| PDF/A-4, 4e or 4f | PDF 2.0 |
+| PDF/UA-1 | A compatible version through PDF 1.7 |
+
+### Compare accessible and archival output
+
+Compile the resistance calculation with PDF 1.7 and PDF/UA-1. Change the standard below the listing to add PDF/A-2a or to produce a PDF 2.0 archive with PDF/A-4f. Download each result to compare its metadata. For a reader who requires PDF/UA-1, keep PDF 1.7 selected.
+
+```typst compile pdf=1.7+ua-1,1.7+a-2a+ua-1,2.0,2.0+a-4f
+#set document(title: "Voltage across a resistor")
+#set page(width: 16cm, height: 12cm, margin: 14mm)
+#set text(lang: "en", size: 11pt)
+#let sea = rgb("#115955")
+#show heading: set text(fill: sea, size: 21pt)
+
+= Voltage across a resistor
+_Ohm’s law · Fixed resistance of 100 Ω_
+
+An increase of 30 microamperes raises the voltage across the
+resistor by 3 millivolts. Doubling the resistance would double
+the voltage at each of the three currents.
+
+#show table.cell.where(y: 0): set text(white, weight: "bold")
+#table(
+  columns: (2fr, 1fr, 2fr),
+  align: (left, center, right),
+  stroke: none, inset: 7pt,
+  fill: (_, y) => if y == 0 { sea } else if calc.odd(y) { rgb("#e6f3ef") },
+  table.header([Input], [Current (µA)], [Voltage (mV)]),
+  [Low], [420], [42],
+  [Centre], [450], [45],
+  [High], [480], [48],
+)
+
+*Unit check.* A current of 450 microamperes equals 0.00045 amperes.
+Multiplying by 100 ohms gives 0.045 volts.
+```
+
+The document title identifies the file to a reader, and the language guides pronunciation. Use headings in sequence so readers can navigate the sections. The first row in `table.header` supplies the column labels. A screen reader can then announce the current and voltage units when a reader moves between cells.
+
+### Describe equations and images
+
+Write the equation as you would read it aloud. Describe the shape of a chart in the image’s `alt` text and put the interpretation in the caption. The chart below embeds an SVG so the example also works without an image file. For a project image, replace `bytes(chart)` with its path and omit `format`.
+
+```typst compile pdf=1.7+ua-1,1.7
+#set document(title: "Voltage trend")
+#set page(width: 16cm, height: 12.5cm, margin: 14mm)
+#set text(lang: "en", size: 11pt)
+#show heading: set text(fill: rgb("#16567a"), size: 21pt)
+
+= Three voltage levels
+Increasing the current through a 100 Ω resistor in steps of
+30 µA produces equal changes in voltage. The mean of the three
+voltages equals the middle value.
+
+#math.equation(
+  block: true,
+  alt: "The mean of 42, 45 and 48 is 45 millivolts.",
+  $ (42 + 45 + 48) / 3 = 45 "mV" $,
+)
+
+#let chart = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='124'>
+  <rect width='360' height='124' rx='6' fill='#edf5fa'/>
+  <path d='M40 90L180 60L320 30V104H40Z' fill='#c1e3e3'/>
+  <path d='M40 90L180 60L320 30' fill='none' stroke='#16567a' stroke-width='3'/>
+  <g fill='#a63b20'>
+    <circle cx='40' cy='90' r='5'/>
+    <circle cx='180' cy='60' r='5'/>
+    <circle cx='320' cy='30' r='5'/>
+  </g>
+</svg>"
+#figure(
+  [
+    #image(bytes(chart), format: "svg", width: 100%,
+      alt: "At 420, 450 and 480 microamperes the voltages are 42, 45 and 48 millivolts.")
+    #grid(columns: (1fr, 1fr, 1fr),
+      [420 µA], [450 µA], [480 µA])
+  ],
+  caption: [Voltage rises by 3 mV per 30 µA step.],
+)
+```
+
+### Check the exported file
+
+In the TeXlyre header, open <UIPath path="Download project options > Export options" /> and select <UIPath path="Download output" />. On this page, select <UIPath path="Download" /> beside the PDF standard. Check the PDF properties for its title and version. Validate the requested profile with [veraPDF](https://verapdf.org/), then follow the reading order with a screen reader. Listen to the table headers and equation, and check that the figure description conveys the information a reader needs without the image.

@@ -1,0 +1,122 @@
+# PDF documents
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>31</strong><span>Matched previews</span></div>
+  <div className="benchmark-stat"><strong>1</strong><span>Format checked</span></div>
+  <div className="benchmark-stat"><strong>100.0%</strong><span>Public survey opened (10/10)</span></div>
+  <div className="benchmark-stat"><strong>0</strong><span>Survey files rejected</span></div>
+</div>
+
+All 31 reference previews across 1 format matched independent reference readers (byte counts include companion files). See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
+
+<PlotlyChart
+  title="PDF documents: reference and public survey outcomes"
+  caption="All 31 reference previews matched their external reader, alongside 10 opened and 0 rejected files in the independent public survey."
+  height={290}
+  data={[{"type":"bar","name":"Files","x":["Reference matches","Survey opened","Survey rejected"],"y":[31,10,0],"marker":{"color":["#087d72","#3b82f6","#d97706"]}}]}
+  layout={{"xaxis":{"title":"Outcome category"},"yaxis":{"title":"Files"}}}
+/>
+
+## PDF documents
+
+Check the number and rounded dimensions of all pages in points. Render the first and last page through the application PDF reader.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [bitmap-template1-customat.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-template1-customat.pdf) | PDF | 1,015 | 1 page · 399 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [tracemonkey_a11y.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/tracemonkey_a11y.pdf) | PDF | 110,108 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [IndexedCS_negative_and_high.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/IndexedCS_negative_and_high.pdf) | PDF | 1,798 | 1 page · 500 × 100 pt on page 1 | PyMuPDF | Chromium |
+| [Embedded_font.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/Embedded_font.pdf) | PDF | 3,323 | 1 page · 792 × 612 pt on page 1 | PyMuPDF | Chromium |
+| [axial_shading_pattern_matrix.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/axial_shading_pattern_matrix.pdf) | PDF | 1,427 | 1 page · 400 × 300 pt on page 1 | PyMuPDF | Chromium |
+| [autoprint.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/autoprint.pdf) | PDF | 9,138 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [annotation-polyline-polygon.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-polyline-polygon.pdf) | PDF | 88,691 | 1 page · 595 × 842 pt on page 1 | PyMuPDF | Chromium |
+| [perf_shadings_mesh_triangles.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_shadings_mesh_triangles.pdf) | PDF | 97,112 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [decodeACSuccessive.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/decodeACSuccessive.pdf) | PDF | 2,867 | 1 page · 400 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [pattern_fill_pending_state.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/pattern_fill_pending_state.pdf) | PDF | 1,446 | 1 page · 400 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [annotation-highlight-without-appearance.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-highlight-without-appearance.pdf) | PDF | 16,302 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [doc_actions.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/doc_actions.pdf) | PDF | 8,752 | 3 pages · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [bigboundingbox.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bigboundingbox.pdf) | PDF | 76,044 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [annotation-highlight.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-highlight.pdf) | PDF | 92,397 | 1 page · 595 × 842 pt on page 1 | PyMuPDF | Chromium |
+| [bitmap-refine-customat.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-refine-customat.pdf) | PDF | 1,146 | 1 page · 399 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [perf_images_repeated.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_images_repeated.pdf) | PDF | 30,565 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [colorspace_cos.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/colorspace_cos.pdf) | PDF | 140,325 | 1 page · 276 × 276 pt on page 1 | PyMuPDF | Chromium |
+| [multimedia_annotations.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/multimedia_annotations.pdf) | PDF | 115,662 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [annotation-border-styles.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-border-styles.pdf) | PDF | 89,833 | 1 page · 595 × 842 pt on page 1 | PyMuPDF | Chromium |
+| [perf_text_cff.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_text_cff.pdf) | PDF | 63,801 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [calgray.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/calgray.pdf) | PDF | 15,093 | 3 pages · 850 × 1100 pt on page 1 | PyMuPDF | Chromium |
+| [js-buttons.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/js-buttons.pdf) | PDF | 29,410 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [franz_2.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/franz_2.pdf) | PDF | 2,828 | 1 page · 200 × 50 pt on page 1 | PyMuPDF | Chromium |
+| [labelled_pages.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/labelled_pages.pdf) | PDF | 6,717 | 11 pages · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+| [bitmap-symbol-negative-sbdsoffset.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-symbol-negative-sbdsoffset.pdf) | PDF | 1,077 | 1 page · 399 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [bitmap-symbol-symhuffuncompressed-texthuff.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-symbol-symhuffuncompressed-texthuff.pdf) | PDF | 6,177 | 1 page · 399 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [bitmap-composite-and-xnor-halftone.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-composite-and-xnor-halftone.pdf) | PDF | 1,537 | 1 page · 399 × 400 pt on page 1 | PyMuPDF | Chromium |
+| [franz.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/franz.pdf) | PDF | 2,805 | 1 page · 200 × 50 pt on page 1 | PyMuPDF | Chromium |
+| [highlight.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/highlight.pdf) | PDF | 12,710 | 1 page · 329 × 204 pt on page 1 | PyMuPDF | Chromium |
+| [transfer_maps.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/transfer_maps.pdf) | PDF | 3,763 | 1 page · 200 × 200 pt on page 1 | PyMuPDF | Chromium |
+| [secHandler.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/secHandler.pdf) | PDF | 7,801 | 1 page · 612 × 792 pt on page 1 | PyMuPDF | Chromium |
+
+## Public file survey
+
+Each link opens the upstream file. Bytes include the selected companions. The last column gives the first twelve digits of the entry file’s SHA-256 checksum. A rejection describes the file and the resources supplied for this test.
+
+<details>
+<summary>PDF · 10 opened · 0 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [bug2009627.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bug2009627.pdf) | PDF | 40,781 | Opened | 1 pages | `1febf685fda5` |
+| [diffusion.pdf](https://raw.githubusercontent.com/OpenModelica/OpenModelica/f4f067cd789828d48758c2dc9ef93d76569dbd03/doc/PDEInModelica/doc/img/diffusion.pdf) | PDF | 14,137 | Opened | 1 pages | `8c9fa5e09bdc` |
+| [duplicate&#95;xref&#95;entry.pdf](https://raw.githubusercontent.com/python-pillow/Pillow/417f06ad2cbc2cdfa3abd9ef13f858de70ad3c6d/Tests/images/duplicate_xref_entry.pdf) | PDF | 3,326 | Opened | 2 pages | `d5d22a0feee2` |
+| [imagetracking-handout-2.pdf](https://raw.githubusercontent.com/needle-tools/needle-engine-support/97ab74804c6af9d5fe10acff3f007aa594f28463/documentation/.vuepress/public/imgs/imagetracking-handout-2.pdf) | PDF | 71,852 | Opened | 1 pages | `d0f6681e8564` |
+| [imagetracking-handout.pdf](https://raw.githubusercontent.com/needle-tools/needle-engine-support/97ab74804c6af9d5fe10acff3f007aa594f28463/documentation/.vuepress/public/imgs/imagetracking-handout.pdf) | PDF | 288,205 | Opened | 1 pages | `84574ff6ea3b` |
+| [issue15629.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/issue15629.pdf) | PDF | 159,165 | Opened | 1 pages | `bfe8d9b35c5e` |
+| [issue18030.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/issue18030.pdf) | PDF | 12,788 | Opened | 1 pages | `2e5098d4f467` |
+| [issue6019.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/issue6019.pdf) | PDF | 791 | Opened | 1 pages | `c0576800e8eb` |
+| [poppler-91414-0-54.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/poppler-91414-0-54.pdf) | PDF | 843 | Opened | 1 pages | `1b2290fda39d` |
+| [trailer&#95;loop.pdf](https://raw.githubusercontent.com/python-pillow/Pillow/417f06ad2cbc2cdfa3abd9ef13f858de70ad3c6d/Tests/images/trailer_loop.pdf) | PDF | 1,818 | Opened | 1 pages | `48ad404dc3b5` |
+
+</details>
+
+## Sources
+
+Each link points to a fixed revision. The inventory includes attachments and inputs that test error handling.
+
+<details>
+<summary>Files and revisions (31)</summary>
+
+| File | Repository | Revision | SHA-256 prefix |
+| --- | --- | --- | --- |
+| [bitmap-template1-customat.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-template1-customat.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `9fbdff065b72818b` |
+| [tracemonkey_a11y.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/tracemonkey_a11y.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `35730b8e3ad3873c` |
+| [IndexedCS_negative_and_high.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/IndexedCS_negative_and_high.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `818053a2bf343f31` |
+| [Embedded_font.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/Embedded_font.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `4b7588e070cd37c7` |
+| [axial_shading_pattern_matrix.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/axial_shading_pattern_matrix.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `9c633fde46e78f76` |
+| [autoprint.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/autoprint.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `1b6bee31ed8b88ec` |
+| [annotation-polyline-polygon.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-polyline-polygon.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `66303646dd550366` |
+| [perf_shadings_mesh_triangles.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_shadings_mesh_triangles.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `46740050617c40f8` |
+| [decodeACSuccessive.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/decodeACSuccessive.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `d16f424d58a5202d` |
+| [pattern_fill_pending_state.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/pattern_fill_pending_state.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `dbf4140c6f8a9e65` |
+| [annotation-highlight-without-appearance.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-highlight-without-appearance.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `ea323f17899de03e` |
+| [doc_actions.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/doc_actions.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `828e5ca11cff2028` |
+| [bigboundingbox.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bigboundingbox.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `6cd3d57b85891021` |
+| [annotation-highlight.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-highlight.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `72b6387356ccfdfb` |
+| [bitmap-refine-customat.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-refine-customat.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `161d25d77c9bf788` |
+| [perf_images_repeated.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_images_repeated.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `5e23b4eb37ff8362` |
+| [colorspace_cos.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/colorspace_cos.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `c5bc7fbac9bf7e5a` |
+| [multimedia_annotations.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/multimedia_annotations.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `c3d4d2c0f75d99e2` |
+| [annotation-border-styles.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/annotation-border-styles.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `ba3a3c67030f9be2` |
+| [perf_text_cff.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/perf_text_cff.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `c55939533089e939` |
+| [calgray.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/calgray.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `5521110fbe2a8cf1` |
+| [js-buttons.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/js-buttons.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `4679ee03ee84b48d` |
+| [franz_2.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/franz_2.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `bf94c3ec8d6e97db` |
+| [labelled_pages.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/labelled_pages.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `5469cf9139b28cec` |
+| [bitmap-symbol-negative-sbdsoffset.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-symbol-negative-sbdsoffset.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `5aa48933bc980565` |
+| [bitmap-symbol-symhuffuncompressed-texthuff.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-symbol-symhuffuncompressed-texthuff.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `347a83cce9504ff8` |
+| [bitmap-composite-and-xnor-halftone.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/bitmap-composite-and-xnor-halftone.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `a88d42b10bd7c860` |
+| [franz.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/franz.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `050ae194d21d9b25` |
+| [highlight.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/highlight.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `ad646d6a4b730c28` |
+| [transfer_maps.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/transfer_maps.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `3702eba6f3900ac9` |
+| [secHandler.pdf](https://raw.githubusercontent.com/mozilla/pdf.js/c6f6fb2dd14295fde9ea2da602d6700254ac1bb3/test/pdfs/secHandler.pdf) | mozilla/pdf.js | `c6f6fb2dd142` | `ae133ad139e2b6fa` |
+
+</details>
+

@@ -1,0 +1,67 @@
+---
+title: "Build and run Flows"
+sidebar_position: 8
+---
+
+# Build and run Flows
+
+A Flow is a directed computation graph that connects datasets, models, scripts, and environments through typed ports. Saving a Flow revision captures the graph structure and parameter bindings so you can rerun the same procedure on new observations or call it as a reusable block inside another graph.
+
+## Create a Flow
+
+Open <UIPath path="Flows" /> and select an existing graph or create a new one. Insert blocks from <UIPath path="Search tools" /> and wire each output port to a compatible input port to declare execution dependencies.
+
+<Screenshot id="flow-canvas" />
+
+Select any block on the canvas to inspect its runtime backend, parameters, and port bindings in the side inspector. Zoom in when wiring dense port lists, or select <UIPath path="Fit all Flow blocks" /> to frame the full graph.
+
+<Screenshot id="flow-inspector" />
+
+### Choose controls for Explore
+
+Select a block in **Flows** or in the environment’s **Flow** view. In **Inspector**, expand **Explore controls** and select the settings to show. In CAD, select a feature in **Feature history** to reach the same controls.
+
+For numeric settings, enter a **Minimum**, **Maximum**, and **Step** or leave the fields blank to use the block limits. Include the current value in the range. For example, a 30 mm plate width can vary from 20 to 40 mm in 1 mm steps. Save the Flow or design and open it in Explore.
+
+Open **Explore controls** in the run header or timeline and choose a **Block**. For a microphone monitor, open **Live audio settings** beside the input selector.
+
+- During live capture, changes apply to the next input packet. Continuous audio controls update during playback.
+- For a self-contained calculation or CAD design, Explore can refresh the preview after you adjust a value. The original run stays in the history.
+- For settings marked **Next run**, select **Save to Flow** and start a new run. These include capture intervals and settings that require a new input connection.
+
+**Save to Flow** keeps the adjusted values for the selected block. **Reset block settings** returns to its last saved values. To remove all Explore controls from a block, select **Clear controls** in **Inspector** and save the Flow.
+
+## Run a graph and inspect outputs
+
+1. Bind a compatible sample or supply values for the graph's declared inputs.
+2. Check required parameters, units, and resource bindings on each block.
+3. Select <UIPath path="Run flow" />. When a block asks for execution approval, verify its target backend and requested permissions before proceeding.
+4. Inspect generated previews, expanding tables or plots when comparing numerical outputs in detail.
+
+<Screenshot id="flow-results" />
+<Walkthrough id="run-flow" />
+
+In observation and position-tracking workflows, check the coordinate frame and source reference reported with each result rather than assuming coordinates match the viewer's display space. Save verified graph revisions so runs remain reproducible across single observations, full dataset batches, and callable subflows.
+
+<Screenshot id="flow-position-tracking" />
+
+### Diagnose a run
+
+When execution fails, select the failing block to read its run diagnostic. Verify that the chosen runtime backend is available and confirm that upstream input types, array shapes, and physical units match the port contract. Debugging on a single observation first isolates configuration errors before launching a multi-record batch.
+
+## Publish reusable computation
+
+To turn a tested graph into a reusable block, publish it as a callable Flow from the graph actions menu and declare the input ports, output ports, and settings exposed to callers. Published callable Flows then appear in <UIPath path="Search tools" /> alongside built-in blocks.
+
+<Screenshot id="flow-callable" />
+<Walkthrough id="publish-callable" />
+
+## Worked examples
+
+Explore domain-specific Flows in these guides:
+
+- [Simulate a Modelica model or a steam pressure wave](circuit-simulation.mdx)
+- [Build a circuit](circuit-design.mdx)
+- [Compile a report from program output](publishing.mdx#compile-in-a-flow)
+- [Design a scene](environment-design.mdx)
+- [Import a PsychoPy Builder experiment](psychopy.mdx)

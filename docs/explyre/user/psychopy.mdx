@@ -1,0 +1,215 @@
+# Run PsychoPy Builder experiments
+
+<Screenshot id="psychopy-stroop" />
+<Walkthrough id="psychopy-stroop" />
+
+## Import a PsychoPy Builder experiment
+
+Enable <UIPath path="Experimental protocols" /> or a related collection such as <UIPath path="Psychophysics" /> in the [project scope](projects-and-chelys.mdx#choose-the-project-scope). To author a study from scratch, choose <UIPath path="Environment flow > Add study loop" /> inside a new design.
+
+1. Open <UIPath path="Environments > Import > Import PsychoPy protocol" />.
+2. Select the `.psyexp` file together with its CSV, TSV, or XLSX condition tables, PNG/JPEG/BMP images, WAV/MP3 sounds, and MP4/M4V/MOV/Theora OGV videos. Imports accept up to 128 companion files totaling 128 MiB (up to 20 MiB per media file and 1 MiB each for the experiment XML, condition tables, Python helpers, and JSON configs).
+3. Inspect the translated stimuli in the scene and the routine sequence, condition rows, and response bindings in the Flow, then run the study in <UIPath path="Explore" /> to check timing and scoring. Use <UIPath path="PsychoPy source" /> whenever you need to download the original files.
+
+When a Code Component contains both desktop Python and PsychoJS blocks, choose the matching <UIPath path="Builder script target" /> for the whole experiment. LyreLabs translates the chosen target into Flow blocks while retaining both scripts in the original source archive. If a routine contains an unsupported component or script construct, the source editor opens at the first diagnostic so you can expand <UIPath path="Experiment structure" />, edit the XML, and select <UIPath path="Retry translation" /> (or export the bundle with <UIPath path="Export Builder sources" /> before closing). Opening the source editor leaves the active design intact, and LyreLabs compiles only declared Builder constructs into safe Flow blocks.
+
+### Run a section
+
+Open <UIPath path="Import a section" /> in the source editor and select a single routine or enclosing loop (selecting the loop whenever a routine reads from a conditions table) so the imported Flow begins and ends at that boundary while keeping the full source archive intact. For studies containing empty placeholder routines, choose <UIPath path="Import trial schedule" />, select the column listing child table filenames, and bind missing references to inspect trial sequencing directly.
+
+| Section | Verification checklist in Explore |
+| --- | --- |
+| Processing trials | Compare prompts against workbook rows and verify answers, running scores, and feedback colours |
+| Auditory n-back | Pick a block and workload, check hits, misses, and false alarms at the configured lag, and verify first-key scoring while hardware triggers stay in source |
+| Oddball tones | Enter intervals after standard tones and inspect the final deviant tone alongside marker boundaries |
+| Pointer rotation | Move the pointer and click the primary button to confirm each press advances the angle until termination |
+
+### Check the conditions and stimuli
+
+Always select the conditions workbook alongside `.psyexp` when available. If a workbook is omitted, LyreLabs recovers literal rows embedded in the experiment file, though an explicitly selected workbook takes precedence, so inspect generated rows if the table changed after Builder saved the file. When an image path references another machine, include the file and enable **Restore image paths** (assigning unique filenames if separate folders share a name). In unfinished experiments with a blank image component, **Restore image paths** can bind the component to a single unambiguous image column when all referenced images are supplied and workbook rows agree with Builder's saved rows. Enable **Use response deadline** to prevent untimed displays from hanging indefinitely when no response arrives. Both options adjust only the imported Flow and leave source files untouched.
+
+Select every image and audio file referenced by active rows and give files unique names across subfolders. Sound columns accept filenames, note names such as `A4`, or frequencies in hertz (supplying duration in seconds for generated tones). PCM WAV stimuli can use their natural file duration, though variable-trial stimuli should share a uniform length or specify an explicit duration, and gains above `1` require 16-bit PCM with headroom against clipping. Preview complete trials to verify delays, volumes, fading, scaling, and rotations.
+
+For fixed keyboard response windows, verify whether Builder records the first or last key: in both cases the next routine waits for the window to close and reaction time corresponds to the recorded key. Editable text boxes paired with a submit button open as participant forms. Practice scales can advance on a named key even when left blank, whereas scored trials should submit the scale before reading `rating` in **End Routine**. To collect a rating per image with a hold delay, combine an Image Component and a Slider Component in the same routine, start a confirmation text component on `slider.rating` with opacity `0` and a fixed duration, and end the image, prompt, and slider when that text finishes.
+
+### Set up the display and responses
+
+For stimuli sized in degrees of visual angle, enter the experiment window width and observer viewing distance in centimetres so spatial frequency and coordinates convert accurately to screen pixels. Noise fields draw from the Flow's random seed, so check contrast and frequency content on the target monitor. For personalised word lists, complete the opening form before practice and verify fresh trial order and delays on retries. For fixed DARC designs, select the experiment, chooser, and offer-definition Python module together to record A/B choices (adaptive DARC updates, posteriors, and plots require the upstream Python package). When a study opens a second observer window, allow pop-ups and drag that window onto the observer display so instructions and trial counters remain hidden from the participant.
+
+For photodiode timing checks, position the light sensor over the screen marker, which toggles white during stimulus intervals and black otherwise while logging patch parameters under `visual.validator` (measure physical display onset with an external sensor recording). For Emotiv markers, serial triggers, or MRI scanner triggers, choose <UIPath path="Rehearse device events" /> (supplying run settings, helper files, and participant ID for scanner runs) to compare marker timestamps, `scanner.pulse` intervals, and `scanner.timeout` behaviour directly in the execution trace. When a text component reads a periodic integer counter from shared memory, include its companion `.py` file and select <UIPath path="Use the Flow clock" /> to emulate the counter deterministically in the browser.
+
+Enter requested session fields when prompted, and choose <UIPath path="Participant" /> for live collection or <UIPath path="Pilot" /> for simulated responses when <UIPath path="Run mode" /> is available (re-importing to switch modes). Questionnaires open as Environment flow forms, whereas Pavlovia surveys linked by ID run only in PsychoJS and log `survey.skipped` during desktop playback. Sliders can update stimuli dynamically, movie controls allow pause and seeking before advancing at video end, drawing tasks let participants click vertices, undo points, and pass outlines to downstream sliders, colour-matching tasks accept explicit colour-space coordinates (using uncalibrated default LMS and DKL conversions), and placement tasks log submitted coordinates, per-shape scores, and completion time (packaging PNG captures with the trace in a ZIP when requested).
+
+### Record spoken responses
+
+Configure a fixed microphone duration ending with the routine in Builder, select WAV output, and keep silence trimming disabled. For browser-side Whisper transcription, enable **Browser speech models** and verify the model and language beforehand. Grant browser microphone permission when launching the Flow and verify practice audio and transcripts prior to data collection. Speech onset and offset timestamps are estimates relative to the recording saved with the run.
+
+### Allocate participants and repeat trials
+
+Uniform counterbalancing draws a group slot upon entering the allocation step, sharing remaining counts across tabs within the same browser profile while isolating separate devices, profiles, and fresh imports. Run pilot checks on a separate copy to preserve live participant slots. To allow early exit from a repeating block, store the maximum repetition count in an outer table column bound to the inner loop's **nReps**, include `return` in **Allowed keys**, and write `if 'return' in answer.keys: series.finished = True` in **End Routine**, testing both early exits and full-length runs.
+
+### Set up conditions and blocks
+
+Place column headings in the first row of CSV, TSV, or semicolon-delimited files (using semicolons when numbers use decimal commas) and give every populated column a name. Reserve blank headless columns strictly as visual dividers. In XLSX workbooks, put the active table on the first worksheet and save after recalculating. LyreLabs validates cached results for horizontal `SUM`, `MIN`, `MAX`, and `AVERAGE` ranges to the left of the cell plus simple `IF` comparisons such as `=IF(B2=0,"left","right")`. Paste other Excel formulas as static values before importing. For workbooks containing `RAND()`, choose **Use saved values** to keep deterministic draws across runs, or recalculate and re-import for fresh draws.
+
+Bind component fields with `$column` and **set every repeat**. TrialHandler loops support row lists and slices (`0,2,4`, `1:5`) alongside sequential, random, and fullRandom ordering using a seeded shuffle. Straight-through sequential passes automatically span chained 128-row condition blocks. For deterministic per-trial random delays, import `random` and call `random.seed(12)` in **Begin Experiment**, assign `delay = 1 + random.random()` in **Begin Routine**, and bind onset to `$delay` so draws appear inspectably in the trial table. For nested block tables, list filenames in a `trialFile` column (or construct expressions like `$"group" + group + ".csv"` with distinct column names across outer and inner files) and select all referenced files at import.
+
+### Separate practice, test trials and closing instructions
+
+In Builder, put instructions before the practice loop. Include the trial and feedback routines inside that loop. Place the main instructions between the two loops and reuse the trial routine in the test loop. A final text routine named `thanks` runs once when it follows both loops. Its position in the Flow determines when it runs. Its name has no special meaning.
+
+The [Stroop practice task](https://github.com/psychopy/BuildingExperimentsPsychoPy_materials/tree/d2a713aadc3b1116f31a9bab7c8b12542d916cfa/Appendix%20B%20-%20solutions/6.1%20abortPractice) ends practice early when performance meets the criterion. Check both paths in preview. Participants who need the full practice sequence should still reach the same 60 test trials and see the closing message for two seconds.
+
+For a nested design, place the block instructions and trial loop inside the outer loop. The trial loop starts again for each block. Inspect the selected conditions file and repetition count at both levels before publishing.
+
+### Import a questionnaire
+
+Select the Builder file and its item spreadsheets together. In the [Big Five Inventory project](https://github.com/psychopy/psychopy/tree/90c180a5de0d27da129ca69457be764dc057dfa9/psychopy/demos/builder/Experiments/BigFiveInventory), the first page collects demographic responses. The second presents ten ratings. Check that the instructions, labels and endpoints appear in the intended order.
+
+Use one Form Component and one button that ends the routine. A button starting at time zero allows unanswered questions. A button whose start condition is `$formName.complete` appears after all required answers. Replace `formName` with the component name. Randomised form rows, custom button callbacks and hardware-specific routines need separate review.
+
+The [Builder coverage report](../developer/reference/import-results/experiments.mdx#builder-import-coverage) distinguishes runnable designs from source-only imports. A source-only import preserves the original file and routine outline. It cannot collect responses.
+
+### Check component coverage
+
+Compare the [Builder components](https://psychopy.org/builder/components/index.html) in each active routine with the checks below. A successful translation covers the settings used by that experiment. Preview each response path before collecting data.
+
+| Builder features | What to check in LyreLabs |
+| --- | --- |
+| Text, Textbox, Image, Movie, Panorama, Polygon, Progress, Sound, Grating, Envelope Grating and Noise | Check positions, masks, timing, media playback and monitor calibration on the participant device. |
+| Button, Form, Slider, Keyboard, Mouse, Microphone, Joystick and Joy Buttons | Check focus, required answers, response windows, permissions and device mappings. |
+| TrialHandler, StairHandler and MultiStairHandler | Compare trial order, practice exits, reversals and stopping criteria. Check each interleaved staircase separately. |
+| Code, Variable, Static and Resource Manager | Inspect translated expressions and local resources. Arbitrary Python, JavaScript and plugin code require a separate implementation. |
+| Counterbalance, Pavlovia Survey and Visual Validator | Check local allocation counts, skipped remote surveys and the timing marker. Physical timing verification requires a sensor. |
+
+Allow time to adapt designs that use Aperture, Brush, Dots, Region of Interest, Audio Validator, Button Box, Camera, Voice Key, eye tracker calibration, recording, markers or validation, Parallel Out, Serial Out or unknown plugins. These have no general Builder translation. Rehearsing a device event records its intended timing without operating the hardware.
+
+### Present stimuli and collect responses
+
+Select all media referenced by condition rows (matching basenames like `face01.jpg` uniquely across the study) together with background images and built-in assets, aligning simultaneous audio, image, and movie start times and durations. Still panoramas require WebGL 2 (drag to pan, scroll to zoom, press Escape to exit), and radial gratings use fixed cycles, phases, and wedge settings with no mask.
+
+Enable **Register keypress on -> release** (or **Respond on key release**) to advance on key release. Bind a centre-left progress bar's **Progress** to `min(t/5, 1)` for time or `trials.thisN/5` for trial progress, and animate polygon rotation via `Orientation = t*30` every frame. Units accept `height`, `norm`, `pix`, and `cm` (entering measured physical window width for `cm` and Builder window size for `pix` or native-size images). Express timing in seconds or frames (entering display refresh rate for frame counts, where 12 frames at 120 Hz equals 100 ms, and preferring **duration (frames)** over absolute **frame N** stops so delayed stimuli stay visible). Leave **Allowed keys** empty for any-key instruction screens, list allowed keys and correct answers for scored trials (reaction time always measures from keyboard onset), and configure mouse advancement with **End Routine on press -> any click**, **New clicks only**, **Save mouse state -> never**, and empty **Clickable stimuli**.
+
+Code Components can compute constants in **Begin Experiment** and per-trial expressions in **Begin Routine** (such as `caption = word.upper()`, `message = 'Correct' if choice.corr else 'Try again'`, `$str(currentLoop.thisN) + '/' + str(currentLoop.nTotal)`, or `message = "Correct! RT=" + str(round(choice.rt*1000)) + "ms"`), supporting single-argument `str`, `int`, `float`, `len`, and `abs` calls as well as literal diagnostic exceptions like `raise ValueError("Missing condition")`. Enable **Escape** in experiment settings for untimed closing screens. Response emulators emit `keyboard.replay` entries in the trace so simulated keystrokes remain clearly separated from live participant data.
+
+### Live input and frame updates
+
+Bind countdown text to `$str(5-int(t))` with **set every frame** so the label updates each whole second from the presentation clock. Standalone pointer routines reading `Mouse.getPos()` with discrete click-triggered rotation expand into one presentation per orientation when a finite sequence and edge-detection helper are present. Focus the experiment surface when running so live keyboard, pointer, and gamepad inputs advance routines:
+
+| Builder API | Runtime behaviour |
+| --- | --- |
+| `Keyboard.getKeys` | Reads new, held, or released keys from a literal list, exposing key names and press timestamps |
+| `Mouse.getPos` and `Polygon.contains` | Tracks pointer position in experiment units and logs click coordinates, button, and hit polygons |
+| Joystick and button components | Reads active browser gamepad axes and buttons once activated in the browser |
+| `setText`, `setPos`, `setSize` | Updates labels and geometry per frame from expressions, elapsed time, keys, or pointer coordinates |
+| `win.getActualFrameRate()` | Uses configured refresh rate or callback estimates (verify physical display onset externally) |
+
+Initialize `kb = keyboard.Keyboard()` and `count = 0` in **Begin Routine** and update a Text Component named `readout` in **Each Frame**:
+
+```python
+pressed = kb.getKeys(['space'], waitRelease=False, clear=True)
+if len(pressed) > 0:
+    count += 1
+    readout.setText(f"Responses {count}")
+```
+
+Counter loops stopping at a table-driven threshold derive finite bounds from the initial value, increment, and maximum threshold while resetting input state between trials. Nested loops driven by condition-row repetition counts compile into frame tracks that preserve table names and row ordering. Static horizontal and vertical reflections support non-interlaced 8-bit PNGs up to four megapixels. Subprocesses, shared OS memory, and arbitrary Python imports require an external runtime.
+
+### Check a generated trial sequence
+
+Inspect imported condition rows alongside expected keys before collecting data. Trials whose expected answer is `None` require a fixed response window so omitting a press scores correctly when the window closes. In n-back memory tasks, verify that the initial `n` trials of each block are non-targets and test both hit and miss paths. Numeric defaults from **Experiment info** seed trial counts and memory lags, while shuffled condition rows freeze into deterministic Flow tables so replays preserve trial order while computing responses and scores live.
+
+### Present a sentence one word at a time
+
+Put each sentence in a `phrase` column, then split and reverse it inside **Begin Routine** of an opening routine:
+
+```python
+words = phrase.split()
+words.reverse()
+```
+
+Wrap the presentation routine in a TrialHandler loop with **nReps** set to `len(words)` and no conditions file, binding a Text Component to `$words.pop()` with **set every repeat** and advancing on a keypress. To present a comprehension question only on selected trials, add an `ask` column (`1` or `0`) and write `if not ask: continueRoutine = False` in **Begin Routine** of the question routine.
+
+### End practice when accuracy reaches a target
+
+Place a trial routine (with a scored Keyboard Component `choice` set to **Store correct** and **Force end of Routine**) and a feedback routine inside a `practice` loop. Initialize `answers = []` in **Begin Experiment**, then update rolling accuracy in **End Routine**:
+
+```python
+answers.append(choice.corr)
+hits = sum(answers[-5:])
+count = len(answers[-5:])
+thisExp.addData("recentCorrect", hits)
+if count == 5 and hits >= 4:
+    practice.finished = True
+```
+
+In the feedback routine's **Begin Routine**, set `message = "{} of {} correct".format(hits, count)` and display `$message` for a fixed duration so the final trial's feedback renders before exiting the loop. Read reaction times from `choice.rt` (guarding timed keyboards with `if choice.keys is not None:`), accumulating numeric lists up to 10,000 samples per run with `np.mean(times)` and `times[-1]`.
+
+### Display a trial count and stop early
+
+Inside a 20-repetition TrialHandler named `trials`, place a Code Component before a Text Component `caption` and a Keyboard Component `choice` allowing space and Return with **Force end of Routine**. Update the counter in **Begin Routine** and log or terminate in **End Routine**:
+
+```python
+caption.setText(f"Trial {trials.thisN + 1} of {trials.nTotal}")
+```
+
+```python
+thisExp.addData("trialNumber", trials.thisN + 1)
+if choice.keys == "return":
+    trials.finished = True
+```
+
+Restrict early termination to specific zero-based trials using `if trials.thisN in [4, 9, 14] and "return" in choice.keys:` (or `not in`, up to 16 literal elements). For **JS** Code Components, use `caption.setText("Trial " + String(trials.thisN + 1) + " of " + String(trials.nTotal));`, `[4, 9, 14].includes(trials.thisN)` (prefixed with `!` to exclude), and:
+
+```js
+psychoJS.experiment.addData("trialNumber", trials.thisN + 1);
+if (choice.keys === "return") {
+    trials.finished = true;
+}
+```
+
+### Choose a loop with a keyboard response
+
+Place an unscored Keyboard Component `choice` (**Force end of Routine** with `a` and `b` allowed) ahead of a Variable Component `copies` whose frame expression is `int(choice.keys == 'a') * 2`, then bind `copies` as **nReps** on the following TrialHandler loop so pressing `a` runs the loop twice and pressing `b` skips it (inspect `response.keyboard.KeyA` in the Environment flow). Call `thisExp.addAnnotation("complete")` in **End Routine** to timestamp routine completion in the trace.
+
+### Adjust intensity from trial responses
+
+Wrap a single-response scored trial inside a StairHandler loop, binding stimulus contrast or level to `$level` (**set every repeat**) with linear, logarithmic, or decibel step sizes (keeping distinct levels at or below 128 within the Flow node limit). With the initial rule active, the staircase steps down on correct responses and up on errors until the first reversal, then switches to **nUp** / **nDown** until both minimum trials and minimum reversals are satisfied, recording each level under `condition.level` in `protocol-responses.csv`.
+
+### Interleave staircases
+
+Select **interleaved staircases** with **Stair type** set to **simple**, **QUEST**, or **QUEST+**, assigning each staircase its own condition row and unique `label` (plus `startVal`, `stepType`, `stepSizes`, `nUp`, `nDown`, and `nReversals` as applicable). Select **sequential**, **random**, or **fullRandom** interleaving with an optional explicit random seed so completed staircases exit the rotation while active staircases keep independent histories.
+
+### Estimate a threshold with QUEST
+
+Save one row per threshold in `stairs.csv`, binding contrast to `$level` and the keyboard's **Correct answer** to `$condition['answer']` (**set every repeat**) while keeping geometry and timing independent of intensity:
+
+```csv
+label,startVal,startValSd,minVal,maxVal,nTrials,method,answer
+left,0.5,0.25,0,1,40,quantile,left
+right,0.5,0.25,0,1,40,quantile,right
+```
+
+Tune the psychometric curve with `pThreshold`, `beta`, `gamma`, `delta`, `grain`, `range`, and optional `stopInterval` (halting early once the central 90% posterior interval narrows below threshold). After running, group `protocol-responses.csv` by `condition.label` to compare presented `condition.level` against `quest.mean`, `quest.mode`, `quest.quantile`, `quest.sd`, `quest.p05`, and `quest.p95`.
+
+### Estimate a psychometric function with QUEST+
+
+Use QUEST+ to estimate threshold, slope, lower asymptote, and lapse rate jointly by listing candidate values in `intensityVals` and each parameter column (using a single scalar to fix a parameter and matching `stimScale` across `linear`, `log10`, or `dB`):
+
+```csv
+label,answer,nTrials,intensityVals,thresholdVals,slopeVals,lowerAsymptoteVals,lapseRateVals,startIntensity,stimScale,paramEstimationMethod
+left,left,40,"[0.1,0.2,0.4,0.6,0.8,1]","[0.1,0.2,0.4,0.6,0.8,1]","[1,2,4]",0.5,"[0.01,0.05]",0.4,linear,mean
+```
+
+Edit parameter grids and custom priors (such as `{"slope":[0.2,0.6,0.2]}`) in <UIPath path="Flows > Edit condition table > Trial selection > QUEST+" />. QUEST+ picks the minimum-expected-entropy intensity by default, or randomizes across top candidates via `stimSelectionMethod = minNEntropy` with `stimSelectionOptions` such as `{"N":3,"maxConsecutiveReps":2,"randomSeed":17}`, reporting posteriors in `questplus.*` columns using `mean` or `mode`. Alongside Builder's Weibull default, the Flow editor's <UIPath path="Psychometric function" /> selector supports four additional models:
+
+| Function | Stimulus bindings | Estimated parameters |
+| --- | --- | --- |
+| Cumulative normal | Linear `level` | `meanVals`, `sdVals`, `lowerAsymptoteVals`, `lapseRateVals` |
+| Cumulative normal (equal tails) | Linear `level` | `meanVals`, `sdVals`, `lapseRateVals` (shared across both tails) |
+| Contrast sensitivity | Contrast `level`, frequencies `spatialFreq` and `temporalFreq` (`spatialFreqVals`, `temporalFreqVals`) | `c0Vals`, `cfVals`, `cwVals`, `minThreshVals`, plus Weibull slope and asymptotes |
+| Thurstone scaling | Primary `level` and secondary `comparison` (`comparisonVals`), scoring the first choice as correct | `thresholdVals`, `powerVals`, `perceptualScaleMaxVals` |
+
+### Try a sample experiment
+
+Open **Experiments · Colour-word Stroop task (PsychoPy)** from the example gallery to run a 24-trial demonstration using keys R, G, and B. Check display timing on your target hardware before testing participants.

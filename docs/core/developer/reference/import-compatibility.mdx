@@ -1,0 +1,94 @@
+# Import compatibility
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>763 / 763</strong><span>Reference checks passed</span></div>
+  <div className="benchmark-stat"><strong>795</strong><span>Pinned public source files</span></div>
+  <div className="benchmark-stat"><strong>100%</strong><span>Node.js and Chromium parity</span></div>
+  <div className="benchmark-stat"><strong>52.4%</strong><span>Public survey opened or partial (263/502)</span></div>
+</div>
+
+All 763 reference checks passed across 795 pinned public source files. The largest suites cover PsychoPy Builder (150 checks), FMI (145) and Modelica (143). The questionnaire suite covers SurveyJS and Form.io definitions and Google Forms and Microsoft Forms print exports.
+
+<PlotlyChart
+  title="Reference compatibility checks and source files by suite"
+  caption="Node.js and Chromium produced matching results across all nine suites."
+  height={350}
+  data={[
+    {"type":"bar","name":"Passed checks","x":["PsychoPy Builder","FMI","Modelica","MATLAB / Octave","Simulink / Xcos","Circuit designs","SPICE netlists","DAE","Forms"],"y":[150,145,143,100,95,54,41,27,8],"marker":{"color":"#087d72"}},
+    {"type":"bar","name":"Source files","x":["PsychoPy Builder","FMI","Modelica","MATLAB / Octave","Simulink / Xcos","Circuit designs","SPICE netlists","DAE","Forms"],"y":[173,145,143,100,95,57,47,27,8],"marker":{"color":"#3b82f6"}}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Import suite","tickangle":-18},"yaxis":{"title":"Count"}}}
+/>
+
+Use the suite pages below or the [Builder import survey](./import-results/experiments.mdx#builder-import-coverage) to inspect original files, companion assets, publishers, and SHA-256 prefixes.
+
+| Suite | Passed | Source files | Flows | Blocks | Connections |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Circuit designs | 54 | 57 | 56 | 471 | 533 |
+| Modelica | 143 | 143 | 143 | 1,670 | 835 |
+| Differential-algebraic equations | 27 | 27 | 27 | 67 | 39 |
+| SPICE netlists | 41 | 47 | 44 | 44 | 0 |
+| MATLAB and Octave workspaces | 100 | 100 | 2 | 6 | 4 |
+| Simulink and Xcos | 95 | 95 | 95 | 579 | 472 |
+| Functional Mock-up Units | 145 | 145 | 145 | 145 | 0 |
+| PsychoPy Builder | 150 | 173 | 78 | 721 | 643 |
+| Questionnaires and polls | 8 | 8 | 8 | 68 | 60 |
+
+Chromium and Node.js produced identical serialised Flows, workspace data and condition tables for every case. Node.js ran the numerical comparisons and scored trials. The separate Builder survey also checked replays in Chromium.
+
+The suite counts each upstream input URL once. Reference output files are listed separately. The extension counts use the primary file presented to the importer. A case can use several files. Sizes are the combined input bytes before any packaging by the runner. Block and connection counts describe the resulting Flows. A complete netlist can run in a single block, while a Builder experiment creates separate scene and protocol Flows.
+
+Simple cases isolate one relationship or file structure. Intermediate cases combine components, references or timing. Advanced cases exercise interactions such as feedback, coupled constraints, nested resources or repeated scoring. The checks cover the listed behaviours of these files. They do not certify every feature of a file format.
+
+## Public file survey
+
+Across 502 additional public files sampled from upstream repositories, 258 opened without errors (the opened total includes 9 projects with explicit import options), 5 ran partially, and 239 were rejected with a recorded diagnostic. High open rates appear in structured tabular and schematic-netlist formats such as Builder tables (100%), CircuitJS (96.4%), PsychoPy Builder (87.8% full plus 12.2% partial), and LTspice (85.7%), while Simulink (9.7%) and KiCad (15.4%) reject files that rely on custom S-functions, masked subsystems, or PCB-only footprints.
+
+<PlotlyChart
+  title="Public file survey outcomes by importer reader"
+  caption="Stacked counts of opened, partial, and rejected files across 502 uncurated upstream inputs."
+  height={360}
+  data={[
+    {"type":"bar","name":"Opened","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[27,8,12,27,39,28,6,26,20,29,36],"marker":{"color":"#087d72"}},
+    {"type":"bar","name":"Partial","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[0,0,0,0,0,0,0,0,0,0,5],"marker":{"color":"#f59e0b"}},
+    {"type":"bar","name":"Rejected","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[1,44,2,27,32,17,56,48,12,0,0],"marker":{"color":"#ef4444"}}
+  ]}
+  layout={{"barmode":"stack","xaxis":{"title":"Importer reader","tickangle":-22},"yaxis":{"title":"Files"}}}
+/>
+
+Node.js validates every imported graph or table, and Builder projects must also replay through the scheduler after parsing XML. Opening a file confirms structural validity and does not by itself guarantee numerical or visual equivalence. Because the sample deliberately includes incomplete fixtures and known edge cases, these totals describe this pinned corpus and do not generalize to arbitrary files. Every manifest pins an upstream revision and SHA-256 digest so missing downloads or checksum mismatches halt the run immediately.
+
+| Reader | Files | Opened | Partial | Rejected | Input bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CircuitJS | 28 | 27 | 0 | 1 | 12,714 |
+| KiCad | 52 | 8 | 0 | 44 | 1,505,400 |
+| LTspice | 14 | 12 | 0 | 2 | 25,087 |
+| Modelica | 54 | 27 | 0 | 27 | 127,411 |
+| SPICE | 71 | 39 | 0 | 32 | 186,082 |
+| MAT | 45 | 28 | 0 | 17 | 761,006 |
+| Simulink | 62 | 6 | 0 | 56 | 2,703,788 |
+| Xcos | 74 | 26 | 0 | 48 | 2,939,881 |
+| FMI | 32 | 20 | 0 | 12 | 7,930,800 |
+| Builder tables | 29 | 29 | 0 | 0 | 211,119 |
+| PsychoPy Builder | 41 | 36 | 5 | 0 | 26,785,341 |
+
+## Results by application
+
+- [Circuits and SPICE](./import-results/circuits.mdx) · 95 checks
+- [Modelica and differential equations](./import-results/equations.mdx) · 170 checks
+- [System models and workspaces](./import-results/systems.mdx) · 340 checks
+- [Experiments and conditions](./import-results/experiments.mdx) · 158 checks
+
+## Reproduce the checks
+
+Run the [benchmark command](./benchmarks.mdx#reproduce-the-results) to regenerate the benchmark pages. See [Viewer compatibility](./viewer-compatibility.mdx) for the separate file preview checks. To update only the import pages after compiling the core, run the following command.
+
+```sh
+npm run docs:benchmarks -- --compatibility-only
+```
+
+Add `--browser` to compare each imported Flow or table with Chromium after building the application. The first run downloads the original files over HTTPS. Each suite processes up to three cases at a time. The runner checks the full SHA-256 digest on every read and stores the bytes outside the repository. Set `LYRELABS_COMPAT_CACHE` to choose a cache directory. Use `--offline` to require a populated cache or `--refresh` to download the pinned inputs again.
+
+A Flow is opened from a project snapshot and as a linked original. The runner checks the saved bytes, source identity, validated blocks and connections, then compares the two graphs before simulation. Builder experiments retain every original file in their project snapshot. The runner assembles ZIP cases from the listed unmodified sources. An alternative import name tests extension dispatch with the original bytes.
+
+To check one suite without rewriting the reference pages, use `npm run docs:benchmarks -- --suite=circuits`. The available names are `circuits`, `modelica`, `dae`, `spice`, `octave`, `block-diagrams`, `fmi`, `psychopy`, `form-imports`. A missing source, checksum mismatch, import error or failed assertion stops publication. The suite definitions and full checksums are in `scripts/docs/compatibility/`.

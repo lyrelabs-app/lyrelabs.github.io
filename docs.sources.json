@@ -1,0 +1,89 @@
+{
+    "schemaVersion": 1,
+    "sources": [
+        {
+            "id": "core",
+            "docs": "docs/core",
+            "local": "../core",
+            "source": "github:lyrelabs-app/core#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "texlyre",
+            "docs": "docs/texlyre",
+            "local": "../texlyre",
+            "source": "github:lyrelabs-app/texlyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "codelyre",
+            "docs": "docs/codelyre",
+            "local": "../codelyre",
+            "source": "github:lyrelabs-app/codelyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "data",
+            "docs": "docs/data",
+            "local": "../data",
+            "source": "github:lyrelabs-app/data#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "mlyre",
+            "docs": "docs/mlyre",
+            "local": "../mlyre",
+            "source": "github:lyrelabs-app/mlyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "scilyre",
+            "docs": "docs/scilyre",
+            "local": "../scilyre",
+            "source": "github:lyrelabs-app/scilyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "cadlyre",
+            "docs": "docs/cadlyre",
+            "local": "../cadlyre",
+            "source": "github:lyrelabs-app/cadlyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "circlyre",
+            "docs": "docs/circlyre",
+            "local": "../circlyre",
+            "source": "github:lyrelabs-app/circlyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "simlyre",
+            "docs": "docs/simlyre",
+            "local": "../simlyre",
+            "source": "github:lyrelabs-app/simlyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "explyre",
+            "docs": "docs/explyre",
+            "local": "../explyre",
+            "source": "github:lyrelabs-app/explyre#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "examples",
+            "docs": "docs/examples",
+            "local": "../examples",
+            "source": "github:lyrelabs-app/examples#main",
+            "manifest": "docs.manifest.json"
+        },
+        {
+            "id": "chelys-recipes",
+            "docs": "docs/chelys-recipes",
+            "local": "../chelys-recipes",
+            "source": "github:lyrelabs-app/chelys-recipes#main",
+            "manifest": "docs.manifest.json"
+        }
+    ]
+}

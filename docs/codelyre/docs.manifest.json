@@ -1,0 +1,28 @@
+{
+    "id": "codelyre",
+    "title": "CodeLyre",
+    "sections": [
+        "developer/execution.md",
+        "developer/reference/execution-benchmarks.mdx",
+        "user/ide-and-tasks.mdx"
+    ],
+    "navigation": {
+        "developer/execution.md": {
+            "category": "CodeLyre",
+            "order": 10
+        },
+        "developer/reference/execution-benchmarks.mdx": {
+            "category": "CodeLyre",
+            "order": 20
+        },
+        "user/ide-and-tasks.mdx": {
+            "category": "CodeLyre",
+            "order": 10
+        }
+    },
+    "benchmarks": {
+        "reports": {
+            "execution": "execution-benchmarks.mdx"
+        }
+    }
+}

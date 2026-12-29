@@ -1,0 +1,156 @@
+# Maps and networks
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>30</strong><span>Matched previews</span></div>
+  <div className="benchmark-stat"><strong>3</strong><span>Formats checked</span></div>
+  <div className="benchmark-stat"><strong>83.9%</strong><span>Public survey opened (26/31)</span></div>
+  <div className="benchmark-stat"><strong>5</strong><span>Survey files rejected</span></div>
+</div>
+
+All 30 reference previews across 3 formats matched independent reference readers (byte counts include companion files). See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
+
+<PlotlyChart
+  title="Maps and networks: verified previews by format"
+  caption="30 previews matched independent reference readers across 3 formats."
+  height={320}
+  data={[{"type":"bar","name":"Matched previews","x":["GeoJSON","Network JSON","Adjacency matrix"],"y":[24,3,3],"marker":{"color":"#087d72"}}]}
+  layout={{"xaxis":{"title":"Format","tickangle":0},"yaxis":{"title":"Matched previews"}}}
+/>
+
+## Networks
+
+Check nodes and edges from node-link data and adjacency matrices. Reopen the exported network in Chromium.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [data_network.network.json](https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/data_network.json) | Network JSON | 1,027 | 10 nodes · 10 edges | Python | Node.js · Chromium |
+| [miserables.network.json](https://raw.githubusercontent.com/vega/vega-datasets/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/miserables.json) | Network JSON | 12,372 | 77 nodes · 254 edges | Python | Node.js · Chromium |
+| [miserables.network.json](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/miserables.json) | Network JSON | 11,536 | 77 nodes · 254 edges | Python | Node.js · Chromium |
+| [Network.network.matrix.txt](https://raw.githubusercontent.com/alexandershaw4/PyBP-Py-BrainPlotter-for-AAL90/2f998d15ff5a9ec351d25e3788afc92109137941/Network.edge) | Adjacency matrix | 21,807 | 90 nodes · 190 edges | Python | Node.js · Chromium |
+| [pytorch-cifar10.network.undirected.matrix.txt](https://raw.githubusercontent.com/ZhuoJTian/GATTA/2863a3cd144c80f807e9c9849f5b4d62debb5a1d/experiments/pytorch/cifar10/adj_matrix.txt) | Adjacency matrix | 5,000 | 50 nodes · 352 edges | Python | Node.js · Chromium |
+| [tensorflow-cifar10.network.matrix.txt](https://raw.githubusercontent.com/ZhuoJTian/GATTA/2863a3cd144c80f807e9c9849f5b4d62debb5a1d/experiments/tensorflow/cifar10/adj_matrix.txt) | Adjacency matrix | 20,100 | 100 nodes · 2,975 edges | Python | Node.js · Chromium |
+
+## Geographic features
+
+Compare decoded GeoJSON features and positions with the source document.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [MEX.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MEX.geo.json) | GeoJSON | 4,010 | 1 feature · 170 positions | Python json | Node.js · Chromium |
+| [MKD.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MKD.geo.json) | GeoJSON | 507 | 1 feature · 17 positions | Python json | Node.js · Chromium |
+| [UGA.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/UGA.geo.json) | GeoJSON | 674 | 1 feature · 27 positions | Python json | Node.js · Chromium |
+| [USA.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA.geo.json) | GeoJSON | 9,670 | 1 feature · 443 positions | Python json | Node.js · Chromium |
+| [ERI.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/ERI.geo.json) | GeoJSON | 732 | 1 feature · 28 positions | Python json | Node.js · Chromium |
+| [MNG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MNG.geo.json) | GeoJSON | 1,838 | 1 feature · 75 positions | Python json | Node.js · Chromium |
+| [BHS.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/BHS.geo.json) | GeoJSON | 529 | 1 feature · 21 positions | Python json | Node.js · Chromium |
+| [ARG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/ARG.geo.json) | GeoJSON | 2,977 | 1 feature · 121 positions | Python json | Node.js · Chromium |
+| [LSO.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/LSO.geo.json) | GeoJSON | 426 | 1 feature · 12 positions | Python json | Node.js · Chromium |
+| [SEN.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/SEN.geo.json) | GeoJSON | 1,158 | 1 feature · 44 positions | Python json | Node.js · Chromium |
+| [BLR.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/BLR.geo.json) | GeoJSON | 1,120 | 1 feature · 44 positions | Python json | Node.js · Chromium |
+| [IRL.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/IRL.geo.json) | GeoJSON | 439 | 1 feature · 13 positions | Python json | Node.js · Chromium |
+| [AUT.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/AUT.geo.json) | GeoJSON | 960 | 1 feature · 37 positions | Python json | Node.js · Chromium |
+| [MWI.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MWI.geo.json) | GeoJSON | 775 | 1 feature · 28 positions | Python json | Node.js · Chromium |
+| [MNE.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MNE.geo.json) | GeoJSON | 506 | 1 feature · 18 positions | Python json | Node.js · Chromium |
+| [CZE.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/CZE.geo.json) | GeoJSON | 929 | 1 feature · 35 positions | Python json | Node.js · Chromium |
+| [OMN.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/OMN.geo.json) | GeoJSON | 1,186 | 1 feature · 47 positions | Python json | Node.js · Chromium |
+| [CMR.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/CMR.geo.json) | GeoJSON | 1,428 | 1 feature · 61 positions | Python json | Node.js · Chromium |
+| [MDG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MDG.geo.json) | GeoJSON | 1,279 | 1 feature · 49 positions | Python json | Node.js · Chromium |
+| [UZB.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/UZB.geo.json) | GeoJSON | 1,328 | 1 feature · 54 positions | Python json | Node.js · Chromium |
+| [PRT.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/PRT.geo.json) | GeoJSON | 879 | 1 feature · 33 positions | Python json | Node.js · Chromium |
+| [election.geojson](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/election.geojson) | GeoJSON | 99,715 | 58 features · 2,508 positions | Python json | Node.js · Chromium |
+| [florida_county_data.geojson](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/florida_county_data.geojson) | GeoJSON | 306,634 | 67 features · 9,779 positions | Python json | Node.js · Chromium |
+| [nuts1.geojson](https://raw.githubusercontent.com/networkx/networkx/d95fe96a2a3b2122622e8938631e79afc705577b/examples/geospatial/nuts1.geojson) | GeoJSON | 202,546 | 116 features · 4,995 positions | Python json | Node.js · Chromium |
+
+## Public file survey
+
+Each link opens the upstream file. Bytes include the selected companions. The last column gives the first twelve digits of the entry file’s SHA-256 checksum. A rejection describes the file and the resources supplied for this test.
+
+<details>
+<summary>Maps · 26 opened · 3 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [poly&#95;pb.geojson](https://raw.githubusercontent.com/PDAL/PDAL/0f3cc5d740d8baed0fd7dbf522aa30c63c9e024a/test/data/filters/crop-on-edge/poly_pb.geojson) | GEOJSON | 761 | Rejected | Expected GeoJSON geometry or features with valid coordinates | `05e34bfbcd73` |
+| [rivers.geojson](https://raw.githubusercontent.com/networkx/networkx/d95fe96a2a3b2122622e8938631e79afc705577b/examples/geospatial/rivers.geojson) | GEOJSON | 22,245 | Rejected | Expected GeoJSON geometry or features with valid coordinates | `6a08cf5158d7` |
+| [utm17&#95;1.geojson](https://raw.githubusercontent.com/PDAL/PDAL/0f3cc5d740d8baed0fd7dbf522aa30c63c9e024a/test/data/text/utm17_1.geojson) | GEOJSON | 1,635 | Rejected | Expected GeoJSON geometry or features with valid coordinates | `c65ca0349767` |
+| [Candler.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/GA/Candler.geo.json) | GEOJSON | 412 | Opened | 1 features, 11 positions, 1 closedRings | `2257ab819fce` |
+| [Choctaw.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/MS/Choctaw.geo.json) | GEOJSON | 469 | Opened | 1 features, 14 positions, 1 closedRings | `507f2900cba6` |
+| [countries-110m.geojson](https://raw.githubusercontent.com/datasets/geo-countries/393022911bdf58ce60a6a7869d9012766b6b6d66/data/countries-110m.geojson) | GEOJSON | 308,425 | Opened | 177 features, 10655 positions | `c91c8b093b81` |
+| [Cuyahoga.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/OH/Cuyahoga.geo.json) | GEOJSON | 489 | Opened | 1 features, 15 positions, 1 closedRings | `4c2c70f94e2f` |
+| [Delaware.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/OK/Delaware.geo.json) | GEOJSON | 394 | Opened | 1 features, 10 positions, 1 closedRings | `ced4a77dcf50` |
+| [Dodge.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/NE/Dodge.geo.json) | GEOJSON | 448 | Opened | 1 features, 13 positions, 1 closedRings | `284d61129e3d` |
+| [Dundy.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/NE/Dundy.geo.json) | GEOJSON | 380 | Opened | 1 features, 9 positions, 1 closedRings | `61d66711ff1a` |
+| [Essex.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/NY/Essex.geo.json) | GEOJSON | 657 | Opened | 1 features, 24 positions, 1 closedRings | `01e9a9f862f2` |
+| [Garfield.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/WA/Garfield.geo.json) | GEOJSON | 583 | Opened | 1 features, 19 positions, 1 closedRings | `a97875940d3c` |
+| [GHA.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/GHA.geo.json) | GEOJSON | 670 | Opened | 1 features, 25 positions | `fe2dd1566a20` |
+| [Hettinger.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/ND/Hettinger.geo.json) | GEOJSON | 424 | Opened | 1 features, 11 positions, 1 closedRings | `8b7d295f1441` |
+| [KHM.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/KHM.geo.json) | GEOJSON | 541 | Opened | 1 features, 17 positions | `38f357f71f0e` |
+| [Lycoming.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/PA/Lycoming.geo.json) | GEOJSON | 546 | Opened | 1 features, 18 positions, 1 closedRings | `35954191681a` |
+| [MA.geojson](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/7ac7a113d1dc96042e0e3d62db8d1c24093a5d99/Modelica/Resources/Documentation/MA.geojson) | GEOJSON | 24,364 | Opened | 143 features, 143 positions | `5929f57924d8` |
+| [Maui.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/HI/Maui.geo.json) | GEOJSON | 951 | Opened | 1 features, 40 positions, 4 closedRings | `c1d76534f140` |
+| [McPherson.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/NE/McPherson.geo.json) | GEOJSON | 364 | Opened | 1 features, 8 positions, 1 closedRings | `d795c848ba01` |
+| [Monroe.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/WV/Monroe.geo.json) | GEOJSON | 506 | Opened | 1 features, 16 positions, 1 closedRings | `a3c63bfac1fa` |
+| [Montgomery.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/KS/Montgomery.geo.json) | GEOJSON | 396 | Opened | 1 features, 10 positions, 1 closedRings | `c8efefd41a9d` |
+| [Ness.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/KS/Ness.geo.json) | GEOJSON | 375 | Opened | 1 features, 9 positions, 1 closedRings | `4b2aa043962f` |
+| [Nevada.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/CA/Nevada.geo.json) | GEOJSON | 501 | Opened | 1 features, 15 positions, 1 closedRings | `a85927267ea6` |
+| [osm&#95;feature.geojson](https://raw.githubusercontent.com/brlcad/BRL-CAD/e7c61497dff41cf4edd77c38e6b038369791cb8e/src/shapes/building/examples/osm_feature.geojson) | GEOJSON | 645 | Opened | 1 features, 5 positions | `54b135033ed9` |
+| [Pierce.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/NE/Pierce.geo.json) | GEOJSON | 354 | Opened | 1 features, 8 positions, 1 closedRings | `4206546d4032` |
+| [sample-river.geojson](https://raw.githubusercontent.com/remotion-dev/remotion/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/skills/skills/remotion-maps/techniques/cesium/assets/sample-river.geojson) | GEOJSON | 6,409 | Opened | 1 features, 201 positions | `2c9f6dd35ac4` |
+| [Sanilac.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/MI/Sanilac.geo.json) | GEOJSON | 393 | Opened | 1 features, 10 positions, 1 closedRings | `fc23818979b7` |
+| [Washington.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA/PA/Washington.geo.json) | GEOJSON | 700 | Opened | 1 features, 26 positions, 1 closedRings | `4a61ade0e184` |
+| [world.geojson](https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/world.geojson) | GEOJSON | 252,487 | Opened | 177 features, 10586 positions | `e8796f1162d7` |
+
+</details>
+
+<details>
+<summary>Networks · 0 opened · 2 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [data&#95;researcherNetwork.network.json](https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/data_researcherNetwork.json) | JSON | 25,638 | Rejected | Invalid or unsupported network/1 graph | `f68cfbb3c98b` |
+| [networks.network.json](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/src/resources/hosts/networks.json) | JSON | 7,009 | Rejected | Invalid or unsupported network/1 graph | `59f307569f53` |
+
+</details>
+
+## Sources
+
+Each link points to a fixed revision. The inventory includes attachments and inputs that test error handling.
+
+<details>
+<summary>Files and revisions (30)</summary>
+
+| File | Repository | Revision | SHA-256 prefix |
+| --- | --- | --- | --- |
+| [MEX.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MEX.geo.json) | johan/world.geo.json | `34c96bba9c07` | `d5aa13c02c18c673` |
+| [MKD.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MKD.geo.json) | johan/world.geo.json | `34c96bba9c07` | `0591e6808977232d` |
+| [UGA.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/UGA.geo.json) | johan/world.geo.json | `34c96bba9c07` | `9f48e56665c82477` |
+| [USA.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/USA.geo.json) | johan/world.geo.json | `34c96bba9c07` | `a78078da9ffb816d` |
+| [ERI.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/ERI.geo.json) | johan/world.geo.json | `34c96bba9c07` | `5a95019ccf26b9ac` |
+| [MNG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MNG.geo.json) | johan/world.geo.json | `34c96bba9c07` | `d9336e7f859b9293` |
+| [BHS.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/BHS.geo.json) | johan/world.geo.json | `34c96bba9c07` | `dbaa254938123113` |
+| [ARG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/ARG.geo.json) | johan/world.geo.json | `34c96bba9c07` | `522584fd84a82295` |
+| [LSO.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/LSO.geo.json) | johan/world.geo.json | `34c96bba9c07` | `6e7aa53d7c775145` |
+| [SEN.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/SEN.geo.json) | johan/world.geo.json | `34c96bba9c07` | `b734c062774a0fdb` |
+| [BLR.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/BLR.geo.json) | johan/world.geo.json | `34c96bba9c07` | `076ca658019b3de2` |
+| [IRL.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/IRL.geo.json) | johan/world.geo.json | `34c96bba9c07` | `c77df44eb25cddc5` |
+| [AUT.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/AUT.geo.json) | johan/world.geo.json | `34c96bba9c07` | `53cb0a2a0653190c` |
+| [MWI.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MWI.geo.json) | johan/world.geo.json | `34c96bba9c07` | `73795ddef23a867b` |
+| [MNE.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MNE.geo.json) | johan/world.geo.json | `34c96bba9c07` | `e5a2fad42c4482ae` |
+| [CZE.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/CZE.geo.json) | johan/world.geo.json | `34c96bba9c07` | `263807c203518026` |
+| [OMN.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/OMN.geo.json) | johan/world.geo.json | `34c96bba9c07` | `665b9583b534ee0c` |
+| [CMR.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/CMR.geo.json) | johan/world.geo.json | `34c96bba9c07` | `a47311704abeefd6` |
+| [MDG.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/MDG.geo.json) | johan/world.geo.json | `34c96bba9c07` | `92ace8e50387965b` |
+| [UZB.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/UZB.geo.json) | johan/world.geo.json | `34c96bba9c07` | `b7a5584d89fd33d5` |
+| [PRT.geojson](https://raw.githubusercontent.com/johan/world.geo.json/34c96bba9c07d2ceb30696c599bb51a5b939b20f/countries/PRT.geo.json) | johan/world.geo.json | `34c96bba9c07` | `5cb308ce335555fd` |
+| [election.geojson](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/election.geojson) | plotly/datasets | `0c447c47b757` | `d2290e5dcc442ed6` |
+| [florida_county_data.geojson](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/florida_county_data.geojson) | plotly/datasets | `0c447c47b757` | `0707c0e2dc97d6d3` |
+| [nuts1.geojson](https://raw.githubusercontent.com/networkx/networkx/d95fe96a2a3b2122622e8938631e79afc705577b/examples/geospatial/nuts1.geojson) | networkx/networkx | `d95fe96a2a3b` | `5d6bd5560bd4fbbb` |
+| [data_network.network.json](https://raw.githubusercontent.com/holtzy/D3-graph-gallery/8f12759d589c09248d841795293be9197308531b/DATA/data_network.json) | holtzy/D3-graph-gallery | `8f12759d589c` | `b27fa34c45e84929` |
+| [miserables.network.json](https://raw.githubusercontent.com/vega/vega-datasets/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/miserables.json) | vega/vega-datasets | `360675726da4` | `8141048828e66a53` |
+| [miserables.network.json](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/miserables.json) | plotly/datasets | `0c447c47b757` | `6cb4a82266aca567` |
+| [Network.network.matrix.txt](https://raw.githubusercontent.com/alexandershaw4/PyBP-Py-BrainPlotter-for-AAL90/2f998d15ff5a9ec351d25e3788afc92109137941/Network.edge) | alexandershaw4/PyBP-Py-BrainPlotter-for-AAL90 | `2f998d15ff5a` | `b9ebc07cc6a04e3e` |
+| [pytorch-cifar10.network.undirected.matrix.txt](https://raw.githubusercontent.com/ZhuoJTian/GATTA/2863a3cd144c80f807e9c9849f5b4d62debb5a1d/experiments/pytorch/cifar10/adj_matrix.txt) | ZhuoJTian/GATTA | `2863a3cd144c` | `5b645a389017b3f8` |
+| [tensorflow-cifar10.network.matrix.txt](https://raw.githubusercontent.com/ZhuoJTian/GATTA/2863a3cd144c80f807e9c9849f5b4d62debb5a1d/experiments/tensorflow/cifar10/adj_matrix.txt) | ZhuoJTian/GATTA | `2863a3cd144c` | `8438d8eacc28a9a2` |
+
+</details>
+

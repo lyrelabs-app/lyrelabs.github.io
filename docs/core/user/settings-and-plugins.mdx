@@ -1,0 +1,69 @@
+---
+title: "Settings and plugins"
+sidebar_position: 13
+---
+
+# Settings and plugins
+
+Use <UIPath path="Settings" /> to configure appearance, offline caching, recording quality, and remote service connections, and open <UIPath path="Plugins" /> to inspect or toggle installed workspace capabilities.
+
+## Find a preference
+
+Select the gear icon in the project header to open Settings, then browse categories or search by preference name.
+
+<Screenshot id="settings" />
+
+To configure walkthrough captures and video exports, navigate to <UIPath path="Settings > Execution > Media processing > Capture and video export quality" external />. Automatic quality adapts to your hardware, or you can select an explicit preset to cap resolution and target frame rate:
+
+| Preset | Resolution limit | Frame rate |
+| --- | --- | --- |
+| Compact | 1280 × 720 | 24 fps |
+| Balanced | 1600 × 1000 | 30 fps |
+| High | 1920 × 1200 | 60 fps |
+
+The actual frame rate depends on both the capture source and browser performance. Lower the preset before recording heavy simulations or capturing on lower-powered devices, or override the frame rate per recording inside the walkthrough illustration editor.
+
+<Screenshot id="media-quality" />
+<Walkthrough id="media-quality" />
+
+## Work offline
+
+Open <UIPath path="Settings > Connectivity > Offline access" /> to configure network behaviour for all accounts sharing the current browser profile and installation.
+
+| Network mode | Application files | Remote services and collaboration |
+| --- | --- | --- |
+| Online | Checks the server first unless **Prefer cached application files when online** is enabled | Available |
+| Offline | Reads cached files first, falling back to the app server for missing build assets | Disabled |
+| Air-gapped | Reads cached files exclusively | Only downloads from listed hosts |
+
+1. Load the application over HTTPS or localhost and wait until **Application files** reports **Ready** under **Offline files**.
+2. Stage any viewers, browser runtimes, and example projects you need, then open and run your project once so separate resources such as model weights, fonts, and TeX packages are cached locally.
+3. Save open work, select a network mode, choose **Apply and reload**, and reload any other tabs using this installation.
+4. Disconnect from the network and verify that your project opens and runs. Switch back to **Online** whenever you need additional downloads or Chelys services.
+
+Check the host list under **Offline access** before choosing **Air-gapped**. An empty list blocks remote downloads. A listed host can supply packages over HTTPS. Project collaboration and remote execution stay off. Downloads that redirect to another address or require cookies may fail.
+
+Air-gapped mode relies on the web app's service worker. Browsers can still probe for service worker updates, and Chromium may issue a navigation request that includes the query string and cookies while waking a stopped service worker. For strict physical isolation, disconnect the host network interface or enforce a browser network policy. Clearing browser site data deletes all cached offline files.
+
+## Customize appearance
+
+Open <UIPath path="Settings > General > Appearance" /> to set **Workspace layout** and **Color theme** independently. The navigation bar also provides a quick toggle between paired light and dark palettes, including options designed for colour-vision differences.
+
+| Layout | Behaviour |
+| --- | --- |
+| **Automatic** | Switches to mobile layout at 768 CSS pixels or narrower when enabled by the app profile |
+| **LyreLabs Desktop** | Keeps the expandable navigation rail along the side, remembering prior width and state |
+| **LyreLabs Compact** | Uses tighter spacing across toolbars and controls |
+| **LyreLabs Mobile** | Moves primary navigation to a swipeable bottom bar with **Expand navigation** for the full list, storage, and theme switch |
+
+Choosing a fixed layout disables automatic breakpoint switching when you resize the window.
+
+<Screenshot id="light-theme" />
+
+## Manage installed capabilities
+
+Open <UIPath path="Plugins" /> to review which pages, commands, and settings panels are active. Recipes contribute Flow blocks, viewers, runtimes, evaluators, and annotation tools. Turning off the Flows plugin removes the visual graph editor while allowing other pages to execute saved Flows.
+
+<Screenshot id="plugins" />
+
+If an expected block or command is missing, verify both the [project scope](projects-and-chelys.mdx#choose-the-project-scope) and whether its owning plugin is enabled. Disabling a plugin also removes shortcuts pointing to it, such as <UIPath path="Edit in IDE" /> inside Evaluation, while keeping remaining capabilities like [report compilation](publishing.mdx) intact. See [Projects and Chelys](projects-and-chelys.mdx) for service pairing and [Example projects](examples.mdx) for runtime prerequisites.

@@ -1,0 +1,82 @@
+---
+title: "Evaluate predictions"
+---
+
+# Evaluate predictions
+
+Use <UIPath path="Evaluation" /> to score model predictions against ground-truth references, inspect per-sample errors, run baseline regression checks, and compile reports. Saving a dashboard preserves scores, summary tables, charts, and linked reports together inside your project.
+
+## Start with an example
+
+Open <UIPath path="Projects > Example projects" /> and search for **Evaluation** to load complete dashboards paired with their source inputs and reports.
+
+| Project | Comparison goal |
+| --- | --- |
+| Seasonal CO₂ forecasts | Compare three forecasting rules across 32 windows to identify the lowest mean absolute error |
+| Handwritten digit recognition | Compare accuracy against macro-F1 and inspect a batch where five-neighbour voting trails nearest-neighbour |
+| Transcript error patterns | Contrast word error rate with character error rate where a single typo changes an entire word |
+| Reading paths and timing | Check missing score coverage before comparing gaze patterns across passages |
+
+In the forecast, digit, and transcript examples, select **Recalculate** to re-score stored predictions into a fresh dashboard, or open **Inspect one sample** in **Flows** to trace a single sample's inputs. In the reading example, open **Evaluate**, select **Attention benchmarks -> Word-level reading behaviour** to reproduce passage scores, and inspect **Compare omitted words in passage 1** to see how fixation sequences produce a metric.
+
+## Compare predictions with a reference
+
+1. Open **Evaluate**, choose **Change protocol**, and select the evaluation protocol matching your data type.
+2. Supply aligned reference and prediction sequences (for example `[1, 2, 3]` against `[1, 2, 4]` under the numerical protocol).
+3. Select **Evaluate predictions** and check the computed metrics (which produce a mean absolute error of one third for the sample arrays above).
+4. Enter a dashboard name and select **Save**.
+
+<Screenshot id="evaluation-workspace" />
+<Screenshot id="evaluation-results" />
+<Walkthrough id="evaluate-predictions" />
+
+## Read the overview
+
+Select a metric in **Overview** and check its optimization direction before ranking models. The dot marks the mean, the thick bar spans the interquartile range, and the thin whisker spans minimum to maximum. Always inspect **Score coverage** for missing samples, and sort by **Largest gaps first** to locate observations where configurations diverge most (raw score gaps show observed sample differences).
+
+In sample-linked dashboards, click the eye icon beside a row in **Sample comparison** to inspect reference and prediction side by side (bold text marks exact mismatches, while error metrics quantify continuous residuals). Click the session icon to open a linked session in **Explore**, or open a record from **Dataset inputs** via **Open in Explore** while LyreLabs verifies that the file matches the evaluated snapshot.
+
+<Screenshot id="evaluation-overview" />
+
+<Screenshot id="evaluation-inputs" />
+
+## Check a change against a baseline
+
+Expand **Regression checks** under **Overview**, select a baseline and a candidate (either two configurations in **This run** or a saved dashboard over the same dataset), select a metric, enter the maximum acceptable degradation in metric units (for example `0.02` allows a two-point drop on `[0, 1]` accuracy or a `0.02` rise on an error metric), and select **Add check**.
+
+<Screenshot id="evaluation-checks" />
+
+**Change** reports candidate mean minus baseline mean. Saved dashboards keep baseline scores, weighting, and tolerances fixed across display filters, and checks deactivate automatically whenever a run is incomplete or its protocol, samples, or references change.
+
+## Inspect tables and charts
+
+Switch to **Tables** for full metric matrices, summary statistics, and per-record scores, toggling between **Equal weight per sample** (normalizing multi-comparison samples) and **Equal weight per comparison** (weighting every comparison equally).
+
+<Screenshot id="evaluation-tables" />
+
+In **Charts**, select metrics and chart types, reorder panels by dragging or using arrow keys on chart handles, and apply dashboard filters to isolate one configuration over matched samples.
+
+<Screenshot id="evaluation-charts" />
+
+Use **Library** to reopen saved dashboards and evaluation jobs, clone variations with **Save as new**, or exchange portable snapshots via **Download results** and **Open JSON**.
+
+<Screenshot id="evaluation-library" />
+
+## Write a report
+
+Open <UIPath path="Reports" /> and select an existing report or create one via <UIPath path="Add report" /> using either the <UIPath path="Findings" /> or <UIPath path="Methods and results" /> template. Place the cursor in the Markdown editor, choose any live chart or table, and select <UIPath path="Insert" /> to embed figures synced with the current dashboard (toggling <UIPath path="Edit report" /> and <UIPath path="Preview report" /> on narrow screens). Select <UIPath path="Compile" /> to [compile and export Quarto, LaTeX, or Typst output](./publishing.mdx) straight from the dashboard.
+
+<Screenshot id="evaluation-reports" />
+
+### Edit a linked report
+
+1. With the IDE plugin enabled, select <UIPath path="Edit in IDE" /> to open the linked `report.md`.
+2. Edit and save the file in the IDE, then return to <UIPath path="Reports" />.
+3. Open the dropdown beside <UIPath path="Edit in IDE" /> and select <UIPath path="Load saved IDE version" /> (or <UIPath path="Create new linked copy" /> if both sides changed).
+4. Inspect the updated preview and save the dashboard.
+
+<Screenshot id="evaluation-ide" />
+
+To create an independent document bundle with exported tables and chart images, open the dropdown beside <UIPath path="Edit in IDE" /> and choose <UIPath path="Open a Quarto copy" />, <UIPath path="Open a LaTeX copy" />, or <UIPath path="Open a Typst copy" />, generating a fresh copy whenever later dashboard updates are needed.
+
+<Walkthrough id="evaluation-dashboard" />

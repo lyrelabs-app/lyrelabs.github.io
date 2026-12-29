@@ -1,0 +1,85 @@
+---
+title: "Datasets"
+sidebar_position: 5
+---
+
+# Datasets
+
+Use a dataset when a study gathers multiple records that share a common schema or review workflow. The schema declares record fields, asset roles, and review completion rules, while each record stores concrete observations and links to its source files.
+
+## Create a collection
+
+1. Open <UIPath path="Datasets" /> from the project sidebar.
+2. Select an existing collection, import a dataset archive, or create a new collection from a matching schema.
+3. To register an existing folder on disk, select <UIPath path="Import local files" />, select a schema, and grant read access.
+4. Inspect detected records and choose a storage destination before starting analysis.
+
+<Screenshot id="dataset-library" />
+<Screenshot id="dataset-import" />
+<Walkthrough id="open-dataset" />
+
+For large directories already stored on disk, a device-backed dataset avoids duplicating every file into browser storage when supported by your browser and account profile.
+
+## Download a public dataset
+
+Open <UIPath path="Datasets > Dataset library > Downloads" /> and search by dataset name, publisher, or field. Each card lists file format, download size, record count, and a link to the upstream publisher and revision. Visible entries follow the schemas enabled in **Project scope** (for instance **Life sciences** or **Species and crop measurements** for Palmer penguins, or **Transport and mobility** for transport logs), and individual schemas can be enabled on demand.
+
+<Screenshot id="dataset-downloads" />
+
+| Destination | Workflow |
+| --- | --- |
+| Device | Choose **Download to device**, select a folder while keeping the published filename, and use **Link file** on the card to reopen it later (requires persistent file handles) |
+| Browser | Open the menu beside **Download to device** and choose **Save in browser** (requires private file storage and Web Locks, warning before saving files larger than 50 MB) |
+| Remote storage | Connect Chelys under **Remote storage** and pick **Save to remote storage** to stream the dataset directly into a remote collection under **Project** |
+
+Browsers that lack folder-picker support save standard file downloads. Every downloaded file is verified against its published byte length and SHA-256 digest before acceptance so original bytes stay intact while annotations remain separate. To work with a modified copy, link it under the matching native schema in **Project** and verify column names and ordering before enabling writes.
+
+## Link a research directory
+
+Open <UIPath path="Datasets > Dataset library > Project" />, select a **Native dataset schema**, click **Link dataset folder**, and select the directory root while preserving relative paths so associated media loads on demand.
+
+| Schema | Expected directory structure |
+| --- | --- |
+| BIDS | Select the profile for the target table (such as participants, events, or channels) and keep standard TSV filenames |
+| MIMIC-IV | Select the profile for each table (such as patients or admissions) and keep one `.csv.gz` or `.csv` copy per table |
+| ESC-50 | Keep `meta/esc50.csv` alongside the `audio` directory under the same root |
+| Common Voice | Keep split tables (`train.tsv`, `dev.tsv`, or `test.tsv`) beside the `clips` directory |
+| YOLO | Pick detection boxes or polygons and mirror image paths in `labels/` (for example `images/train/frame.jpg` paired with `labels/train/frame.txt`, using an empty file when no objects appear) |
+
+Edits and review flags are stored as project-local annotation overlays. To export reviewed YOLO labels, open the record and select **Download reviewed labels**, then place the exported text files beside the corresponding label set for training.
+
+## Find and review records
+
+Search, filter, sort, and paginate the record table, selecting any record to inspect its assets or open it directly in Explore (multi-asset records bundle every representation of an observation together).
+
+<Screenshot id="dataset-records" />
+
+Leave Dataset Explorer open in Explore as you step through records, checking the <UIPath path="Review" /> section for schema completion rules covering required fields, labels, or geometry. Starting a review opens the temporary <UIPath path="Record review" /> tab in the Inspector, keeping the viewer and timeline unobstructed. Save dataset edits to persist fields and annotations, or save a separate session whenever you want to capture a custom viewport comparison.
+
+<Screenshot id="dataset-review" />
+<Walkthrough id="dataset-review" />
+
+## Process records in a batch
+
+1. Open the dataset and select the records you want to process.
+2. Select a compatible Flow in the batch runner and map its input ports, output fields, and runtime options.
+3. Run the Flow on a small test slice first and check derived fields and linked outputs before running across the full dataset.
+
+<Screenshot id="dataset-batch" />
+<Walkthrough id="batch-dataset" />
+
+Keep raw input fields separate from derived outputs so you can compare results across revisions using the same verified Flow.
+
+## Link large originals
+
+Choosing <UIPath path="Link device file" /> in Explore records a direct reference to a local file on disk, keeping large source bytes out of browser storage. Reopening the reference later may prompt you to renew browser file permission, after which compatible viewers read only the pages or byte ranges needed for recordings, tables, and scientific volumes.
+
+You can also group saved reviews of linked media inside Sessions and select <UIPath path="Create dataset from session group" /> to assemble a collection that preserves review archives, annotation JSON, and source metadata. Materialize a standalone frame or slice explicitly only when a downstream block requires an independent asset.
+
+### Review changes before sharing
+
+Before launching a large batch or exporting a collection, verify the selected record count, target output fields, and a sample output. Keep original columns alongside derived values. Confirm during export whether recipients require full source assets or only selected tables and results.
+
+## Export a collection
+
+Datasets export in the portable `lyrelabs-data/1` archive format from the dataset library while externally linked originals remain on disk unless bundled explicitly. See [Data and storage](../developer/data-and-storage.md) for manifest fields, asset identity, and byte-source rules.

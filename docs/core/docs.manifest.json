@@ -1,0 +1,164 @@
+{
+    "id": "core",
+    "title": "LyreLabs Core",
+    "sections": [
+        "developer/architecture.md",
+        "developer/authentication.md",
+        "developer/chat-commands.md",
+        "developer/documentation.md",
+        "developer/index.md",
+        "developer/reference/asset-downloads.md",
+        "developer/reference/behaviour-defaults.md",
+        "developer/reference/flow-coverage.md",
+        "developer/reference/import-compatibility.mdx",
+        "developer/reference/localization.md",
+        "developer/reference/plugins.md",
+        "developer/reference/resource-limits.md",
+        "developer/reference/viewer-compatibility.mdx",
+        "developer/testing.md",
+        "developer/ui/icon-dictionary.csv",
+        "developer/ui/icons.md",
+        "developer/ui/standards.md",
+        "user/chat-and-walkthroughs.mdx",
+        "user/flows-and-environments.mdx",
+        "user/getting-started.mdx",
+        "user/index.mdx",
+        "user/projects-and-chelys.mdx",
+        "user/settings-and-plugins.mdx",
+        "user/attributions.md",
+        "developer/themes.mdx",
+        "developer/project-walkthroughs.md",
+        "user/author-walkthroughs.mdx",
+        "user/examples.mdx",
+        "user/walkthroughs.mdx",
+        "user/explore-and-sessions.mdx"
+    ],
+    "navigation": {
+        "developer/architecture.md": {
+            "category": "Platform",
+            "order": 10
+        },
+        "developer/authentication.md": {
+            "category": "Platform",
+            "order": 20
+        },
+        "developer/chat-commands.md": {
+            "category": "Platform",
+            "order": 80
+        },
+        "developer/documentation.md": {
+            "category": "Platform",
+            "order": 90
+        },
+        "developer/reference/asset-downloads.md": {
+            "category": "Contracts and resources",
+            "order": 10
+        },
+        "developer/reference/behaviour-defaults.md": {
+            "category": "Contracts and resources",
+            "order": 20
+        },
+        "developer/reference/flow-coverage.md": {
+            "category": "Contracts and resources",
+            "order": 40
+        },
+        "developer/reference/localization.md": {
+            "category": "Contracts and resources",
+            "order": 50
+        },
+        "developer/reference/plugins.md": {
+            "category": "Contracts and resources",
+            "order": 70
+        },
+        "developer/reference/resource-limits.md": {
+            "category": "Contracts and resources",
+            "order": 80
+        },
+        "developer/testing.md": {
+            "category": "Platform",
+            "order": 60
+        },
+        "user/chat-and-walkthroughs.mdx": {
+            "category": "Workflows and guides",
+            "order": 20
+        },
+        "user/flows-and-environments.mdx": {
+            "category": "Workflows and guides",
+            "order": 10,
+            "requiresPlugin": "flows"
+        },
+        "user/getting-started.mdx": {
+            "category": "Workspace",
+            "order": 10
+        },
+        "user/projects-and-chelys.mdx": {
+            "category": "Workspace",
+            "order": 20
+        },
+        "user/settings-and-plugins.mdx": {
+            "category": "Workflows and guides",
+            "order": 60
+        },
+        "user/attributions.md": {
+            "category": "Workflows and guides",
+            "order": 70
+        },
+        "developer/themes.mdx": {
+            "category": "Platform",
+            "order": 30
+        },
+        "developer/project-walkthroughs.md": {
+            "category": "Platform",
+            "order": 70
+        },
+        "user/author-walkthroughs.mdx": {
+            "category": "Workflows and guides",
+            "order": 30
+        },
+        "user/examples.mdx": {
+            "category": "Workflows and guides",
+            "order": 40
+        },
+        "user/walkthroughs.mdx": {
+            "category": "Workflows and guides",
+            "order": 50
+        },
+        "user/explore-and-sessions.mdx": {
+            "category": "Workspace",
+            "order": 30,
+            "requiresPlugin": "explore"
+        }
+    },
+    "plugins": [
+        {
+            "id": "lyrelabs-runtime",
+            "entry": "plugins/lyrelabs-runtime/index.cjs",
+            "codeBlocks": {
+                "latex": "plugins/lyrelabs-runtime/Block",
+                "tex": "plugins/lyrelabs-runtime/Block",
+                "typst": "plugins/lyrelabs-runtime/Block",
+                "asciidoc": "plugins/lyrelabs-runtime/Block",
+                "adoc": "plugins/lyrelabs-runtime/Block",
+                "djot": "plugins/lyrelabs-runtime/Block",
+                "markdown": "plugins/lyrelabs-runtime/Block",
+                "md": "plugins/lyrelabs-runtime/Block",
+                "quarto": "plugins/lyrelabs-runtime/Block",
+                "qmd": "plugins/lyrelabs-runtime/Block",
+                "bibtex": "plugins/lyrelabs-runtime/Block",
+                "bib": "plugins/lyrelabs-runtime/Block",
+                "ts": "plugins/lyrelabs-runtime/Block",
+                "js": "plugins/lyrelabs-runtime/Block",
+                "javascript": "plugins/lyrelabs-runtime/Block",
+                "typescript": "plugins/lyrelabs-runtime/Block",
+                "csv": "plugins/lyrelabs-runtime/Block",
+                "tsv": "plugins/lyrelabs-runtime/Block",
+                "geojson": "plugins/lyrelabs-runtime/Block",
+                "pdb": "plugins/lyrelabs-runtime/Block",
+                "obj": "plugins/lyrelabs-runtime/Block",
+                "fasta": "plugins/lyrelabs-runtime/Block",
+                "json": "plugins/lyrelabs-runtime/Block",
+                "svg": "plugins/lyrelabs-runtime/Block"
+            }
+        }
+    ]
+}

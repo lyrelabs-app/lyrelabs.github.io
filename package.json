@@ -1,0 +1,81 @@
+{
+  "name": "@lyrelabs/docs",
+  "version": "1.0.0",
+  "description": "Application guides and developer reference",
+  "author": "LyreLabs",
+  "maintainers": [
+    "Fares Abawi <fares@abawi.me> (https://abawi.me)"
+  ],
+  "private": true,
+  "scripts": {
+    "prestart": "node scripts/prepare.mjs",
+    "start": "docusaurus start",
+    "prebuild": "node scripts/prepare.mjs",
+    "build": "docusaurus build",
+    "clear": "docusaurus clear",
+    "serve": "docusaurus serve",
+    "pretypecheck": "node scripts/prepare.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "sync-docs": "node scripts/sync-docs.mjs",
+    "docs:build": "npm run build",
+    "build:release": "node scripts/prepare.mjs --require-media && docusaurus build",
+    "docs:dev": "npm start",
+    "docs:typecheck": "npm run typecheck",
+    "docs:test:browser": "npm run test:browser"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/remark-plugin-npm2yarn": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "3.1.1",
+    "fflate": "0.8.4",
+    "prism-react-renderer": "2.4.1",
+    "prismjs-bibtex": "2.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "domutils": "file:packages/domutils"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  },
+  "overrides": {
+    "serialize-javascript": "7.1.3",
+    "uuid": "11.1.1",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "tinypool": "2.2.0",
+    "websocket-driver": "0.8.3",
+    "domutils": "$domutils"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "resolutions": {
+    "serialize-javascript": "7.1.3",
+    "uuid": "11.1.1",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "tinypool": "2.2.0",
+    "websocket-driver": "0.8.3",
+    "domutils": "file:./packages/domutils"
+  }
+}

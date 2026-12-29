@@ -1,0 +1,358 @@
+# Solver accuracy and performance
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>4.59 mV</strong><span>RC peak error at 2.5 µs step (1st-order)</span></div>
+  <div className="benchmark-stat"><strong>1.17%</strong><span>Best wet-steam tap XVI MAPE (dryout)</span></div>
+  <div className="benchmark-stat"><strong>9.62 ms</strong><span>Local Flow median execution time</span></div>
+  <div className="benchmark-stat"><strong>4.50 ms</strong><span>Chromium worker median execution time</span></div>
+</div>
+
+These benchmarks compare the physical solver against an analytical RC circuit response and experimental wet-steam shock pressure measurements, followed by execution latency across local, browser worker, and Chelys loopback routes. Across the wet-steam shock cases, boundary-layer displacement, sidewall blockage, momentum deficit, and wet-wall dryout lower Tap XVI mean absolute percentage error from 17.27% in the baseline 1D nozzle to 1.17%. On the 601-sample RC circuit, local Flow execution completes in 9.62 ms at the median, while Chelys loopback completes in 19.34 ms.
+
+<PlotlyChart
+  title="Wet-steam shock accuracy across wall-pressure models"
+  caption="Adding momentum-deficit limits and wet-wall equilibrium reduces Tap XVI MAPE from 9.97% down to 1.17% across the five Puzyrewski shock cases."
+  height={350}
+  data={[{"type":"bar","name":"Tap XVI MAPE (%)","x":["Choked · Sidewalls","Choked · Momentum","Choked · Dryout","Fig. 18 · Sidewalls","Fig. 18 · Momentum","Fig. 18 · Dryout"],"y":[9.97,7.94,4.63,8.83,4.48,1.17],"marker":{"color":"#087d72"}},{"type":"bar","name":"All downstream taps MAE (×10)","x":["Choked · Sidewalls","Choked · Momentum","Choked · Dryout","Fig. 18 · Sidewalls","Fig. 18 · Momentum","Fig. 18 · Dryout"],"y":[1.632,1.625,1.42,1.265,1.156,0.952],"marker":{"color":"#3b82f6"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Wall-pressure model","tickangle":-18},"yaxis":{"title":"Error magnitude"}}}
+/>
+
+See [Import compatibility](./import-compatibility.mdx) for public circuit, numerical model and PsychoPy files, their sources and the checks applied after import. [Viewer compatibility](./viewer-compatibility.mdx) covers scientific data, charts, 3D models, documents and media.
+
+## RC charging circuit
+
+Open <UIPath path="Flows > Browse workflows > RC charging circuit" /> to inspect the 10 V supply charging a 1 µF capacitor through a 1000 Ω resistor (time constant 1 ms). Each run halves the backward Euler step while keeping the total duration fixed, and both peak and RMS error drop by a factor of two at every refinement step.
+
+<PlotlyChart
+  title="RC charging circuit error under step refinement"
+  caption="Halving the backward Euler time step halves both peak and RMS voltage error, confirming first-order convergence."
+  height={320}
+  data={[{"type":"scatter","mode":"lines+markers","name":"Max absolute error (mV)","x":[10,5,2.5],"y":[18.318,9.178,4.594],"line":{"color":"#087d72","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"RMS error (mV)","x":[10,5,2.5],"y":[10.165,5.092,2.548],"line":{"color":"#3b82f6","width":2.5}}]}
+  layout={{"xaxis":{"title":"Time step (µs)","type":"log"},"yaxis":{"title":"Voltage error (mV)","type":"log"}}}
+/>
+
+The analytical solution is `V(t) = Vs + (V₀ − Vs) exp(−t / RC)`, where `Vs` is the supply voltage and `V₀` is the initial voltage. The table below records the exact error against this closed-form reference at every sensor sample.
+
+| Step (µs) | Samples | Maximum absolute error (mV) | RMS error (mV) |
+| --- | --- | --- | --- |
+| 10 | 601 | 18.318 | 10.165 |
+| 5 | 1201 | 9.178 | 5.092 |
+| 2.5 | 2401 | 4.594 | 2.548 |
+
+## Wet steam shock
+
+### Pressure measurements
+
+[R. Puzyrewski, A. Gardzilewicz and M. Bagińska, Shock waves in condensing steam flowing through a Laval nozzle, Archives of Mechanics 25(3), 393–409 (1973)](https://rcin.org.pl/Content/189626/WA727_108558_P.262-Puzyrewski-Shock.pdf). Fig. 1 (p. 395), Figs. 15 and 16 (pp. 402–403), Tables 1 and 2 (pp. 403–404) and Figs. 18 and 19 (pp. 407–408).
+
+The experiment measured the pressure rise across a system of shocks in a rectangular Laval nozzle. Each ratio divides downstream pressure by the nominal pressure at tap II. The measured column uses the overall pressure ratios in Figure 19. The nozzle prediction uses no measured downstream pressure. The signed error is `100 × (simulated / measured − 1)`. The paper gives no uncertainty intervals for these ratios.
+
+| Case | Measured | Piston | Straight duct | Nozzle | Nozzle error (%) |
+| --- | --- | --- | --- | --- | --- |
+| I | 2.25 | 2.550 | 1.925 | 2.032 | -9.70 |
+| II | 2.20 | 2.730 | 2.490 | 2.518 | 14.46 |
+| III | 2.25 | 2.739 | 2.526 | 2.562 | 13.89 |
+| IV | 2.05 | 2.838 | 2.695 | 2.729 | 33.13 |
+| V | 2.80 | 3.259 | 3.209 | 3.225 | 15.17 |
+
+The nozzle column uses the measured cross sections and a choked throat. The straight duct uses the same inlet, wall law and outlet calculation with a uniform area equal to the tap II section. The piston column gives the constant area reflecting wall calculation described below.
+
+The mean absolute percentage errors are 22.80% for the piston, 17.21% for the straight duct and 17.27% for the nozzle. Compare the straight duct and nozzle columns to isolate the effect of area. The piston and nozzle also differ in their boundary conditions and upstream mass flow.
+
+### Nozzle geometry and inlet
+
+Figure 1 gives the half-height of each symmetric section. Multiply it by twice the 25.2 mm width to obtain the area. The throat is 32 mm high. The calculation uses linear interpolation between tabulated sections.
+
+| Position (mm) | Half-height (mm) | Area (mm²) |
+| --- | --- | --- |
+| 0 | 49 | 2469.60 |
+| 100 | 16 | 806.40 |
+| 260 | 26.7 | 1345.68 |
+| 360 | 28.55 | 1438.92 |
+| 460 | 30.55 | 1539.72 |
+| 560 | 32.15 | 1620.36 |
+
+At the throat the model finds the maximum equilibrium mass flux along an isentropic expansion from the stagnation conditions in Table 1. At tap II, conservation of mass and stagnation enthalpy determines the velocity and liquid mass fraction at the reported static pressure. The model assumes saturated liquid and 1 K of vapour supercooling. The experiment reports no mass flow measurements. The calculation uses the dimensional pressures in Table 1. For case I, Figure 15 confirms the 0.50 bar reading at tap II. The pressure ratio calculated from 0.50 and 2.26 bar is 0.221, while Table 1 lists 0.203.
+
+| Case | Inlet (kPa) | Flow (kg/s) | Speed (m/s) | Wetness (%) | Outlet speed (m/s) |
+| --- | --- | --- | --- | --- | --- |
+| I | 50 | 0.2745 | 588.3 | 4.53 | 279.7 |
+| II | 44 | 0.2738 | 654.7 | 5.52 | 262.4 |
+| III | 45 | 0.2842 | 674.5 | 4.24 | 276.0 |
+| IV | 50 | 0.3275 | 712.6 | 3.08 | 287.8 |
+| V | 35 | 0.2545 | 792.9 | 0.64 | 302.6 |
+
+The two-fluid calculation starts at tap II (360 mm) and ends at the last tabulated section (560 mm). The pressure probe is at tap XVI (507 mm). Its location is an approximation to the end of the compression zone, which varies between cases. The initial discontinuity is halfway between the taps.
+
+Equations (5.1) and (5.4) give an estimate of the downstream state using a linear relation between pressure and area. The calculation integrates smooth-wall drag using a kinematic viscosity of 40 mm²/s from the estimate on page 405. The outlet holds the estimated bulk velocity while pressure and the difference between phase velocities evolve. The boundary condition uses neither the downstream pressure measurement nor the momentum loss inferred in Figure 19.
+
+### Throat displacement
+
+The experimental paper discusses boundary layers in the shock region on page 405. To test how much the inlet estimate depends on the available throat area, apply the smooth flat-plate relations in [J. M. Cimbala, ME 320 lecture 38, Table 10-4](https://www.me.psu.edu/cimbala/me320web_Fall_2012/Lectures/NON_Annotated_Tablet_PC_Notes/ME320_Lecture_38.pdf#page=3) to all four walls upstream of the throat. Each wall reduces the opening by the displacement thickness δ∗. The diffuser still uses the measured areas, bulk velocities and smooth-wall drag.
+
+Use the axial distance from entry to throat for x, the critical speed for u and the same nominal viscosity ν. With `Re = ux/ν`, the laminar estimate is `δ∗ = 1.72x/√Re` and the turbulent estimate is `δ∗ = 0.046x/Re^(1/5)`. The last three columns give pressure ratios at tap XVI.
+
+| Case | Laminar δ∗ (mm) | Turbulent δ∗ (mm) | Full area | Laminar | Turbulent |
+| --- | --- | --- | --- | --- | --- |
+| I | 0.165 | 0.285 | 2.032 | 1.951 | 1.894 |
+| II | 0.165 | 0.285 | 2.518 | 2.413 | 2.339 |
+| III | 0.164 | 0.284 | 2.562 | 2.452 | 2.373 |
+| IV | 0.156 | 0.279 | 2.729 | 2.613 | 2.523 |
+| V | 0.152 | 0.276 | 3.225 | 3.083 | 2.985 |
+
+The mean absolute percentage error is 17.27% with the full throat area, 13.90% with laminar displacement and 11.45% with turbulent displacement. These are sensitivity calculations. Flat-plate correlations omit the acceleration and condensation in the converging section. The paper gives no velocity profile at the throat to distinguish the two estimates.
+
+When the assumed supercooling would require a negative liquid fraction, the inlet calculation solves the mass and energy balances again at equilibrium. The turbulent estimate for case V gives 0.00% liquid at tap II. The authors observed traces of mist ahead of the shock.
+
+### Pressure along the walls
+
+Figure 15 gives paired measurements for case I. The table compares them with the cross-section pressure at 1.6 ms on the 96-cell grid. Reading the marker centres gives an estimated resolution of 2 mm in position and 0.02 in pressure ratio. These estimates describe the graph only. Tap IX has no legible pair.
+
+<PlotlyChart
+  title="Case I wall pressure ratio along the Laval nozzle"
+  caption="Measured left and right wall tap pressures compared against the baseline 1D nozzle cross-section prediction."
+  height={340}
+  data={[{"type":"scatter","mode":"lines+markers","name":"Right wall (measured)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[1.02,1.1,1.43,1.64,1.72,1.76,1.74,1.86,2.08,2.08,2.15,2.25,2.25,2.21],"line":{"color":"#087d72","width":2}},{"type":"scatter","mode":"lines+markers","name":"Left wall (measured)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[0.99,1.13,1.53,1.7,1.81,1.73,1.76,1.73,1.75,1.92,2.04,2.21,2.23,2.24],"line":{"color":"#3b82f6","width":2}},{"type":"scatter","mode":"lines+markers","name":"1D Nozzle (simulated)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[1.003,0.989,0.979,0.968,0.958,0.948,0.939,1.986,1.997,2.006,2.012,2.021,2.026,2.032],"line":{"color":"#f59e0b","width":2.5,"dash":"dash"}}]}
+  layout={{"xaxis":{"title":"Axial position (mm)"},"yaxis":{"title":"Pressure ratio (p / p_II)"}}}
+/>
+
+| Position (mm) | Right wall | Left wall | Nozzle |
+| --- | --- | --- | --- |
+| 360 | 1.02 | 0.99 | 1.003 |
+| 373 | 1.10 | 1.13 | 0.989 |
+| 383 | 1.43 | 1.53 | 0.979 |
+| 393 | 1.64 | 1.70 | 0.968 |
+| 403 | 1.72 | 1.81 | 0.958 |
+| 413 | 1.76 | 1.73 | 0.948 |
+| 423 | 1.74 | 1.76 | 0.939 |
+| 443 | 1.86 | 1.73 | 1.986 |
+| 453 | 2.08 | 1.75 | 1.997 |
+| 463 | 2.08 | 1.92 | 2.006 |
+| 473 | 2.15 | 2.04 | 2.012 |
+| 487 | 2.25 | 2.21 | 2.021 |
+| 497 | 2.25 | 2.23 | 2.026 |
+| 507 | 2.21 | 2.24 | 2.032 |
+
+Excluding the inlet reference at tap II, the mean absolute difference from the two-wall average is 0.363 in pressure ratio. The one-dimensional calculation cannot reproduce the difference between the two walls or the separation of the boundary layer.
+
+Figure 16 gives one pressure trace per experiment. The table shows the mean absolute difference in pressure ratio at 13 downstream taps. It excludes the reference at tap II and the missing pair at tap IX. Using the pressure at tap XVI in Figure 16 as the reference for the last tap gives a mean absolute percentage error of 17.56% across the five cases. The pressure rise across the entire shock system in Figure 19 can differ from this local reading.
+
+| Case | Full area | Laminar | Turbulent |
+| --- | --- | --- | --- |
+| I | 0.353 (0.331–0.375) | 0.385 (0.357–0.407) | 0.410 (0.377–0.431) |
+| II | 0.387 (0.368–0.409) | 0.331 (0.312–0.353) | 0.291 (0.272–0.313) |
+| III | 0.433 (0.411–0.454) | 0.374 (0.352–0.395) | 0.331 (0.310–0.353) |
+| IV | 0.550 (0.529–0.571) | 0.487 (0.466–0.509) | 0.439 (0.418–0.461) |
+| V | 0.643 (0.621–0.664) | 0.566 (0.545–0.588) | 0.514 (0.493–0.536) |
+
+The ranges in parentheses show how far the mean error can move if each graph reading varies by up to ±2 mm and ±0.02 in pressure ratio. They describe sensitivity to reading the graph. The experiment gives no instrument uncertainty.
+
+### Location and width of the pressure rise
+
+Sample both profiles at the same stations. For each profile, measure the rise from tap II to tap XVI. The midpoint is the axial position at 50% of the rise. The width spans 10% to 90%. Linear interpolation between taps gives the first upward crossing of each level.
+
+| Case | Measured midpoint (mm) | Simulated midpoint (mm) | Midpoint shift (mm) | Measured width (mm) | Simulated width (mm) |
+| --- | --- | --- | --- | --- | --- |
+| I | 391.8 | 434.1 | 0.08 | 90.9 | 15.7 |
+| II | 429.7 | 433.6 | -0.02 | 100.3 | 15.8 |
+| III | 403.8 | 433.6 | -0.01 | 82.1 | 15.9 |
+| IV | 414.4 | 433.5 | 0.00 | 65.7 | 15.9 |
+| V | 416.6 | 433.4 | 0.00 | 95.9 | 16.0 |
+
+The shift measures movement of the simulated midpoint from 0.8 to 1.6 ms. The calculation starts with a single front at 433.5 mm. A narrow front between two taps can appear as wide as their spacing. The experimental profiles include the effects of multiple shocks and wall separation.
+
+### Estimate the pressure at a wall tap
+
+Use the turbulent throat area and limit evaporation by the heat available to droplets. Take the Prandtl number of steam as 1.03 and the initial Stokes time as 10.0 µs. The bulk pressure comes from the two-fluid calculation. Its mean absolute percentage error against the overall ratios in Figure 19 is 11.05%.
+
+For the wall estimate, place the shock foot at tap II. Use the distance from the nozzle entrance to tap II for the turbulent approach length. Compute the core speed from the available area outside the displacement layers. The momentum thickness is the displacement thickness divided by 1.4, following the estimate on page 405.
+
+The [Waltrup–Billig relation for rectangular ducts](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/82ffc403-7c5a-4620-b4f1-e8a401e07108/content#page=69) gives the wall pressure rise at each tap. Limit this rise to the peak pressure in the flow. Applying the air correlation to a diverging wet steam passage is an assumption. The estimate describes a steady pressure distribution and does not resolve individual shocks.
+
+| Case | Core Mach | Tap XVI | Bulk | Wall estimate | Bulk MAE | Wall MAE | Midpoint (mm) | Width (mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I | 1.342 | 2.21 | 1.917 | 1.935 | 0.181 (0.158–0.207) | 0.256 (0.225–0.288) | 405.6 | 116.4 |
+| II | 1.498 | 2.16 | 2.346 | 2.217 | 0.331 (0.280–0.381) | 0.209 (0.174–0.243) | 403.9 | 116.1 |
+| III | 1.542 | 2.27 | 2.362 | 2.293 | 0.251 (0.194–0.295) | 0.078 (0.051–0.113) | 403.6 | 116.1 |
+| IV | 1.625 | 2.02 | 2.505 | 2.433 | 0.384 (0.342–0.437) | 0.317 (0.280–0.354) | 403.0 | 116.0 |
+| V | 1.827 | 2.80 | 2.985 | 2.764 | 0.514 (0.493–0.536) | 0.176 (0.136–0.216) | 402.1 | 115.8 |
+
+At tap XVI, the mean absolute percentage error against Figure 16 is 11.31% for the bulk pressure and 7.55% for the wall estimate. Both MAE columns use all 13 downstream taps. The midpoint and width come from the estimated wall pressure. No downstream reading sets the pressure in this calculation.
+
+### Droplet size and sidewalls
+
+Use the same inlet and mesh with 1e+14 droplets per kg of mixture. Compute the diameter from the local liquid volume and correct the drag and heat transfer for the molecular mean free path. Estimate the wall pressure from the [four-wall blockage model](https://www.cambridge.org/core/journals/flow/article/numerical-study-of-the-effect-of-sidewalls-on-shock-train-behaviour/65EA928A3BB4127D1125CF5AE5CB3A77) using the fractional pressure rise. Centre the rise on the computed compression and keep the shock foot inside the duct.
+
+| Case | Core Mach | Tap XVI | Bulk | Wall estimate | Bulk MAE | Wall MAE | Midpoint (mm) | Width (mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I | 1.342 | 2.21 | 1.899 | 1.941 | 0.255 (0.225–0.296) | 0.252 (0.221–0.285) | 410.2 | 90.7 |
+| II | 1.498 | 2.16 | 2.331 | 2.345 | 0.247 (0.219–0.301) | 0.213 (0.178–0.255) | 412.8 | 106.0 |
+| III | 1.542 | 2.27 | 2.365 | 2.360 | 0.279 (0.221–0.330) | 0.098 (0.062–0.136) | 421.1 | 97.6 |
+| IV | 1.625 | 2.02 | 2.524 | 2.489 | 0.429 (0.407–0.452) | 0.177 (0.142–0.217) | 422.7 | 96.4 |
+| V | 1.827 | 2.80 | 2.985 | 2.855 | 0.514 (0.493–0.536) | 0.075 (0.036–0.119) | 420.3 | 97.4 |
+
+The mean absolute percentage error at tap XVI is 9.97% for this wall estimate. Compare the wall profiles and the bulk pressures separately. Adjusting the estimated wall pressure leaves the bulk solution unchanged.
+
+### Momentum deficit and pressure recovery
+
+Choose **Limit pressure recovery by the wall momentum deficit** to account for the slower flow next to the walls. Divide the inlet momentum deficit by the local area and subtract it from the peak bulk pressure. This sets an upper bound on the wall pressure after compression. The estimate uses the computed flow and nozzle geometry. All downstream pressures remain independent observations.
+
+Figure 18 gives an upstream speed of 648.3 m/s for case I. Treating this as a speed derived from kinetic energy gives a section mean of 629.9 m/s and a mass flow of 0.2973 kg/s. The choked throat with turbulent displacement gives 0.2635 kg/s. These are alternative estimates of the inlet state. Cases II–V use the choked throat in both comparisons.
+
+| Case | Core Mach | Tap XVI | Bulk | Wall estimate | Bulk MAE | Wall MAE | Midpoint (mm) | Width (mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I | 1.486 | 2.21 | 2.341 | 2.226 | 0.294 (0.255–0.323) | 0.053 (0.021–0.089) | 402.6 | 95.0 |
+| II | 1.498 | 2.16 | 2.331 | 2.217 | 0.247 (0.219–0.301) | 0.197 (0.164–0.236) | 406.9 | 88.3 |
+| III | 1.542 | 2.27 | 2.365 | 2.234 | 0.279 (0.221–0.330) | 0.093 (0.059–0.129) | 415.7 | 82.0 |
+| IV | 1.625 | 2.02 | 2.524 | 2.370 | 0.429 (0.407–0.452) | 0.164 (0.131–0.202) | 418.3 | 83.2 |
+| V | 1.827 | 2.80 | 2.985 | 2.798 | 0.514 (0.493–0.536) | 0.071 (0.035–0.114) | 418.5 | 92.0 |
+
+### Wall pressure after dryout
+
+In **Wet-wall equilibrium at dryout**, a pocket of vapour next to a wetted wall cools at fixed volume to its dew point. The estimate uses the vapour density where the last droplets disappear. It requires a wet inlet and enough time for sound to cross the duct in the dry region. If either condition is absent, the momentum limit applies.
+
+The experimenters describe liquid rivulets and separation at the walls in Figures 13 and 14. The wall temperature and extent of wetting at each operating point were unknown. Treat equilibrium as a limiting condition for the wall tap. It leaves the phase energies and bulk pressure unchanged.
+
+| Case | Tap XVI | 32 cells | 64 cells | 96 cells | Momentum limit | Profile MAE | Interior MAE |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| I | 2.21 | 2.2216 | 2.2238 | 2.2257 | 2.2257 | 0.0527 | 0.0558 |
+| II | 2.16 | 2.2127 | 2.2153 | 2.2171 | 2.2171 | 0.1969 | 0.2085 |
+| III | 2.27 | 2.2291 | 2.2313 | 2.2336 | 2.2336 | 0.0933 | 0.0980 |
+| IV | 2.02 | 2.0401 | 2.0377 | 2.0360 | 2.3705 | 0.0621 | 0.0659 |
+| V | 2.80 | 2.7921 | 2.7949 | 2.7975 | 2.7975 | 0.0709 | 0.0766 |
+
+Each grid column gives the predicted pressure ratio at tap XVI. The other estimates and both error columns use the finest grid. The momentum limit uses the same inlet state and bulk solution. The graphical reading resolution is about ±0.02 in pressure ratio. It describes how precisely the points can be read from Figure 16.
+
+Compare the wall estimates at each inlet setting. The last two columns give mean absolute errors in pressure ratio over 13 downstream taps and over the 12 taps before tap XVI. Each case has equal weight. The tap XVI column gives the mean absolute percentage error at the last tap alone.
+
+| Inlet speed | Pressure estimate | Tap XVI MAPE (%) | All downstream taps MAE | Interior taps MAE |
+| --- | --- | --- | --- | --- |
+| Choked throat | Sidewalls | 9.97 | 0.1632 | 0.1590 |
+| Choked throat | Momentum limit | 7.94 | 0.1625 | 0.1619 |
+| Choked throat | Wet-wall equilibrium | 4.63 | 0.1420 | 0.1454 |
+| Figure 18 where available | Sidewalls | 8.83 | 0.1265 | 0.1213 |
+| Figure 18 where available | Momentum limit | 4.48 | 0.1156 | 0.1175 |
+| Figure 18 where available | Wet-wall equilibrium | 1.17 | 0.0952 | 0.1010 |
+
+### Prescribed outlet pressure
+
+The experiment used a throttle to move the shocks. To test the effect of the outlet condition, end the mesh at tap XVI and prescribe its Figure 16 reading. The exit ratio shows the pressure returned by the incoming acoustic characteristic at the sampling time. A sonic or supersonic outflow can prevent the imposed pressure from propagating upstream.
+
+| Case | Tap XVI | Exit ratio | MAE with estimated velocity | MAE with prescribed pressure |
+| --- | --- | --- | --- | --- |
+| I | 2.21 | 2.210 | 0.360 (0.339–0.382) | 0.261 (0.197–0.283) |
+| II | 2.16 | 2.160 | 0.404 (0.385–0.425) | 0.621 (0.549–0.646) |
+| III | 2.27 | 2.270 | 0.460 (0.439–0.481) | 0.751 (0.712–0.773) |
+| IV | 2.02 | 0.905 | 0.554 (0.534–0.576) | 0.673 (0.653–0.695) |
+| V | 2.80 | 2.800 | 0.684 (0.662–0.705) | 1.031 (1.001–1.052) |
+
+The final two columns compare mean absolute errors in pressure ratio at the same 12 interior taps. Both runs use the same 96-cell mesh from tap II to tap XVI. One estimates the outlet velocity from the area and wall loss. The other uses the pressure reading at tap XVI. Both exclude the inlet and the last tap from the error calculation. The ranges vary the interior graph readings with the boundary values held fixed.
+
+### Mist downstream of the shock
+
+Compare the simulated liquid mass fraction at tap XVI with the optical observations on page 403. The heat-limited column uses turbulent displacement and a droplet size that falls with the liquid mass fraction. The photographs give no quantitative measure of wetness.
+
+| Case | Full area (%) | Laminar (%) | Turbulent (%) | Heat-limited (%) | Droplet count (%) | Observed downstream |
+| --- | --- | --- | --- | --- | --- | --- |
+| I | 0.30 | 0.27 | 0.25 | 2.24 | 1.475 | Strong blurring |
+| II | 0.00 | 0.00 | 0.00 | 2.04 | 1.165 | Strong blurring |
+| III | 0.00 | 0.00 | 0.00 | 1.30 | 0.248 | Slight mist |
+| IV | 0.00 | 0.00 | 0.00 | 0.70 | 0.000 | Complete evaporation |
+| V | 0.00 | 0.00 | 0.00 | 0.00 | 0.000 | Mist disappears |
+
+The droplet count is an assumption shared by all five cases. The table shows the liquid mass percentage at tap XVI as the count varies on the 32-cell mesh. The optical observations do not determine a unique droplet population.
+
+| Case | 1e+13 / kg | 1e+14 / kg | 1e+15 / kg |
+| --- | --- | --- | --- |
+| I | 2.759 | 1.492 | 0.616 |
+| II | 2.841 | 1.196 | 0.171 |
+| III | 1.810 | 0.301 | 0.000 |
+| IV | 0.848 | 0.000 | 0.000 |
+| V | 0.000 | 0.000 | 0.000 |
+
+### Nozzle sensitivity
+
+The table compares two sampling times on each grid for case I. Extrapolating the outlet velocity in place of holding it fixed gives a final pressure ratio of 1.8808 on the finest grid. The subsonic exit makes the solution sensitive to this boundary assumption.
+
+| Cells | Ratio at 0.8 ms | Ratio at 1.6 ms |
+| --- | --- | --- |
+| 32 | 2.02711 | 2.02848 |
+| 64 | 2.02901 | 2.03016 |
+| 96 | 2.03043 | 2.03182 |
+
+For a second inlet estimate, use the speed and wetness in Figure 18 for case I. Cases II to V assume the same kinetic energy deficit of 43.18 kJ/kg and supercooling as case I. With these inlets the nozzle gives a mean absolute percentage error of 23.22% without wall drag and 19.01% with the smooth-wall model.
+
+| Case | Speed (m/s) | Wetness (%) | No wall drag | Smooth wall | Piston with Table 2 inlet |
+| --- | --- | --- | --- | --- | --- |
+| I | 648.3 | 6.58 | 2.580 | 2.494 | 3.138 |
+| II | 669.7 | 5.95 | 2.732 | 2.646 | 3.341 |
+| III | 685.1 | 4.55 | 2.747 | 2.654 | 3.350 |
+| IV | 714.5 | 3.14 | 2.847 | 2.746 | 3.448 |
+| V | 784.5 | 0.36 | 3.257 | 3.136 | 3.886 |
+
+### Constant area reference
+
+The piston calculation uses the Figure 18 inlet estimate and its extension to cases II to V. Uniform inflow meets a reflecting wall in a 1 m tube. The probe is at 90% of the length. For case I the conservation equations give a limiting pressure ratio of 2.55640. The slip and temperature differences are maxima over cells containing both phases at the sampling time.
+
+| Cells | Pressure ratio | Peak slip (m/s) | Peak temperature difference (mK) |
+| --- | --- | --- | --- |
+| 32 | 2.48030 | 4.054 | 0.000 |
+| 64 | 2.54029 | 7.702 | 0.000 |
+| 96 | 2.54993 | 11.303 | 0.000 |
+
+The refinement runs use a Courant number of 0.45 and relaxation times of 10 µs for momentum, 0.1 µs for heat exchange and 0.1 µs for phase conversion. The following runs vary these settings for the same inlet.
+
+| Cells | Courant number | Momentum (µs) | Thermal (µs) | Conversion (µs) | Pressure ratio |
+| --- | --- | --- | --- | --- | --- |
+| 64 | 0.45 | 1 | 0.1 | 0.1 | 2.54037 |
+| 64 | 0.45 | 100 | 0.1 | 0.1 | 2.53844 |
+| 64 | 0.45 | 10 | 0.1 | 10 | 2.53973 |
+| 96 | 0.45 | 10 | 0.1 | 10 | 2.54940 |
+| 64 | 0.45 | 10 | 10 | 10 | 2.53973 |
+| 32 | 0.025 | 10 | 2 | 10 | 2.47804 |
+| 32 | 0.0125 | 10 | 2 | 10 | 2.47799 |
+| 64 | 0.05 | 10 | 2 | 10 | 2.53927 |
+
+The shortest relaxation times can be smaller than a solver step. Pressure measurements alone cannot establish the liquid and vapour velocities, temperatures or rates of phase conversion inside the shock.
+
+## Execution time
+
+All routes solve the same 601-sample RC circuit at a 10 µs step, and the generator confirms identical output channels and solver statistics across LyreLabs routes before recording timings. Local Node.js and Chromium worker runs complete in a few milliseconds, Chelys loopback adds WebSocket serialization overhead, and native Python SciPy (`solve_ivp` BDF, peak error 0.0011 mV) establishes a local scientific-Python baseline on the same machine.
+
+<PlotlyChart
+  title="RC circuit execution latency: LyreLabs routes vs. native SciPy"
+  caption="Median and 95th percentile execution times over 31 measured runs after 6 warm-up iterations on the 601-sample RC charging circuit."
+  height={330}
+  data={[{"type":"bar","name":"Median (ms)","x":["Local Flow","Chelys loopback","Chrome/159.0.8154.58 worker","Native SciPy 1.16.3 (BDF)"],"y":[9.62,19.34,4.5,34.41],"marker":{"color":"#087d72"}},{"type":"bar","name":"95th percentile (ms)","x":["Local Flow","Chelys loopback","Chrome/159.0.8154.58 worker","Native SciPy 1.16.3 (BDF)"],"y":[13.51,25.71,7.1,51.86],"marker":{"color":"#64748b"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Execution route","tickangle":-12},"yaxis":{"title":"Elapsed time (ms)"}}}
+/>
+
+| Execution route | Median (ms) | 95th percentile (ms) |
+| --- | --- | --- |
+| Local Flow | 9.62 | 13.51 |
+| Chelys loopback | 19.34 | 25.71 |
+| Chrome/159.0.8154.58 worker | 4.50 | 7.10 |
+| Native SciPy 1.16.3 (BDF) | 34.41 | 51.86 |
+
+The local route runs the Flow directly in Node.js. The Chelys route uses the same solver through the physical service on a loopback WebSocket. Its elapsed time includes provider discovery, connection setup, data transfer and result decoding. Both endpoints share one process. Network latency to another host and browser rendering are outside this measurement.
+
+The browser route times the worker through the application runtime in headless Chromium. The generator checks every output against the local Flow before publishing the table.
+
+Each route runs 6 warm-up iterations followed by 31 measured executions. The local and Chelys runs alternate order between iterations. Percentiles use the nearest rank. The clock covers one complete `executeFlow` call. Machine load can affect these times.
+
+| Runtime | Operating system | Processor |
+| --- | --- | --- |
+| Node.js v24.13.1 | linux x64 | 11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz |
+
+## Reproduce the results
+
+Run these commands from the repository root after installing dependencies.
+
+```sh
+npm run compile
+npm run docs:benchmarks -- --browser
+```
+
+`npm run docs:benchmarks` uses the compiled core and regenerates the [import compatibility tables](./import-compatibility.mdx#reproduce-the-checks) and [viewer tables](./viewer-compatibility.mdx#reproduce-the-checks). The first run downloads the public examples. Use `-- --offline` to reuse a populated cache. Add `-- --browser` to include a Chromium worker measurement after building the application.
+
+The generator reads the bundled `physical-rc` workflow and the inlet conditions in `tests/fixtures/numerical/wet-steam-nozzle.json`. It starts a temporary loopback service and writes this page after all checks complete. Use the same machine and Node.js version when comparing timings. See [Numerical model interoperability](./numerical-modelling.md#reference-calculations) for independent SciPy and IAPWS checks.

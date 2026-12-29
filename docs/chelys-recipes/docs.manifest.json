@@ -1,0 +1,23 @@
+{
+    "id": "chelys-recipes",
+    "title": "Chelys Recipes",
+    "sections": [
+        "user/chelys-services.md",
+        "developer/chelys-registry.md",
+        "developer/development-endpoint.md"
+    ],
+    "navigation": {
+        "user/chelys-services.md": {
+            "category": "Workspace",
+            "order": 80
+        },
+        "developer/chelys-registry.md": {
+            "category": "Platform",
+            "order": 90
+        },
+        "developer/development-endpoint.md": {
+            "category": "Platform",
+            "order": 95
+        }
+    }
+}

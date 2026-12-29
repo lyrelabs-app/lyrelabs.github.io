@@ -1,0 +1,5 @@
+{
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {"ignoreDeprecations": "6.0", "baseUrl": ".", "resolveJsonModule": true},
+  "include": ["src", "*.ts"]
+}

@@ -1,0 +1,330 @@
+---
+title: "IDE and tasks"
+sidebar_position: 9
+---
+
+# IDE and tasks
+
+The IDE manages source files, notebooks, diagrams, bibliographies, and revision history inside a project. It also executes scripts directly and packages them as typed tasks that wire into Flows.
+
+## Navigate source files
+
+Open <UIPath path="IDE" />, select a file project, and open files from Explorer across tabs or split panes to compare code, media, and notebooks. Use <UIPath path="Search" /> to find references across the project and save edits before executing a revision. Configure text direction under **Settings > IDE > Appearance > Text Editor > Editor text direction** (**Follow app language**, **Left to right**, or **Right to left**) to change display orientation while keeping file contents and undo history intact.
+
+Browser **Back** and **Forward** navigation steps through prior file visits, restoring active file projects, tabs, split panes, and one-based cursor selections. To open the exact same layout on another device, [share the IDE view](projects-and-chelys.mdx#share-workspace-files) and accept any missing file projects via **Share project** while keeping the linked view open until transfer finishes.
+
+<Screenshot id="ide-workspace" />
+
+Open **History** to compare diffs and run Git operations, reviewing changes before committing or replacing a revision. Supported file projects can also bind directly to a local device folder or remote storage backend.
+
+<Screenshot id="ide-history" />
+
+## Edit shared files
+
+To collaborate live on a text file, open its action menu in **Files**, choose **Share for live editing**, and confirm the filename. Anyone holding the [project link](projects-and-chelys.mdx#share-workspace-files) can view and edit the live document, including unsaved changes.
+
+1. Filter by **Explorer options > Shared files only** to list shared documents (marked with a person icon and active collaborator initials in Explorer and on tabs, with full names shown on hover).
+2. Choose **Join live editing** in the file menu. Confirm file creation for new paths, and save conflicting local drafts first.
+3. Edit inside the source editor or a compatible visual viewer. **Undo** in the source editor reverts only your own edits.
+4. Select **Save file** to snapshot a local revision using your normal device or remote storage settings.
+
+Selecting **Leave live editing** disconnects while preserving your local copy, whereas **Stop sharing for everyone** ends the live room while leaving existing copies and saved revisions intact. Always leave live editing before moving or deleting a shared file. In Draw.io and TikZ, collaborators can edit separate objects concurrently, comparing local and current diagram states if overlapping edits occur. Draw.io supports mixed compressed and uncompressed pages in the same file and preserves each page's original encoding on save or download.
+
+### Connect a TeXlyre document
+
+1. Open the collaborative file in TeXlyre and copy its document link or file link (file links resolve by full project path).
+2. Under <UIPath path="Settings > Connectivity > Collaboration" />, choose the matching collaboration provider and server.
+3. Open the action menu beside a local text file in **Files**, choose **Connect TeXlyre document**, paste the link, and click **Connect**. Confirm whether to load remote text if the files differ.
+
+Edits stream directly to the linked TeXlyre document while all other workspace files stay private. **Save file** writes a local snapshot, **Leave live editing** disconnects while preserving the working copy, and reopening the workspace requires reconnecting with the link.
+
+## Edit source files
+
+Expand **Outline** beneath the file tree to navigate headings and symbols live as you type. In Markdown and Quarto, tagging fenced code blocks with a language enables matching parsers, completions, and nested cell symbols in the outline. Toolbar formatting controls (expanded via **More editing tools** on narrow panes) insert headings, lists, equations, tables, figures, and references for LaTeX and Typst while keeping undo and redo scoped to the active file. Load any LaTeX packages required by inserted macros (such as `graphicx` for `\includegraphics`, `hyperref` for `\href`, and `xcolor` for colours).
+
+Select <UIPath path="Source > Local grammar" /> or open <UIPath path="Settings > IDE > Languages" /> to choose a syntax grammar (**Automatic** uses CodeMirror or TextMate, and LaTeX also supports `stex`). Disable **Use language server colours** to retain local highlighting when an LSP is active. Configure **Word wrap** (**On**, **Off**, or **Default**) per language to wrap display lines while preserving original line breaks. Syntax highlighting in large files refreshes after a short typing pause.
+
+### Edit equations and tables
+
+Hover over any inline equation in LaTeX, Markdown, Quarto, or Typst source to preview rendered math, then select **Edit** and **Apply** to update the source. Typst previews cover fractions, roots, sums, matrices, and cases, displaying custom calls like `score(x)` or `#score(x)` with editable arguments (compile with Typst to evaluate custom functions). Select **Draw a symbol** to recognize hand-drawn characters locally in the browser, or adjust recognition and **MathLive preview** (**At the cursor** or **Off**) under <UIPath path="Settings > IDE > Languages" />.
+
+Place the cursor inside a LaTeX table, Markdown pipe table, or Typst `#table` and select **Insert or edit table** (outside a supported table, this opens a blank grid). Edit cells, resize rows or columns, and combine adjacent cells with **Merge right**, **Merge down**, or **Split cell** (loading `multirow` in LaTeX for vertical spans). Edit custom cell styles, comments, and computed column expressions directly in source, placing the cursor inside the target table when tables are nested.
+
+### Format a file
+
+Invoke <UIPath path="Source > Format document" />. Under **Formatter options**, **Automatic** delegates to the primary language server when it supports formatting and otherwise falls back to a built-in browser formatter, or you can select a local formatter explicitly:
+
+| Language | Local formatter | Configurable options |
+| --- | --- | --- |
+| LaTeX | `tex-fmt` | Line width, indentation, and wrapping |
+| Typst | Typstyle | Line width, indentation, blank lines, spacing, import order, text wrapping, and math |
+| Python | Ruff | Line width, indentation, and quote style |
+| CSS, HTML, JavaScript, JSON, Markdown, TypeScript, YAML | Prettier | Line width and indentation |
+
+For R and GNU Octave, connect a [language server](#connect-a-language-server) that provides formatting. Enable **Format on save** per language under <UIPath path="Settings > IDE > Languages" /> (**Save all** applies each file's own rules, saving the unformatted text and reporting any formatter failures). Inside mixed-language documents, manual formatting can call the language server for the fenced cell at the cursor, while format-on-save targets the outer document language. Disable **Auto-indent new lines** under <UIPath path="IDE > Viewers > Text Editor" /> if you prefer plain line breaks on **Enter**.
+
+### Review edits
+
+Highlight text in any source pane and select **Review** to open the review sidebar in place of Explorer (select **Review** again to return). Enter a comment with **Ctrl+Enter**, click any author and line badge to jump back to the passage, and use **Reply** to thread discussion. Enable **Track changes** to record inline insertions and deletions, use **Accept** to keep or **Reject** to revert proposals that still match the underlying text, and toggle **Show review marks** to display red underlines and strikethroughs (with **Show more** expanding long deletions). Resolve finished threads to clear them from **Open** or filter under **Resolved**, search by author, text, or type (**Comments** or **Changes**), and toggle **Align with source lines** or **Reset review position** to keep threads aligned beside their source lines. Use **Select discussions** or **Select all matching discussions** for batch actions, reviewing overlapping rejections individually.
+
+<Screenshot id="ide-review" />
+
+Deleting a commented passage preserves the original quotation in the thread, removes the inline highlight, and flags the thread as changed until the deletion is undone. Discussions stay private locally unless you start live editing before commenting, in which case collaborators read and reply on the shared file while leaving live editing restores your private list. Compilers, downloads, formatters, word counts, and language servers always read the current document text including pending edits while keeping comments and deleted phrasing separate.
+
+#### Save reviews with a project
+
+| Destination | Setting | Safety check |
+| --- | --- | --- |
+| Device folder | Enable **Include comments and reviews in the device folder** under **Device** | Inspect changes before syncing to or importing from disk |
+| Git | Enable **Include comments and reviews in Git** in **History** | Stage `.lyrelabs-reviews.json` to commit, or run **Import committed reviews** to merge |
+| Git remote or remote storage | Inspect the target branch before pushing | Confirm or cancel transfers when history contains review metadata |
+
+Because review files store authors, replies, and deleted text, disabling export stops future writes while keeping prior copies and commits intact. Always check highlighted passages before accepting or rejecting changes after external edits. For files containing legacy TeXlyre review tags, run **Import TeXlyre annotations**, inspect for incomplete tags, and save before exporting the file to another tool.
+
+### Keyboard shortcuts
+
+With the IDE focused, use the shortcuts below (substituting **Cmd** for **Ctrl** and **Option** for **Alt** on macOS):
+
+| Action | Shortcut |
+| --- | --- |
+| Save active file or all open projects | **Ctrl+S** / **Ctrl+Shift+S** |
+| Undo or redo | **Ctrl+Z** / **Ctrl+Y** (**Cmd+Shift+Z** on macOS) |
+| Find or replace in active file | **Ctrl+F** / **Ctrl+H** |
+| Find or replace across workspace | **Ctrl+Shift+F** / **Ctrl+Shift+H** |
+| Expand selection to enclosing syntax | **Ctrl+I** |
+| Indent selection | **Tab** |
+| Comment selected lines | **Alt+C**, then **Ctrl+Enter** |
+| Toggle Review panel | **Ctrl+Alt+M** |
+| Format document | **Ctrl+Shift+I** or **Shift+Alt+F** |
+| Compile or stop active document | **F9** / **F8** |
+| Compile with cleared cache | **Shift+F9** |
+
+Highlighting text before opening search prefills the query. **Alt+C** uses the active language's line-comment token while keeping the selection. Inside LaTeX and Typst lists, **Enter** starts a new item, **Shift+Enter** continues the item on an indented line, and **Enter** on an empty item exits the list. Clean compiles refresh cached BusyTeX packages or reset incremental remote typesetter sessions, and on debuggable source files **F9** toggles the breakpoint at the cursor.
+
+### Edit a bibliography
+
+Open any `.bib` file and type `@` to select an entry template, then type field names or press **Ctrl+Space** for completions. Cite project entries by typing `\cite{` in LaTeX or `@` in Typst, Markdown, and Quarto. **Ctrl+click** (**Cmd+click** on macOS) any citation key, label, link, or file path (or invoke **Follow link or reference**) to jump directly to its definition. In Typst, leading `/` paths such as `"/src/lib.typ"` resolve from the project root, `@preview` imports open the pinned package on GitHub, and web URLs open in a new tab when Online.
+
+#### Add and update references
+
+Open a `.bib` file in the **BibTeX editor** and select **Reference library** in the toolbar to search and merge entries from the active file or external catalogues:
+
+| Source | Capabilities |
+| --- | --- |
+| Current file | Add new entries, edit single references, or batch-update and remove selected entries |
+| Zotero | Query user or group libraries by text, tag, or collection (private libraries require a read API key) |
+| OpenAlex | Search by title, DOI, or work ID with expandable filters for author, year, work type, and open access |
+
+Select items across result pages and choose **Add** to skip existing keys, **Update** to fill missing fields, or **Replace existing values** to overwrite fields, resolving key collisions before clicking **Apply**. Edits update the open bibliography locally and propagate to collaborators once applied in a shared file. Store API keys under **Connection -> Save key** so they are saved in your account secret store separate from project files and shared drafts. In [offline modes](./settings-and-plugins.mdx#work-offline), use **Current file** for local edits.
+
+#### Clean a bibliography
+
+Open **Bibliography cleaner** in the **BibTeX editor** toolbar (or click **Tidy bibliography** for an immediate preview with active settings):
+
+1. Select **Minimal**, **Standard**, or **Strict**, expanding sections to adjust field ordering, spacing, braces, duplicate merging, or citation key generation (set **Duplicates** to **Report only** to review matches before merging).
+2. Click **Preview**, toggle between **Original**, **Preview**, and **Table view**, check counts, and expand **Issues** to inspect warnings.
+3. Click **Apply** from the preview to update the draft (regenerating the preview if the file changed meanwhile), or **Cancel** to discard.
+
+**Preview on open** runs locally only, whereas manual previews with **DOI lookup** prompt before sending titles and surnames to Crossref while preserving existing DOIs (inspect matches under **DOI matches**). Sorting retains review discussions attached to unique keys and fields, though you should inspect discussions before merging duplicates or regenerating keys. Whenever cleaning rewrites citation keys, **Update citations** previews affected references across LaTeX, Typst, Markdown, Quarto, and companion `.bib` files so you can **Apply changes** atomically or invoke **Undo refactoring** before saving.
+
+### Insert media
+
+Position the cursor where a media link belongs and click **Insert media** or paste from the clipboard. The IDE saves the file next to the active document (appending a suffix on name collisions), inserts the language-appropriate link, and saves it on **Save all**. HTML and Markdown support images, audio, and video (Quarto uses Markdown links), CSS and Typst accept images, and LaTeX accepts PNG, JPEG, or PDF figures when `graphicx` is loaded.
+
+## Connect a language server
+
+Configure servers under <UIPath path="Settings > External tools > Language servers" /> by enabling a Chelys recipe, importing a TeXlyre client configuration, or clicking <UIPath path="Add recipe" /> with a direct server URL, file extensions, and optional <UIPath path="Content-Length framing" />.
+
+<Screenshot id="language-server-settings" />
+
+Open a matching source file, select <UIPath path="Language servers" /> in the toolbar, choose one or more servers, and verify each target host since active servers receive file text and unsaved edits. Multiple servers merge completions and diagnostics, and the first server per language is the primary server for navigation, formatting, and refactoring (switch with **Make primary**, remove by clicking again, or disconnect all with <UIPath path="Disconnect" />). In multi-language documents such as Quarto, connect a server per fenced language and place the cursor inside a cell to use its server, reviewing multi-file renames across cells before applying. Configure active features under <UIPath path="Settings > IDE > Language assistance" />, pressing **F12** for definitions, **Shift+Alt+F** to format, or <UIPath path="Language servers > Document symbols" /> to jump by symbol name.
+
+### Refactor across files
+
+Use <UIPath path="Language servers > Find references" /> to list symbol usages, or **Move with references** when supported by the primary server to relocate a file or folder and preview accompanying import updates.
+
+1. Place the cursor on a symbol and select <UIPath path="Language servers > Rename symbol" />, or highlight code and choose <UIPath path="Refactor selection" />.
+2. Expand the file preview. <UIPath path="Preview changes" /> sends matching project files, including unopened files and unsaved drafts, to the primary language server.
+3. Review the proposed edit or server command (checking arguments before clicking <UIPath path="Run command" />, since only returned file edits can be undone automatically).
+4. Inspect every path to create, move, or delete, expand diffs to verify text, approve overwrites explicitly with **Replace the listed files and folders** when required, and click <UIPath path="Apply changes" />. All affected paths must stay inside the file project.
+
+Revert the latest refactoring batch via <UIPath path="Project actions > Undo refactoring" /> (undoing later manual edits first), or select <UIPath path="Save all" /> to commit changes and clear the refactoring stack. Request a fresh preview if any file changes while reviewing.
+
+## Compile a document
+
+Open a `.qmd`, `.tex`, or `.typ` file, select a compiler under <UIPath path="Tools > Run file" />, and click <UIPath path="Run file" /> to render beside the source while reviewing diagnostics in <UIPath path="Execution > Compiler log" />. Compilation reads unsaved edits, though Flows require a saved revision. See [Compile and export reports](./publishing.mdx) for engine options, code cells, and export formats.
+
+### Control remote resources
+
+Under <UIPath path="Settings > IDE > Renderers" />, **Load remote images and media** defaults to off for both HTML and SVG previews, permitting HTTPS media when enabled while keeping remote scripts blocked. Typst exposes **Keep remote media links** and **Download Typst Universe packages** in compiler settings, BusyTeX runs locally when its package URL is blank, and [Offline access](./settings-and-plugins.mdx#work-offline) overrides all remote resource switches.
+
+## Choose IDE notifications
+
+Configure success notifications under <UIPath path="Settings > IDE > Notifications" />. **Saving** covers single files, full projects, automatic saves (disabled by default), and updates to connected Flows, while **Execution** covers scripts, tasks, builds, tests, and debug session completion. Error diagnostics always remain visible in the IDE, and global workspace notification filters apply on top.
+
+<Screenshot id="ide-notifications" />
+
+## Execute a script
+
+1. Open the script and save your edits.
+2. Open <UIPath path="Tools > Run file" /> and select either a browser runtime or a connected Chelys service.
+3. Expand <UIPath path="Launch options" /> to supply arguments, environment variables, or a working directory where supported.
+4. Select <UIPath path="Run" /> and inspect output in the execution panel, repeating later runs from <UIPath path="Run file" /> in the editor header.
+
+<Screenshot id="ide-run" />
+
+JavaScript and TypeScript execute in isolated browser workers, Python runs in Pyodide, R runs in webR, and GNU Octave runs in Octave WASM, while native binaries and host libraries run over a connected Chelys service. Install runtime packages through the runtime's package panel where supported.
+
+<Screenshot id="ide-packages" />
+<Walkthrough id="ide-tools" />
+
+Select <UIPath path="Compile & run" /> to calculate the voltage across an initially uncharged capacitor five seconds after a step input. A resistance of 1 kΩ and capacitance of 1 mF give a time constant of one second. Compare the result with the [two charging curves in Explore](explore-and-sessions.mdx#try-live-explore-viewers).
+
+```ts run
+const resistanceOhms = 1000;
+const capacitanceFarads = 0.001;
+const tauSeconds = resistanceOhms * capacitanceFarads;
+const charge = (seconds: number) => 1 - Math.exp(-seconds / tauSeconds);
+console.log("After 5 s:", (100 * charge(5)).toFixed(2) + "% of the input voltage");
+```
+
+### Compare images with OpenCV
+
+Open **Print registration** and run `centre.py` to measure the offset of a printed ring. The red cross marks the measured centre and the blue cross marks the target. Use the preview controls to inspect the mask used for the measurement.
+
+For a new browser script, open <UIPath path="Packages" /> and add the package for your language. JavaScript and TypeScript share a list of modules supplied by installed recipes. The TypeScript compiler checks script imports against the declarations for the selected versions.
+
+Python can also use packages from the Pyodide distribution and compatible wheels from PyPI. The browser needs permission to fetch each package from its host. A package that requires a native extension needs a build for the installed Pyodide runtime.
+
+| Package | Import | Use |
+| --- | --- | --- |
+| `opencv-python` | `import cv2` | Read and process arrays in Pyodide. Call `cv2.imshow("Scan", image)` to preview a result. |
+| `opencv.js` | `import cv from 'opencv.js'` | Call `cv.imshow('Edges', edges)` with an 8-bit grayscale, RGB or RGBA matrix. Release each matrix with `delete()` after use. |
+| `@huggingface/transformers` | `import { cos_sim } from '@huggingface/transformers'` | Compare pixel values or embeddings. The isolated script runner blocks remote model downloads. |
+
+Run `alignment.ts` to compare four offsets against a centred ring. Each white area shows ink that differs between the two images. At zero offset the preview is black and the cosine similarity is 1.
+
+### Preview Python figures
+
+Add the libraries your script imports in <UIPath path="Packages" />. Choose <UIPath path="Run file" /> to open the preview. Use the page controls to move between figures. For Matplotlib, call `plt.show()` or leave the figure open when the script ends. Use `figure.show()` for Plotly and `cv2.imshow(name, image)` for OpenCV.
+
+For a finite Matplotlib animation, use `display(animation, fps=5)` in a browser script. The runner saves an animated GIF with Pillow. A Chelys task can return images as `binary.blob` outputs and charts as `plotly.figure` outputs.
+
+### Receive training metrics
+
+Open <UIPath path="Share project" />, select <UIPath path="Receive Python metrics" /> and copy the project ID. Use that ID and the collaboration server address in your external Python run. Select a metric in the same dialog to review the latest samples. The CartPole example includes the Python wheel in its saved project.
+
+### Run an R script
+
+Save a `.R` or `.r` file and choose **R (webR)** to execute from the project root (or a custom <UIPath path="Working directory" />), loading helper scripts with `source("lib/helpers.R")`. Read <UIPath path="Arguments (JSON array)" /> via `commandArgs(trailingOnly = TRUE)`, <UIPath path="Environment (JSON object)" /> via `Sys.getenv()`, and add project library paths to `.libPaths()` with <UIPath path="Import directories (JSON array)" />. The browser worker executes offline using packages bundled with webR and prebuilt webR libraries stored in the project.
+
+## Edit diagrams, references, and Markdown
+
+Open a supported file in <UIPath path="IDE" /> and switch between raw source and its visual editor from <UIPath path="Editor options > Open with" /> (setting <UIPath path="Default viewer" /> to persist the choice per file, reflected by the file icon):
+
+| Extensions | Editor | Capabilities |
+| --- | --- | --- |
+| `.drawio`, `.dio` | Draw.io | Edit multi-page diagrams and export SVG or PNG |
+| `.tikz`, `.pgf` | TikZ | Edit drawings alongside source and export SVG or PNG |
+| `.bib`, `.bibtex` | BibTeX editor | Search, edit entries, [import references](#add-and-update-references), or [clean bibliographies](#clean-a-bibliography) |
+| `.md`, `.markdown` | Markdown editor | Format headings, lists, quotes, and text while writing clean Markdown |
+
+Save the editable drawing with <UIPath path="Save" />. Select <UIPath path="SVG" /> or <UIPath path="PNG" /> to write the image beside the drawing with the same base name. Use the arrow to change the scale, add a white background or choose <UIPath path="Export" /> to download the image.
+
+In shared documents, collaborator cursors appear on the active Draw.io page or track pan and zoom inside TikZ, and the BibTeX editor tracks entries by citation key.
+
+### Open a file in an Everything editor
+
+When the <UIPath path="Everything editors" /> plugin is enabled, <UIPath path="Editor options > Open with" /> also lists compatible local editors. Your default viewer stays the same until you change it.
+
+Create an empty `.whiteboard` file and open it in <UIPath path="Whiteboard" />. You can also open a board saved as `.whiteboard.json`. The drawing updates the JSON draft, and participants who [join live editing](#edit-shared-files) can see each other’s pointers on the canvas.
+
+For other formats, choose <UIPath path="Save a copy" /> before switching editors or closing the file. The copy appears beside the original. For example, opening `scores.csv` in <UIPath path="Spreadsheet" /> and saving a copy creates `scores.edited.xlsx`. These editors work on a local copy, so check the result for any formatting or content changes after conversion.
+
+| Editor | Open | Save a copy |
+| --- | --- | --- |
+| Documents | DOCX | DOCX |
+| Spreadsheet | XLSX, CSV, TSV | XLSX |
+| Presentation | PPTX | PPTX |
+| PDF editor | PDF | PDF |
+| Photo Studio | PHOTO, PSD, PSB, PNG, JPEG, WebP | Layered PHOTO project |
+| Vector Studio | SVG, AI | Vector Studio AI file |
+
+## Work with notebooks and interactive runtimes
+
+Create or open an `.ipynb` notebook, select a kernel, and execute cells individually or sequentially while retaining variable state across cells until you select <UIPath path="Restart kernel" />.
+
+<Screenshot id="ide-notebook" />
+<Walkthrough id="notebook-file" />
+
+With the <UIPath path="R (webR)" /> kernel active, use the `cars` data supplied with R to compare speed and stopping distance. Each point represents an observation. Run `coef(fit)` in a second cell to read the fitted slope in feet per mile per hour. Interpret the line over the observed speed range.
+
+```r
+fit <- lm(dist ~ speed, data = cars)
+plot(cars, xlab = "Speed (mph)", ylab = "Stopping distance (ft)",
+     pch = 19, col = "#145951")
+abline(fit, col = "#a63b20", lwd = 2)
+```
+
+### Calibrate a travel sensor with Julia
+
+Open **Travel sensor calibration** and run `calibrate.jl`. The six simulated readings give an estimated travel of 31.23 mm at 1.76 V. To change the voltage, open `slide.pluto.jl` and choose **Open with** in the editor options. Select **Pluto.jl notebook**, run all cells, then edit the last cell and run it again.
+
+The browser uses an [experimental Julia WebAssembly build](https://github.com/Keno/julia-wasm) based on Julia 1.3.0-DEV.560. The REPL retains variables across entries. The notebook viewer runs cells in order and saves the source and cell order. It preserves embedded package information. Use [Pluto](https://plutojl.org/) with a local Julia installation for package installation, reactive updates and widgets.
+
+Open `julia.ipynb` with **JupyterLite** to repeat the calculation. The Python, JavaScript, TypeScript and Octave notebooks plot the difference between each measured and fitted voltage. At 30 mm the difference reaches 21.14 mV, just outside the 20 mV tolerance. The RMS error of 12.31 mV alone would miss that point.
+
+### Publish a notebook or cell
+
+Select <UIPath path="Compile" /> in the notebook toolbar, choose <UIPath path="Notebook" /> to render all cells and outputs, select a compiler and output format, preview the result, and download via <UIPath path="Export" />. To compile a single snippet from a Markdown cell, label its code fence `typ`, `tex`, or `qmd` (or set `"raw_mimetype": "text/latex"` on a raw cell) and click the compile button in the cell header, selecting among multiple blocks via <UIPath path="Compile source" />:
+
+````markdown
+```typ
+= Capacitor voltage
+After five time constants the capacitor reaches
+#calc.round(100 * (1 - calc.exp(-5)), digits: 2)% of the input voltage.
+```
+````
+
+## Debug and diagnose execution
+
+On files and tasks supporting debugging, select <UIPath path="Debug" />, set breakpoints in the gutter, step through lines, and inspect live variables alongside standard output.
+
+## Try a script in a Flow
+
+In <UIPath path="Flows" />, add <UIPath path="Programming > Run project script" />. Select a file project, revision and source file. Choose <UIPath path="Edit source" /> to open the editor, even when the IDE plugin is disabled.
+
+Select an execution runtime and set any supported launch options. Select <UIPath path="Run script" /> to try the current edits, then read the log under <UIPath path="Output" />. Select <UIPath path="Save revision" /> to save the source file. In the block inspector, select <UIPath path="Apply settings" /> to use the new revision and launch options.
+
+## Use a task in a Flow
+
+Declare typed inputs, settings, and outputs in `.lyrelabs/tasks.json` to publish any script as a Flow block with typed ports. Always test a task on a single sample before wiring it into a batch dataset run. For example, save this R function as `percentage.R`:
+
+```r
+run <- function(ctx) {
+    part <- ctx$inputs$part$value
+    total <- ctx$settings$total
+    stopifnot(total > 0)
+    list(percent = list(type = "number", value = 100 * part / total))
+}
+```
+
+Register it inside `.lyrelabs/tasks.json`:
+
+```json
+{
+  "schemaVersion": 1,
+  "tasks": [{
+    "id": "percentage",
+    "operation": "run",
+    "toolchain": { "id": "r", "version": 1 },
+    "entrypoint": "percentage.R",
+    "targets": ["browser"],
+    "inputs": [{ "id": "part", "type": "number" }],
+    "settings": [{ "id": "total", "type": "number", "default": 80 }],
+    "outputs": [{ "id": "percent", "type": "number" }]
+  }]
+}
+```
+
+Save the project and execute **percentage** with `part = 20` to verify that **percent** returns `25`, then wire **part** and configure **total** in any Flow. To compile a report from script outputs, see [Compile in a Flow](publishing.mdx#compile-in-a-flow). For runtime contracts, see [Execution and backends](../developer/execution.md).

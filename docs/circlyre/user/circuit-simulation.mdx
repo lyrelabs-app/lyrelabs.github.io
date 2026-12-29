@@ -1,0 +1,273 @@
+# Simulate numerical models and physical networks
+
+## Create a numerical model
+
+Enable <UIPath path="Numerical modelling" /> in the [project scope](projects-and-chelys.mdx#choose-the-project-scope) for Simulink and Xcos blocks, or select specific physical tasks such as <UIPath path="Electrical circuits and logic" /> and <UIPath path="Fluid systems" /> (<UIPath path="Engineering" /> activates all of them). Numerical blocks execute directly inside LyreLabs' built-in browser solver.
+
+1. Create a new Flow under <UIPath path="Flows" />.
+2. Open <UIPath path="Flow actions > Edit flow > Execution configuration" /> and select an execution profile: <UIPath path="Physical network simulation" /> for interconnected electrical, mechanical, thermal, and fluid networks, <UIPath path="Fixed-step numerical simulation" /> for uniformly sampled models, or <UIPath path="Multirate & continuous numerical simulation" /> for continuous ODE states and mixed sample rates.
+3. Configure the simulation horizon or sample count and select <UIPath path="Done" />.
+4. Add blocks from <UIPath path="Search tools" /> (filtering by Simulink, Xcos, or numerical categories such as Gain, Continuous integrator, and Signal scope), wire a source such as Step to a scope, and run the Flow.
+
+The block picker follows both the project scope and active execution profile. Switch to <UIPath path="Catalogue scope > Entire catalogue" /> to view blocks outside the project scope, and select the continuous profile whenever your model uses a continuous integrator. Use <UIPath path="Standard Flow" /> for matrix algebra, FFTs, and batch filters (choosing GNU Octave under <UIPath path="Compute backend" /> when supported), or import external Simulink and Xcos files via <UIPath path="Flows > Import" />.
+
+## Connect physical components
+
+Under <UIPath path="Physical network simulation" />, place one junction per shared physical potential and connect its net port to every component terminal sharing that potential (for example grounding an electrical reference junction). To inspect a working model, open <UIPath path="Browse workflows > RC charging circuit" />, run it, and change the resistance from 1,000 to 2,000 Ω to observe the doubled charging time constant. Switch to <UIPath path="Catalogue scope > Entire catalogue" /> to explore additional reference workflows:
+
+| Workflow | Behaviour to compare |
+| --- | --- |
+| Loaded DC motor | Winding current, shaft angular velocity, and thermal dissipation during spin-up |
+| Spring damping comparison | Slider displacement across damping coefficients |
+| Circulating cooling loop | Heat removed by the cooler against change in stored thermal energy |
+| Gas chamber filling | Chamber pressure approaching supply pressure |
+| Water and steam inventories | Liquid and vapour mass balance under heat input |
+| Compressible water and steam line | Pressure waves and phase mass flux across junctions |
+
+To sweep parameter values across multiple runs, set <UIPath path="Execution configuration > Parameter sweep" /> using block IDs and settings (such as `load.resistance=500,2000`, checking IDs in JSON view) and clear the field to return to single runs. For electrical schematics, select <UIPath path="Circuit editor" /> beside the Flow picker (see [Edit a circuit](circuit-design.mdx#edit-a-circuit)).
+
+## Receive AM or FM audio
+
+Open **Electronics · AM and FM receiver** from the example gallery. Download `transmitter.html` from the project files and open it on a second device. If the browser blocks microphone access for local files, serve the page over HTTPS or localhost.
+
+1. On the transmitter, select **Record**, speak for a few seconds and select **Stop**. Use **Play voice** to check the original recording.
+2. In <UIPath path="Environments > Circuits" />, open **AM and FM receiver circuit**. Select **AM and FM receiver** in the schematic. The circuit and the transmitter’s **Speech** preset use a 20,000 Hz carrier and a 2,800 Hz bandwidth.
+3. Both devices start in AM. For FM, set **Mode** on the transmitter and **Modulation** on the receiver to **FM**. Keep **FM deviation** at 1,000 Hz.
+4. Select **Run microphone monitor in Explore** and allow microphone access. Start at low speaker volume and select **Transmit once** on the second device. You may hear the carrier or its sidebands.
+5. Compare the receiver and filter traces on the timeline. In the circuit editor, select a component and open **Signals** or **Plotly** to inspect its output.
+
+At a sample rate of 48 kHz, the transmitter uses the full speech band. At 44.1 kHz, it limits speech to about 1,760 Hz to leave room above the carrier. If speech sounds muffled or the receiver stays silent, try setting **Carrier** to 18,000 Hz on both devices. Keep the other settings unchanged.
+
+The transmitter reduces rumble, emphasises consonants and briefly lowers the gain around loud peaks. **Play voice** plays the unprocessed recording.
+
+Select **AM and FM receiver** in the schematic to adjust **Noise reduction**. The default, **Adaptive**, mutes the output between transmissions and reduces hiss during speech. **Carrier squelch only** mutes the output between transmissions. Choose **Off** to check the unfiltered receiver output.
+
+- Raise **Squelch threshold** above 48% if background noise opens the receiver. Lower it if a weak transmission cuts in and out.
+- In **Adaptive** mode, adjust **Noise reduction strength** to limit how much the receiver attenuates noisy frequency bands. The receiver example starts at 80%. Lower it if consonants sound faint. At 0%, only carrier squelch applies.
+
+The adaptive filter estimates noise in each frequency band. In AM, the receiver tracks the carrier phase to recover speech when one sideband is weak. In FM, it gives less weight to phase changes during brief drops in signal strength. At 48 kHz the adaptive filter adds about 1.3 ms of delay.
+
+The **RC filter** attenuates rumble below about 80 Hz. The sixth-order **Butterworth filter** reduces noise above 3,000 Hz. Lower its cutoff to reduce hiss or raise it to preserve more consonant sounds within the receiver bandwidth.
+
+The **High-shelf filter** after the Butterworth filter reduces residual hiss in the speech band. The example uses a midpoint of 1,800 Hz and a high-frequency gain of −3.5 dB. Set the gain to 0 dB to compare the sound without the adjustment. You can add either filter to other circuits in **Continuous audio**.
+
+The **Adaptive equaliser** balances five bands between 300 and 2,400 Hz. It measures each channel separately and limits amplification in bands with very little signal. In **Live audio settings**, select **Adaptive equaliser** and set **Correction strength** to 0% to hear the original filter output.
+
+The receiver starts at 65% strength with a 5 dB limit per band. Lower the limit if you hear more hiss. Increase **Adaptation time** from 600 ms if the balance changes too quickly between words. To change the lowest or highest band centre, edit the block before starting the monitor.
+
+In Explore, open **Live audio settings** beside the microphone selector. Choose a **Block** and drag a slider or enter a value. Choose **RC filter** to adjust resistance in ohms, capacitance in nanofarads and the filter response during playback or recording. Halving the resistance doubles the cutoff frequency.
+
+Select **Save to Flow** to keep the selected block’s adjustments for future runs. **Reset block settings** restores its last saved values. Neither action restarts the monitor.
+
+To restrict the controls, select the receiver in the circuit editor and expand **Explore controls** in **Inspector**. For example, set the squelch range from 30 to 70 with a step of 2. Clear **Noise reduction strength** to keep its saved value fixed during playback. You can also expose **Filter order** and **Response** on the Butterworth filter or **Input gain** on an audio drive. Select **Save flow** before you start the monitor.
+
+Use **Microphone input** to switch devices between recordings. **Start recording** captures the microphone and each sound output on separate tracks. **Stop recording** pauses the monitor and opens an editable session with the first sound output selected. Use **Play** to listen and **Manage sources** to inspect the input.
+
+Choose **Save session** to keep the tracks together with the circuit settings and any adjustments you made during recording. The session includes the Flow as it ran, even if you did not save the adjustments to the project.
+
+The monitor records 32-bit floating-point WAV audio at the sample rate of the running circuit. The microphone track contains the samples that entered the circuit after channel mixing and resampling. At 48 kHz, two mono tracks use about 22 MiB per minute. The 128 MiB playback limit applies to the selected tracks together.
+
+Return to the receiver tab and select **Resume** to record another take. **Local recordings** retains the original tracks for review and export. Select **Cancel run** to release the microphone.
+
+The signal timeline shows peaks from the start of the monitor run, including time outside a recording. In the timeline layout menu, set **Visible time range** to **Last 1 s** to compare recent changes in the input and output. Choose **Full duration** to review the run from the beginning. If the browser suspends display updates, the timeline can show gaps.
+
+Select <UIPath path="Expand view" /> on the schematic or the active tab to fill the canvas. <UIPath path="Restore views" /> returns to the previous layout.
+
+### Build an AM receiver with a diode
+
+Open **Electronics · AM diode receiver**. On the transmitter, set **Preset** to **Wide** and **Mode** to **AM**. The preset uses an 18,000 Hz carrier and passes speech up to about 3,200 Hz. If your devices attenuate the carrier, try 12,000 Hz at low volume. The diode responds to changes in amplitude, so you can change the carrier without retuning a local oscillator.
+
+Select <UIPath path="Run microphone monitor" /> and transmit a recording. Compare the waveform at **PCM to signal** with the **Voltage sensor** trace. The input capacitor and resistor attenuate low frequencies. The diode charges a 4.7 nF capacitor on positive peaks. A 12 kΩ resistor discharges it as the amplitude falls. A second filter reduces carrier ripple, and a coupling capacitor removes the DC offset before playback.
+
+In **Live audio settings**, choose **Capacitor · reservoir**. The individual capacitor uses farads. Increase its value from `4.7e-9` to `9.4e-9` to double the capacitance. The voltage falls more slowly between peaks, which reduces ripple but can make consonants harder to hear.
+
+Choose **Resistor · load** and reduce the resistance from 12,000 Ω to 6,000 Ω. This restores the original discharge time constant while keeping the larger capacitor. **Reset block settings** restores only the selected component.
+
+For your own circuit, select each resistor, capacitor or inductor in the editor and enable its value under **Explore controls**. Set the range and step, then select **Save flow**. You can adjust these values while the monitor runs. Stop the monitor before changing the wiring or initial conditions.
+
+To wire another circuit, select <UIPath path="New circuit" />.
+
+1. Add **Bound audio window**, **PCM to signal**, **Audio drive** and **Sound output** from **Continuous audio**. Choose **Continuous stream** for the microphone and **Continuous playback** for the output.
+2. Connect the microphone to **PCM to signal** and its series to **Audio drive**. Wire the number output to the control input of a **Controlled voltage source** or **Controlled current source**. Input gain sets the volts or amperes at full scale.
+3. Connect the source to your components and provide an electrical ground. Place a **Voltage sensor** across the load or a **Current sensor** in series. Connect the sensor’s `series` port to **Sound output**.
+4. Run the monitor. **Steps per audio sample** sets how often the solver updates the circuit for each microphone sample. Higher values reduce aliasing in nonlinear circuits and require more processing time.
+
+Continuous audio uses one mono drive and one measured signal for playback. You can combine resistors, capacitors, inductors, diodes, DC sources, controlled sources, linear operational amplifiers and sensors. For parameter sweeps or SPICE decks, use a separate simulation.
+
+### Add a transistor or a switch
+
+For an NPN amplifier, connect the emitter to ground and the collector to a positive DC supply through a load resistor. Bias the base with a resistor divider and couple the audio input through a capacitor. Measure the collector voltage. A larger input can drive the transistor into cutoff or saturation and distort the signal.
+
+The live solver supports NPN and PNP transistors and N-channel and P-channel MOSFETs. On a four-terminal MOSFET, connect the bulk terminal as well. To control a **Controlled switch**, connect **Audio drive** or the number output of a voltage or current sensor. A positive value selects the on resistance. Zero or a negative value selects the off resistance. A sensor supplies the reading from the previous solver step.
+
+The browser reduces the linear network before playback. Nonlinear components require repeated calculations at each step. If the audio breaks up, reduce **Steps per audio sample** or simplify the nonlinear stages. For offline simulations, the number of components and samples together determines how much data the browser needs to store.
+
+### Connect audio to a circuit
+
+In **Flows**, choose **Bound audio window** and set **Microphone input** to **Continuous stream**. Connect **PCM to signal** to pass the microphone signal directly to an **RC filter** or **Modelica signal probes**. Connect the resulting series to **Sound output** and choose **Continuous playback**. Start at low gain and use headphones to prevent feedback.
+
+Continuous processing uses the browser audio clock. The receiver updates its plots every 50 ms. The trailing window controls how many samples appear in the plots and PCM preview, up to 32,768. The signal timeline keeps its own overview of the run. You can adjust the channel count, echo cancellation, noise suppression and automatic gain control. Speech processing can attenuate a carrier.
+
+For a recorded source or blocks that process a complete window, choose **PCM windows** and **PCM file**. Set the sample rate to zero to keep the original rate and channels. **PCM to signal** mixes stereo channels to mono and assigns time in seconds.
+
+**Modelica signal probes** accepts one `input Real` and returns a channel for each `output Real`. Use affine equations with constant coefficients and at most one differentiated variable. For a recorded series with several channels, match the input name to the channel name. Continuous playback supports up to two output channels.
+
+Use **New circuit** to wire individual electrical components such as resistors, capacitors and voltage sources. Electrical terminals share a voltage and carry current. Signal ports exchange sampled values. Use compatible signal ports when connecting ordinary Flow blocks.
+
+## Link a model file or import a copy
+
+Save your draft and open <UIPath path="Flows > Import" /> (or its dropdown, found under <UIPath path="More actions" /> on narrow screens) to either link a file from disk or store a copy inside the project. Choosing <UIPath path="Link Flow source from disk" /> keeps the original file on your device alongside a read-only link and translated graph, extracting only the needed XML or model entries from SLX, ZCOS, and FMU archives and bypassing the 32 MiB project-copy ceiling (individual model-description limits still apply). Choosing a format-specific command such as <UIPath path="Import Modelica" />, <UIPath path="Import Simulink" />, or <UIPath path="Import Xcos" /> copies the source into the project so it stays bundled in project exports.
+
+Both modes accept Modelica (`.mo`, `.zip`), Simulink (`.mdl`, `.slx`), Xcos (`.xcos`, `.zcos`), FMI (`.fmu`), Octave/MATLAB control models (`.omodel`, `.mat`), and [schematics and netlists](circuit-design.mdx#open-a-schematic). After editing a linked file externally, select its Flow and invoke <UIPath path="Flows > Import > Reopen linked source" /> to inspect updates and save a new Flow while keeping your previous graph intact.
+
+## Import a Modelica model
+
+Save your draft, open <UIPath path="Flows > Import > Import Modelica" />, and select a `.mo` file or a ZIP containing your model plus local packages (keeping `package.mo`, optional `package.order`, matching `within` headers, and any requested local library versions together). LyreLabs auto-selects a single top-level model or unique experiment. When an archive contains several models, place a `modelica.json` at the ZIP root identifying the target class or file:
+
+```json
+{ "entry": "Plant.Decay" }
+```
+
+For large Modelica archives, use <UIPath path="Link Flow source from disk" /> so the importer reads package definitions directly and skips `Resources` folders. Open <UIPath path="Example projects > Modelica constraints and circuits" /> to explore both translated block graphs (<UIPath path="Charging" />) and constrained DAE models (<UIPath path="WeightedJoint" />, where joint reaction varies while both bodies track the same trajectory, and <UIPath path="ParallelStorage" />, where editing tank area in `models/connected-storage.mo` shifts fill rates).
+
+<Screenshot id="modelica-response" />
+<Walkthrough id="modelica-joint" />
+
+In <UIPath path="TimedLatch" />, the latch holds the position at 0.5 from 0.5 s to 0.8 s. Inspect the velocity and reaction force at release. In <UIPath path="BouncingBall" />, change `restitution` in `models/bouncing-ball.mo` and compare rebound heights. In <UIPath path="SampledFeedback" />, the drive updates every 0.2 s while the velocity evolves continuously. Change `period` in `models/sampled-feedback.mo` to compare sampling intervals.
+
+<Screenshot id="modelica-latch" />
+
+### Set the model size from a Flow
+
+Insert <UIPath path="Flows > Search tools > Modelica simulation" /> into a standard Flow to supply structural parameters dynamically:
+
+1. Run the default decaying-channel example in <UIPath path="Modelica source" /> and inspect its three channels on <UIPath path="Series" />.
+2. Connect a numerical <UIPath path="Constant" /> set to `4` into the <UIPath path="Size" /> input (targeting <UIPath path="Size parameter" />, set to `n`).
+3. Re-run to see four channels, with channel four reading approximately `0.0183` at 1 s.
+
+To override multiple parameters simultaneously, disconnect <UIPath path="Size" /> and wire a <UIPath path="Bus creator" /> with fields such as `n` and `rate` into <UIPath path="Parameters" />. Wiring a binary `.mo` or `.zip` file into <UIPath path="File" /> overrides the inline source text, whereas <UIPath path="Import Modelica" /> expands equations into editable canvas blocks.
+
+### Use a changing array size in a function
+
+Function-local arrays may resize dynamically across calls while model-level equation counts remain fixed for a given run. In the model below, set `min` and `max` on `count` when array bounds cannot be inferred statically, then run the Flow to verify `stage` stepping through `low`, `medium`, and `high` (logged as 1, 2, and 3) with `power` reaching 14 at 0.5 s and returning to 1 at 0.75 s:
+
+```modelica
+function SumSquares
+  input Integer n;
+  output Real total;
+protected
+  Real x[n];
+algorithm
+  for i in 1:n loop
+    x[i] := i*i;
+  end for;
+  total := sum(x);
+end SumSquares;
+
+model SampledBank
+  type Stage = enumeration(low, medium, high);
+  output Stage stage(start=Stage.low, fixed=true);
+  output Integer count(min=1, max=3, start=1, fixed=true);
+  output Real power;
+equation
+  when sample(0.25, 0.25) then
+    stage = if pre(stage) == Stage.high then Stage.low else Stage(Integer(pre(stage)) + 1);
+    count = Integer(stage);
+  end when;
+  power = SumSquares(count);
+  annotation(experiment(StopTime=1, Interval=0.25));
+end SampledBank;
+```
+
+### Inspect a sampled controller
+
+Save `Divider.mo` below and import it to observe simultaneous initial and periodic sampling. At `StartTime = 2`, both `initial()` and the first `sample(2, 0.25)` fire together so `n` reads 4, and `gate` pulses high at 2.25 s and 2.75 s (lowering `Interval` to `0.05` shows piecewise-constant hold between ticks):
+
+```modelica
+model Divider
+  output Integer n(start=3);
+  output Boolean gate;
+equation
+  when {initial(), sample(2, 0.25)} then
+    n = pre(n) + 1;
+  end when;
+  gate = n == 5 or n == 7;
+  annotation(experiment(StartTime=2, StopTime=3, Interval=0.25));
+end Divider;
+```
+
+### Compare two sample clocks
+
+Import `SampleClocks.mo` below to verify acausal ordering across multirate clocks. At 0.5 s both clocks tick simultaneously, advancing `a` to 3 and `b` from 1 to 4 while `c` evaluates `sin(b + pre(a)) = sin(6)` regardless of how the three `when` equations are ordered in the file:
+
+```modelica
+model SampleClocks
+  output Integer a, b;
+  output Real c;
+equation
+  when sample(0, 0.25) then
+    c = sin(b + pre(a));
+  end when;
+  when sample(0, 0.5) then
+    b = a + pre(b);
+  end when;
+  when sample(0, 0.25) then
+    a = pre(a) + 1;
+  end when;
+  annotation(experiment(StopTime=1, Interval=0.25));
+end SampleClocks;
+```
+
+### Inspect a mechanical connection
+
+Models using `Modelica.Mechanics.Translational` or `Modelica.Mechanics.Rotational` expose shared flange positions or angles at each joint (remembering that translating masses reference their centre, so account for mass length when comparing flange positions). Insert `Spring`, `Damper`, or `SpringDamper` elements between flanges, apply constant force or torque, and attach absolute or relative position, angle, and speed sensors across flanges `a` and `b`.
+
+### Change the supply in a Modelica circuit
+
+Open `models/charging.mo` in the IDE, replace `ConstantVoltage supply(V=10)` with `StepVoltage supply(V=10, startTime=0.002)` while keeping its package prefix, save, and re-import. Running the Flow delays charging until 2 ms, with capacitor voltage reaching roughly 6.3 V at 3 ms, and you can adjust the step block's start time directly on the canvas afterward.
+
+| Modelling goal | Modelica pattern |
+| --- | --- |
+| Time-varying supply | Use step, ramp, sine, cosine, or pulse sources, or wire a signal `y` to `SignalVoltage.v` / `SignalCurrent.i` |
+| Controlled switch | Wire a Boolean source or logic block to `control` on `IdealClosingSwitch` or `IdealOpeningSwitch` with positive `Ron` and `Goff` |
+| Resistor self-heating | Set `useHeatPort=true`, `alpha=0`, connect `heatPort` to a thermal network, and attach a temperature sensor |
+| Reusable sub-components | Include definitions in the model file or a local ZIP package, exposing electrical pins or heat ports with instance modifiers |
+
+Selected Modelica Standard Library components translate directly into editable Flow blocks using the declared `uses` version from the bundled library definitions. Diodes support parallel resistance and linear continuation above `Maxexp`, static NPN/PNP BJTs expect zeroed `Vak`, `Tauf`, `Taur`, `Ccs`, `Cje`, and `Cjc`, and custom components with arbitrary equations compile into state-space or equation blocks when both connector and component definitions are provided.
+
+## Simulate a steam pressure wave
+
+Open <UIPath path="Example projects > Shock waves and phase change" /> and select <UIPath path="Liquid and steam wave velocities" />, where two reservoirs set initial states across a sealed diaphragm:
+
+1. Select <UIPath path="Wet steam shock tube" /> to check probe position and phase relaxation times.
+2. Click <UIPath path="Run flow" /> and inspect the pressure rise as the wave crosses the probe.
+3. Compare liquid and steam velocities at the probe, then lower the momentum relaxation time and rerun to see the two velocities converge faster.
+4. Compare liquid and steam temperatures, increasing thermal relaxation time to observe longer phase non-equilibrium.
+5. Compare total vapour mass change against net vapour production (positive for evaporation, negative for condensation).
+
+<Screenshot id="steam-response" />
+<Walkthrough id="steam-wave" />
+
+Compare with <UIPath path="Steam shock with phase conversion" /> (equal phase velocities) or <UIPath path="Wet steam compression wave" /> (equilibrium) using matching cell counts, probe locations, and initial states. To assemble a custom two-phase circuit under <UIPath path="Physical network simulation" />, connect two <UIPath path="Two-phase reservoir" /> blocks using `water-if97-full` saturation tables, absolute pressures, and two-phase specific enthalpies, setting positive conversion and thermal relaxation times before entering a positive momentum relaxation time.
+
+Liquid and vapour phases share a common pressure while keeping separate temperatures, clamped within 25 K of saturation for superheated liquid and supercooled steam. Once all droplets evaporate, dry steam accounts for the entire mass flux.
+
+For closed-loop circulation, open <UIPath path="Browse workflows > Two-phase transport" /> and zero the pump pressure rise to isolate wall-cooling effects on temperature, enthalpy, and vapour mass fraction.
+
+### Change the nozzle profile
+
+Open <UIPath path="Example projects > Shock waves and phase change > Wet steam nozzle" /> and select the nozzle block (reservoir 1 fixes the inlet state while reservoir 2 initializes downstream flow):
+
+1. Set nozzle length in metres and list axial `position,area` pairs in metres and square metres separated by semicolons (for example `0,0.0012;0.05,0.001;0.2,0.0015` for a 0.2 m converging-diverging nozzle with throat at 0.05 m).
+2. Set rectangular channel width (or `0` for circular cross-sections) and either a fixed Darcy friction factor or kinematic viscosity for smooth walls (zero both for inviscid walls).
+3. Under <UIPath path="Outlet condition" />, choose <UIPath path="Specified velocity" />, <UIPath path="Specified pressure" /> (for subsonic forward flow, ignored at supersonic exits), or <UIPath path="Extrapolate outlet state" />.
+4. Set fractional probe location, run the Flow, and compare against a constant-area duct (`0,0.0012;0.2,0.0012`) to isolate area effects.
+
+Supply the steam Prandtl number alongside droplet momentum relaxation time to couple droplet heating time, or set Prandtl number to zero for constant relaxation times. When comparing against experimental wall taps in a supersonic rectangular duct with smooth-wall viscosity, start the profile at the shock foot, enter the upstream boundary-layer run length, and compare **Estimated wall pressure (Pa)** with probe pressure (see [Wet steam shock](../developer/reference/benchmarks.mdx#wet-steam-shock)). Toggle **Account for sidewalls and shock position**, **Limit pressure recovery by the wall momentum deficit**, and **Wet-wall equilibrium at dryout** to compare wall-pressure models at the same probe while keeping the bulk flow solution fixed (see [wall pressure after dryout](../developer/reference/benchmarks.mdx#wall-pressure-after-dryout)).
+
+## Explore interactive numerical computation
+
+The Simulink and Xcos example workbenches pair imported models with time- and frequency-domain post-processing. Run a saved graph and expand its spectrum plot to compare input and filtered signals side by side, then open the linked IDE files and Flow to modify parameters or filters.
+
+<Screenshot id="fft-spectrum" />
+<Walkthrough id="compare-spectra" />

@@ -1,0 +1,407 @@
+# Scientific data
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>110</strong><span>Matched previews</span></div>
+  <div className="benchmark-stat"><strong>5</strong><span>Formats checked</span></div>
+  <div className="benchmark-stat"><strong>54.5%</strong><span>Public survey opened (42/77)</span></div>
+  <div className="benchmark-stat"><strong>35</strong><span>Survey files rejected</span></div>
+</div>
+
+All 110 reference previews across 5 formats matched independent reference readers (byte counts include companion files). See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
+
+<PlotlyChart
+  title="Scientific data: verified previews by format"
+  caption="110 previews matched independent reference readers across 5 formats."
+  height={320}
+  data={[{"type":"bar","name":"Matched previews","x":["NIfTI-1","FASTA","FITS","PDB","VTK grid"],"y":[29,28,25,25,3],"marker":{"color":"#087d72"}}]}
+  layout={{"xaxis":{"title":"Format","tickangle":0},"yaxis":{"title":"Matched previews"}}}
+/>
+
+## NIfTI volumes
+
+Compare dimensions, voxel spacing, spatial units, qform and sform codes, scaled voxel values and the middle slice along each axis. The data type describes storage before scaling. Chromium also opens the exported slices.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [anatomical.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/anatomical.nii) | NIfTI-1 | 68,002 | 33 × 41 × 25 · 33,825 voxels · `>i2` | NiBabel | Node.js · Chromium |
+| [reoriented_anat_moved.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/reoriented_anat_moved.nii) | NIfTI-1 | 48,400 | 21 × 26 × 22 · 12,012 voxels · `>f4` | NiBabel | Node.js · Chromium |
+| [standard.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/standard.nii.gz) | NIfTI-1 | 143 | 4 × 5 × 7 · 140 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [someones_anatomy.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/doc/source/downloads/someones_anatomy.nii.gz) | NIfTI-1 | 191,449 | 57 × 67 × 56 · 213,864 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [someones_epi.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/doc/source/downloads/someones_epi.nii.gz) | NIfTI-1 | 93,766 | 53 × 61 × 33 · 106,689 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [FA.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/FA.nii.gz) | NIfTI-1 | 561,676 | 84 × 92 × 56 · 432,768 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [FLAIR.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/FLAIR.nii.gz) | NIfTI-1 | 988,734 | 124 × 160 × 140 · 2,777,600 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [aal.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/aal.nii.gz) | NIfTI-1 | 138,521 | 181 × 217 × 181 · 7,109,137 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [avg152T1_RL_nifti.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/avg152T1_RL_nifti.nii.gz) | NIfTI-1 | 531,119 | 91 × 109 × 91 · 902,629 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [cope1.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/cope1.nii.gz) | NIfTI-1 | 198,860 | 64 × 64 × 36 · 147,456 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [fslmean.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/fslmean.nii.gz) | NIfTI-1 | 79,466 | 64 × 64 × 36 · 147,456 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [lesion.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/lesion.nii.gz) | NIfTI-1 | 9,087 | 124 × 160 × 140 · 2,777,600 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [aniso_vox.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/aniso_vox.nii.gz) | NIfTI-1 | 90,803 | 58 × 58 × 24 · 80,736 voxels · `int16` | NiBabel | Node.js · Chromium |
+| [ascm_out_test.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/ascm_out_test.nii.gz) | NIfTI-1 | 451,605 | 58 × 58 × 24 · 80,736 voxels · `float64` | NiBabel | Node.js · Chromium |
+| [test_piesno.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/test_piesno.nii.gz) | NIfTI-1 | 402,605 | 96 × 96 × 14 · 129,024 voxels · `float64` | NiBabel | Node.js · Chromium |
+| [AIL.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/AIL.nii.gz) | NIfTI-1 | 130,444 | 79 × 67 × 64 · 338,752 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [LAS_drawing_correct.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/tests/images/LAS_drawing_correct.nii.gz) | NIfTI-1 | 602 | 64 × 79 × 67 · 338,752 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [draw.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/draw.nii.gz) | NIfTI-1 | 1,209 | 79 × 67 × 64 · 338,752 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [fslt.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/fslt.nii.gz) | NIfTI-1 | 199,016 | 64 × 64 × 36 · 147,456 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [hippo.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/hippo.nii.gz) | NIfTI-1 | 4,000 | 91 × 109 × 91 · 902,629 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [hippolr.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/hippolr.nii.gz) | NIfTI-1 | 3,996 | 91 × 109 × 91 · 902,629 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [inia19-NeuroMaps.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/inia19-NeuroMaps.nii.gz) | NIfTI-1 | 175,940 | 168 × 206 × 128 · 4,429,824 voxels · `int16` | NiBabel | Node.js · Chromium |
+| [inia19-t1-brain.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/inia19-t1-brain.nii.gz) | NIfTI-1 | 678,436 | 168 × 206 × 128 · 4,429,824 voxels · `uint8` | NiBabel | Node.js · Chromium |
+| [mean_func.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/mean_func.nii.gz) | NIfTI-1 | 201,708 | 64 × 64 × 36 · 147,456 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [spmMotor.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/spmMotor.nii.gz) | NIfTI-1 | 407,394 | 79 × 95 × 79 · 592,895 voxels · `int16` | NiBabel | Node.js · Chromium |
+| [tstat1.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/tstat1.nii.gz) | NIfTI-1 | 198,355 | 64 × 64 × 36 · 147,456 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [image_10426.nii.gz](https://raw.githubusercontent.com/nilearn/nilearn/5fda1b5e3d90f3171f7f99715c1d669d8178708a/nilearn/datasets/data/image_10426.nii.gz) | NIfTI-1 | 186,649 | 53 × 63 × 46 · 153,594 voxels · `float32` | NiBabel | Node.js · Chromium |
+| [anatomical.nii.gz](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/nipy/testing/anatomical.nii.gz) | NIfTI-1 | 61,780 | 33 × 41 × 25 · 33,825 voxels · `>i2` | NiBabel | Node.js · Chromium |
+| [some_blobs.nii](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/nipy/labs/spatial_models/tests/some_blobs.nii) | NIfTI-1 | 79,840 | 27 × 32 × 23 · 19,872 voxels · `float32` | NiBabel | Node.js · Chromium |
+
+## Scalar fields
+
+Compare grid dimensions, component count, all samples and the three central planes. Chromium reopens the grid and slice exports.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [heart.vtk](https://raw.githubusercontent.com/enthought/mayavi/371354125354165a093899d4b770e11ea4da39d3/examples/mayavi/data/heart.vtk) | VTK grid | 74,412 | 32 × 32 × 12 · 1 per sample | VTK | Node.js · Chromium |
+| [matrix.vtk](https://raw.githubusercontent.com/pyvista/data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/matrix.vtk) | VTK grid | 288 | 10 × 5 × 1 · 1 per sample | VTK | Node.js · Chromium |
+| [smoke.vtk](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/scripts/docker/ManyLinuxTestHarness/common/data/smoke.vtk) | VTK grid | 210 | 3 × 3 × 1 · 1 per sample | VTK | Node.js · Chromium |
+
+## FITS images
+
+Apply the scale, offset and blank mask to the primary image. Check the dimensions, BITPIX, valid pixel count and each pixel in storage order. Volume, field and FITS digests use little-endian binary32 samples with common representations for missing values and zero.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [scale.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/scale.fits) | FITS | 8,640 | 20 × 21 · 420 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [m13.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/hdu/compressed/tests/data/m13.fits) | FITS | 184,320 | 300 × 300 · 90,000 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [allsky_rosat.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/allsky/allsky_rosat.fits) | FITS | 478,080 | 480 × 240 · 115,200 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [gc_msx_e.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_msx_e.fits) | FITS | 181,440 | 149 × 149 · 22,201 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [gc_2mass_h.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_h.fits) | FITS | 1,045,440 | 721 × 720 · 519,120 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [gc_2mass_j.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_j.fits) | FITS | 1,045,440 | 721 × 720 · 519,120 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [gc_2mass_k.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_k.fits) | FITS | 1,045,440 | 721 × 720 · 519,120 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [input_file.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/tutorials/FITS-Header/input_file.fits) | FITS | 218,880 | 100 × 100 · 10,000 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [aia_171_level1.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/aia_171_level1.fits) | FITS | 149,760 | 128 × 128 · 16,384 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [efz20040301.000010_s.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/EIT/efz20040301.000010_s.fits) | FITS | 141,120 | 128 × 128 · 16,384 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [efz20040301.010016_s.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/EIT/efz20040301.010016_s.fits) | FITS | 141,120 | 128 × 128 · 16,384 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [hsi_image_20101016_191218.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/hsi_image_20101016_191218.fits) | FITS | 95,040 | 64 × 64 · 4,096 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [resampled_hmi.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/resampled_hmi.fits) | FITS | 89,280 | 100 × 100 · 7,570 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [1904-66_AZP.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/modeling/tests/data/1904-66_AZP.fits) | FITS | 161,280 | 192 × 192 · 28,743 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [checksum.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/checksum.fits) | FITS | 20,160 | 30 × 40 · 1,200 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [checksum_false.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/checksum_false.fits) | FITS | 20,160 | 30 × 40 · 1,200 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [fixed-1890.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/fixed-1890.fits) | FITS | 31,680 | 100 × 100 · 10,000 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [header_newlines.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/wcs/tests/data/header_newlines.fits) | FITS | 37,440 | 1 × 1 · 1 valid · BITPIX -64 | Astropy | Node.js · Chromium |
+| [sip-wcs.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/nddata/tests/data/sip-wcs.fits) | FITS | 23,040 | 100 × 50 · 5,000 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [irac_ch1_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch1_flight.fits) | FITS | 31,680 | 81 × 81 · 6,561 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [irac_ch2_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch2_flight.fits) | FITS | 31,680 | 81 × 81 · 6,561 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [irac_ch3_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch3_flight.fits) | FITS | 31,680 | 81 × 81 · 6,561 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [irac_ch4_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch4_flight.fits) | FITS | 31,680 | 81 × 81 · 6,561 valid · BITPIX -32 | Astropy | Node.js · Chromium |
+| [20230706_000525_n4eua.fts](https://media.githubusercontent.com/media/sunpy/data/a10fdd852270aa6d8c990956bee34df532114836/sunpy/v1/20230706_000525_n4eua.fts) | FITS | 8,409,600 | 2048 × 2048 · 4,194,304 valid · BITPIX 16 | Astropy | Node.js · Chromium |
+| [BIR_20110607_062400_10.fit](https://media.githubusercontent.com/media/sunpy/data/a10fdd852270aa6d8c990956bee34df532114836/sunpy/v1/BIR_20110607_062400_10.fit) | FITS | 760,320 | 3600 × 200 · 720,000 valid · BITPIX 8 | Astropy | Node.js · Chromium |
+
+## Protein structures
+
+Compare atom serial numbers and positions in source order at 0.001 Å precision for single-model PDB files. Use blank and primary alternate locations.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [2BEG.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/2BEG.pdb) | PDB | 179,091 | 1,855 atoms | Biopython | Node.js · Chromium |
+| [2n0n_M1.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/2n0n_M1.pdb) | PDB | 32,157 | 183 atoms | Biopython | Node.js · Chromium |
+| [disordered.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/disordered.pdb) | PDB | 4,014 | 47 atoms | Biopython | Node.js · Chromium |
+| [1mvm.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/1mvm.pdb) | PDB | 449,550 | 4,649 atoms | Gemmi | Node.js · Chromium |
+| [1t7i.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/1t7i.pdb) | PDB | 343,845 | 1,759 atoms | Biopython | Node.js · Chromium |
+| [4lfq.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/4lfq.pdb) | PDB | 109,755 | 620 atoms | Biopython | Node.js · Chromium |
+| [ions.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/ions.pdb) | PDB | 190 | 2 atoms | Biopython | Node.js · Chromium |
+| [occupancy.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/occupancy.pdb) | PDB | 368 | 3 atoms | Biopython | Node.js · Chromium |
+| [Al2O3.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/Al2O3.pdb) | PDB | 12,701 | 140 atoms | Gemmi | Node.js · Chromium |
+| [aspirin.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/aspirin.pdb) | PDB | 1,628 | 21 atoms | Gemmi | Node.js · Chromium |
+| [caf2.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/caf2.pdb) | PDB | 2,250 | 22 atoms | Gemmi | Node.js · Chromium |
+| [cocaine.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/cocaine.pdb) | PDB | 5,256 | 43 atoms | Biopython | Node.js · Chromium |
+| [cu.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/cu.pdb) | PDB | 6,028 | 45 atoms | Gemmi | Node.js · Chromium |
+| [diamond.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/diamond.pdb) | PDB | 27,777 | 331 atoms | Gemmi | Node.js · Chromium |
+| [glucose.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/glucose.pdb) | PDB | 2,899 | 24 atoms | Biopython | Node.js · Chromium |
+| [graphite.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/graphite.pdb) | PDB | 15,900 | 200 atoms | Gemmi | Node.js · Chromium |
+| [lycopene.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/lycopene.pdb) | PDB | 6,955 | 40 atoms | Gemmi | Node.js · Chromium |
+| [nacl.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/nacl.pdb) | PDB | 6,383 | 60 atoms | Gemmi | Node.js · Chromium |
+| [nicotine.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/nicotine.pdb) | PDB | 4,743 | 26 atoms | Gemmi | Node.js · Chromium |
+| [ybco.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/ybco.pdb) | PDB | 6,564 | 69 atoms | Gemmi | Node.js · Chromium |
+| [2LYZ.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/2LYZ.pdb) | PDB | 135,189 | 1,102 atoms | Biopython | Node.js · Chromium |
+| [2j6g.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/2j6g.pdb) | PDB | 204,120 | 2,120 atoms | Biopython | Node.js · Chromium |
+| [3GQP.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/3GQP.pdb) | PDB | 446,634 | 4,793 atoms | Biopython | Node.js · Chromium |
+| [caffeine.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/caffeine.pdb) | PDB | 2,025 | 18 atoms | Gemmi | Node.js · Chromium |
+| [lys.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/lys.pdb) | PDB | 1,810 | 25 atoms | Biopython | Node.js · Chromium |
+
+## FASTA sequences
+
+Compare each identifier and uppercase sequence in file order. Record boundaries contribute to the checksum.
+
+| Source | Format | Bytes | Checked data | Reference | Verified in |
+| --- | --- | ---: | --- | --- | --- |
+| [bsubtilis.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/bsubtilis.fa) | FASTA | 1,679 | 1 record · 1,555 bases | Biopython | Node.js · Chromium |
+| [ecoli.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/ecoli.fa) | FASTA | 1,670 | 1 record · 1,542 bases | Biopython | Node.js · Chromium |
+| [hg38.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/hg38.fa) | FASTA | 230 | 1 record · 200 bases | Biopython | Node.js · Chromium |
+| [dna.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/dna.fa) | FASTA | 8,412 | 2 records · 8,200 bases | Biopython | Node.js · Chromium |
+| [ls_orchid.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Doc/examples/ls_orchid.fasta) | FASTA | 76,480 | 94 records · 67,518 bases | Biopython | Node.js · Chromium |
+| [opuntia.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Doc/examples/opuntia.fasta) | FASTA | 7,292 | 7 records · 6,278 bases | Biopython | Node.js · Chromium |
+| [balAcu1.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/balAcu1.fa) | FASTA | 34,001 | 3 records · 33,255 bases | Biopython | Node.js · Chromium |
+| [calJac4.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/calJac4.fa) | FASTA | 125 | 1 record · 100 bases | Biopython | Node.js · Chromium |
+| [drosophila.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/drosophila.fasta) | FASTA | 23,921 | 27 records · 20,817 bases | Biopython | Node.js · Chromium |
+| [egfr_nucl.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/egfr_nucl.fa) | FASTA | 29,173 | 6 records · 28,092 bases | Biopython | Node.js · Chromium |
+| [est.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/est.fa) | FASTA | 428 | 1 record · 407 bases | Biopython | Node.js · Chromium |
+| [fasta_34.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/fasta_34.fa) | FASTA | 106 | 2 records · 83 bases | Biopython | Node.js · Chromium |
+| [hg38.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/hg38.fa) | FASTA | 62,957 | 2 records · 61,674 bases | Biopython | Node.js · Chromium |
+| [mm39.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/mm39.fa) | FASTA | 228 | 1 record · 200 bases | Biopython | Node.js · Chromium |
+| [multi.fna](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/GFF/multi.fna) | FASTA | 84 | 3 records · 24 bases | Biopython | Node.js · Chromium |
+| [nucl1.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl1.fa) | FASTA | 1,244 | 3 records · 1,050 bases | Biopython | Node.js · Chromium |
+| [nucl2.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl2.fa) | FASTA | 8,157 | 3 records · 7,853 bases | Biopython | Node.js · Chromium |
+| [nucl3.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl3.fa) | FASTA | 25,662 | 10 records · 24,669 bases | Biopython | Node.js · Chromium |
+| [nucl4.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl4.fa) | FASTA | 25,662 | 10 records · 24,669 bases | Biopython | Node.js · Chromium |
+| [nucl5.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl5.fa) | FASTA | 1,244 | 3 records · 1,050 bases | Biopython | Node.js · Chromium |
+| [panTro5.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/panTro5.fa) | FASTA | 73,160 | 1 record · 71,700 bases | Biopython | Node.js · Chromium |
+| [panTro6.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/panTro6.fa) | FASTA | 2,066 | 1 record · 2,000 bases | Biopython | Node.js · Chromium |
+| [panTro6.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/panTro6.fa) | FASTA | 27,260 | 1 record · 26,700 bases | Biopython | Node.js · Chromium |
+| [rheMac10.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/rheMac10.fa) | FASTA | 228 | 1 record · 200 bases | Biopython | Node.js · Chromium |
+| [rn7.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/rn7.fa) | FASTA | 230 | 1 record · 200 bases | Biopython | Node.js · Chromium |
+| [rna.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/rna.fa) | FASTA | 1,049 | 4 records · 807 bases | Biopython | Node.js · Chromium |
+| [interleaved.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/interleaved.fa) | FASTA | 1,600 | 10 records · 1,000 bases | Biopython | Node.js · Chromium |
+| [name2.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/name2.fa) | FASTA | 482 | 4 records · 400 bases | Biopython | Node.js · Chromium |
+
+## Public file survey
+
+Each link opens the upstream file. Bytes include the selected companions. The last column gives the first twelve digits of the entry file’s SHA-256 checksum. A rejection describes the file and the resources supplied for this test.
+
+<details>
+<summary>Scalar fields · 0 opened · 10 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [a&#95;grid.vtk](https://raw.githubusercontent.com/pyvista/data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/a_grid.vtk) | VTK | 146,982 | Rejected | Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid. | `4e6e4f5c1972` |
+| [rgrid.vtk](https://raw.githubusercontent.com/brlcad/BRL-CAD/e7c61497dff41cf4edd77c38e6b038369791cb8e/regress/gcv/vtk/rgrid.vtk) | VTK | 311 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `638e141a7df9` |
+| [structuredpoints.vtk](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/src/doc/data_into_visit/data_examples/structuredpoints.vtk) | VTK | 649 | Rejected | Expected VTK POINT&#95;DATA | `4ae0c5e35bbe` |
+| [StructuredPoints.vtk](https://raw.githubusercontent.com/pyvista/data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/StructuredPoints.vtk) | VTK | 314,642 | Rejected | Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid. | `544f67d66dbb` |
+| [structuredpoints2d.vtk](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/src/doc/data_into_visit/data_examples/structuredpoints2d.vtk) | VTK | 480 | Rejected | Expected VTK POINT&#95;DATA | `e58425b488ce` |
+| [ugrid&#95;cells.vtk](https://raw.githubusercontent.com/brlcad/BRL-CAD/e7c61497dff41cf4edd77c38e6b038369791cb8e/regress/gcv/vtk/ugrid_cells.vtk) | VTK | 348 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `b9ad7e2d0cf4` |
+| [uGridEx.vtk](https://raw.githubusercontent.com/enthought/mayavi/371354125354165a093899d4b770e11ea4da39d3/mayavi/tests/data/uGridEx.vtk) | VTK | 1,012 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `b77a0d17a463` |
+| [unstructuredgrid.vtk](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/src/doc/data_into_visit/data_examples/unstructuredgrid.vtk) | VTK | 747 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `03f938db4b3f` |
+| [Wedge&#95;Volume&#95;Automated.vtk](https://raw.githubusercontent.com/FreeCAD/FreeCAD/6ea69109e84b7e045bf05196c03591639c3c6d84/src/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Automated.vtk) | VTK | 82,645 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `238b4f84cac1` |
+| [Wedge&#95;Volume&#95;Oriented&#95;Bumped&#95;Automated.vtk](https://raw.githubusercontent.com/FreeCAD/FreeCAD/6ea69109e84b7e045bf05196c03591639c3c6d84/src/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Oriented_Bumped_Automated.vtk) | VTK | 38,298 | Rejected | Expected VTK STRUCTURED&#95;POINTS | `0caaa98c4297` |
+
+</details>
+
+<details>
+<summary>FITS · 1 opened · 12 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [fits&#95;test.fit](https://raw.githubusercontent.com/opencv/opencv_extra/10e19c33c276d7a5f551120ff3e27e158eb22bea/testdata/cv/gdal/fits_test.fit) | FIT | 5,760 | Rejected | Only 2D primary FITS images with BITPIX 8, 16, 32, -32 or -64 are supported | `dbf153b258d9` |
+| [Garmin.fit](https://raw.githubusercontent.com/exiftool/exiftool/1d9781837a899e285f3ee4a44929e0bfda5d1abf/t/images/Garmin.fit) | FIT | 2,983 | Rejected | Expected a primary FITS header | `9679bedffe41` |
+| [RRLyrae.fit](https://raw.githubusercontent.com/astroML/astroML-data/869ca28294159d4c6302c1e63b9402bd54abf29f/datasets/RRLyrae.fit) | FIT | 80,640 | Rejected | Invalid FITS keyword NAXIS1 | `081d3b34e9e3` |
+| [compressed&#95;float&#95;bzero.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/compressed_float_bzero.fits) | FITS | 8,640 | Rejected | Invalid FITS keyword NAXIS1 | `3c43b44b3f1a` |
+| [eve&#95;l1&#95;esp&#95;2011046&#95;00&#95;truncated.fits](https://raw.githubusercontent.com/sunpy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/eve_l1_esp_2011046_00_truncated.fits) | FITS | 89,280 | Rejected | Invalid FITS keyword NAXIS1 | `015a335a26d8` |
+| [FITS.fits](https://raw.githubusercontent.com/exiftool/exiftool/1d9781837a899e285f3ee4a44929e0bfda5d1abf/t/images/FITS.fits) | FITS | 3,040 | Rejected | Invalid FITS keyword NAXIS1 | `39658fd440ae` |
+| [gbm.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/gbm.fits) | FITS | 31,680 | Rejected | Invalid FITS keyword NAXIS1 | `bcb92e76350d` |
+| [gray.fits](https://raw.githubusercontent.com/FFmpeg/FFmpeg/cc9c63d69236b5ebc9630d3970ecaa52afc22218/tests/ref/lavf/gray.fits) | FITS | 150 | Rejected | Expected a primary FITS header | `b1408fd02e95` |
+| [m13&#95;gzip.fits](https://raw.githubusercontent.com/python-pillow/Pillow/417f06ad2cbc2cdfa3abd9ef13f858de70ad3c6d/Tests/images/m13_gzip.fits) | FITS | 123,840 | Rejected | Invalid FITS keyword NAXIS1 | `5ecfcdac4ba0` |
+| [m13&#95;plio.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/hdu/compressed/tests/data/m13_plio.fits) | FITS | 178,560 | Rejected | Invalid FITS keyword NAXIS1 | `9aa01f3237b1` |
+| [multi.fits](https://raw.githubusercontent.com/scikit-image/scikit-image/833ea50ce7025822d12df9194296b6e1a7ba442a/src/_skimage2/data/multi.fits) | FITS | 270,720 | Rejected | Invalid FITS keyword NAXIS1 | `5c71a8343676` |
+| [wright&#95;eastmann&#95;2014&#95;tau&#95;ceti.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/coordinates/wright_eastmann_2014_tau_ceti.fits) | FITS | 138,240 | Rejected | Invalid FITS keyword NAXIS1 | `b57eaec67893` |
+| [minimum&#95;radius&#95;test.fits](https://raw.githubusercontent.com/astropy/photutils/566889671412bc848c375943c707d7d8683f25bf/photutils/isophote/tests/data/minimum_radius_test.fits) | FITS | 43,200 | Opened | 100 × 100, 10000 valid | `1162f72c922a` |
+
+</details>
+
+<details>
+<summary>Structures · 5 opened · 5 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [1A8O.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/1A8O.pdb) | PDB | 83,024 | Rejected | Invalid or duplicate PDB atom serial | `2928bb4a4680` |
+| [buckyball.pdb](https://raw.githubusercontent.com/schteppe/three.js/cc06a100eb2b99aaf390186b2ecf57c4f14cbd8e/examples/models/molecules/buckyball.pdb) | PDB | 8,068 | Rejected | Invalid or unsupported PDB structure | `07f589d83ffd` |
+| [cholesterol.pdb](https://raw.githubusercontent.com/schteppe/three.js/cc06a100eb2b99aaf390186b2ecf57c4f14cbd8e/examples/models/molecules/cholesterol.pdb) | PDB | 17,855 | Rejected | Invalid or unsupported PDB structure | `99299d885419` |
+| [ethanol.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/ethanol.pdb) | PDB | 1,376 | Rejected | Invalid PDB connectivity | `9e8fe6787d99` |
+| [header.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/header.pdb) | PDB | 405 | Rejected | Invalid or unsupported PDB structure | `9dc9e88f81c8` |
+| [1aki.pdb](https://raw.githubusercontent.com/biotite-dev/biotite/f5a9d18ab0c7ac077f94760e1e31e6812ffb59ed/tests/structure/data/pdb/1aki.pdb) | PDB | 116,397 | Opened | 1079 atoms | `c75d7a689617` |
+| [4p5j.pdb](https://raw.githubusercontent.com/biotite-dev/biotite/f5a9d18ab0c7ac077f94760e1e31e6812ffb59ed/tests/structure/data/pdb/4p5j.pdb) | PDB | 222,021 | Opened | 2011 atoms | `609b9c352bb7` |
+| [caffeine.pdb](https://raw.githubusercontent.com/brlcad/BRL-CAD/e7c61497dff41cf4edd77c38e6b038369791cb8e/doc/asciidoc/articles/gallery/inputs/caffeine.pdb) | PDB | 2,106 | Opened | 24 atoms | `130e137749e7` |
+| [PL-PRO&#95;C&#95;terminal.pdb](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/Dash_Bio/Molecular/structures_4_3_2020/PL-PRO_C_terminal.pdb) | PDB | 227,234 | Opened | 2787 atoms | `bec8eeb56e48` |
+| [test-in.pdb](https://raw.githubusercontent.com/bioconda/bioconda-recipes/3ce5832595f549808991a8508c4ea3a5ea2f5520/recipes/pulchra/test/test-in.pdb) | PDB | 29,212 | Opened | 436 atoms | `5dce13758b66` |
+
+</details>
+
+<details>
+<summary>Sequences · 20 opened · 0 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [cow.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/cow.fa) | FA | 15,396 | Opened | 37 records, 12480 length | `dcd98d9da1b4` |
+| [ENST00000227471.fa](https://raw.githubusercontent.com/samtools/bcftools/2018f66650663e861f722b99f04e481b4176b199/test/csq/ENST00000227471/ENST00000227471.fa) | FA | 14,175 | Opened | 1 records, 13918 length | `f04e8b8b4765` |
+| [ENST00000375992.fa](https://raw.githubusercontent.com/samtools/bcftools/2018f66650663e861f722b99f04e481b4176b199/test/csq/ENST00000375992/ENST00000375992.fa) | FA | 6,760 | Opened | 1 records, 6626 length | `4eea13a53aed` |
+| [filter&#95;casava.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/filter_casava.fa) | FA | 596 | Opened | 4 records, 400 length | `666afda89bbf` |
+| [interleaved&#95;casava.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/interleaved_casava.fa) | FA | 1,490 | Opened | 10 records, 1000 length | `0ed9abb2f124` |
+| [pig.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/pig.fa) | FA | 15,858 | Opened | 37 records, 12946 length | `cb20edace5a2` |
+| [sample.ref.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/samples/sample.ref.fa) | FA | 106 | Opened | 2 records, 80 length | `fb97e70792a9` |
+| [simple.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Mauve/simple.fa) | FA | 28,194 | Opened | 2 records, 27790 length | `096523423cfe` |
+| [test.fa](https://raw.githubusercontent.com/bioconda/bioconda-recipes/3ce5832595f549808991a8508c4ea3a5ea2f5520/recipes/blast/test.fa) | FA | 760 | Opened | 1 records, 720 length | `51667de4893b` |
+| [testdatabase.fa](https://raw.githubusercontent.com/bioconda/bioconda-recipes/3ce5832595f549808991a8508c4ea3a5ea2f5520/recipes/blast/testdatabase.fa) | FA | 2,124 | Opened | 3 records, 2080 length | `fc606e72e897` |
+| [alignment&#95;viewer&#95;p53.fasta](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/Dash_Bio/Genetic/alignment_viewer_p53.fasta) | FASTA | 15,777 | Opened | 34 records, 12606 length | `99d9e50ea37a` |
+| [CAG33136.1.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/CAG33136.1.fasta) | FASTA | 247 | Opened | 1 records, 230 length | `d038859cb0ee` |
+| [clepaps.fasta](https://raw.githubusercontent.com/biotite-dev/biotite/f5a9d18ab0c7ac077f94760e1e31e6812ffb59ed/tests/structure/data/alphabet/clepaps.fasta) | FASTA | 103 | Opened | 1 records, 94 length | `a7b31f3d8a44` |
+| [COVID&#95;sequence.fasta](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/Dash_Bio/Genetic/COVID_sequence.fasta) | FASTA | 30,429 | Opened | 1 records, 29903 length | `0891c00cc2d5` |
+| [E3MFGYR02&#95;random&#95;10&#95;reads.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Roche/E3MFGYR02_random_10_reads.fasta) | FASTA | 3,222 | Opened | 10 records, 2417 length | `02b9f03ab6df` |
+| [m&#95;cold.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Doc/examples/m_cold.fasta) | FASTA | 1,263 | Opened | 1 records, 1111 length | `e60eabea1300` |
+| [psea.fasta](https://raw.githubusercontent.com/biotite-dev/biotite/f5a9d18ab0c7ac077f94760e1e31e6812ffb59ed/tests/structure/data/psea.fasta) | FASTA | 3,156 | Opened | 15 records, 3022 length | `0b72ceefb40f` |
+| [q.fasta](https://raw.githubusercontent.com/bioconda/bioconda-recipes/3ce5832595f549808991a8508c4ea3a5ea2f5520/recipes/rappas/test/q.fasta) | FASTA | 175,318 | Opened | 535 records, 160500 length | `73b124cb4caf` |
+| [sequence&#95;viewer&#95;P01308.fasta](https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/Dash_Bio/Genetic/sequence_viewer_P01308.fasta) | FASTA | 182 | Opened | 1 records, 110 length | `ec55929cdb69` |
+| [small.fasta](https://raw.githubusercontent.com/bioconda/bioconda-recipes/3ce5832595f549808991a8508c4ea3a5ea2f5520/recipes/pasta/share/pasta/data/small.fasta) | FASTA | 53,886 | Opened | 32 records, 52800 length | `586204d1a6d4` |
+
+</details>
+
+<details>
+<summary>NIfTI · 16 opened · 8 rejected</summary>
+
+| Source | Type | Bytes | Outcome | Reading or first diagnostic | SHA-256 |
+| --- | --- | ---: | --- | --- | --- |
+| [Conte69.MyelinAndCorrThickness.32k&#95;fs&#95;LR.dtseries.nii](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/Conte69.MyelinAndCorrThickness.32k_fs_LR.dtseries.nii) | NII | 837,864 | Rejected | Only 2D, 3D or 4D scalar NIfTI volumes are supported | `03075626dfe7` |
+| [fs&#95;LR.32k.LR.curvature.dscalar.nii](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/fs_LR.32k.LR.curvature.dscalar.nii) | NII | 581,728 | Rejected | Only 2D, 3D or 4D scalar NIfTI volumes are supported | `bd82eb5d8bab` |
+| [resampled&#95;anat&#95;moved.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/resampled_anat_moved.nii) | NII | 4,636 | Rejected | Non-finite voxel value | `1840a0022a31` |
+| [row&#95;major.dconn.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/row_major.dconn.nii) | NII | 1,888 | Rejected | Only 2D, 3D or 4D scalar NIfTI volumes are supported | `4447cf7162bb` |
+| [sub-01&#95;ses-01&#95;T1w.nii](https://raw.githubusercontent.com/bids-standard/bids-examples/5e00d47b6f1db106dda1b776d5243eb41b4cb95b/synthetic/sub-01/ses-01/anat/sub-01_ses-01_T1w.nii) | NII | 352 | Rejected | Unsupported scalar datatype or truncated NIfTI data | `427df3bc1ba4` |
+| [sub-03&#95;ses-02&#95;task-nback&#95;run-02&#95;bold.nii](https://raw.githubusercontent.com/bids-standard/bids-examples/5e00d47b6f1db106dda1b776d5243eb41b4cb95b/synthetic/sub-03/ses-02/func/sub-03_ses-02_task-nback_run-02_bold.nii) | NII | 352 | Rejected | Unsupported scalar datatype or truncated NIfTI data | `30f4bcec68f7` |
+| [sub-001&#95;chunk-2&#95;T1w.nii.gz](https://raw.githubusercontent.com/bids-standard/bids-examples/5e00d47b6f1db106dda1b776d5243eb41b4cb95b/mri_chunk/sub-001/anat/sub-001_chunk-2_T1w.nii.gz) | NII.GZ | 147 | Rejected | Unsupported scalar datatype or truncated NIfTI data | `090491dc0bda` |
+| [sub-01&#95;ses-01&#95;T1w.nii.gz](https://raw.githubusercontent.com/bids-standard/bids-examples/5e00d47b6f1db106dda1b776d5243eb41b4cb95b/ieeg_visual/sub-01/ses-01/anat/sub-01_ses-01_T1w.nii.gz) | NII.GZ | 27,791 | Rejected | Non-finite voxel value | `9a92875bc6af` |
+| [cats.nii](https://raw.githubusercontent.com/spm/spm/bb4d80d45baccebe74631816c7612512142641c2/toolbox/DEM/cats.nii) | NII | 524,640 | Opened | 256 × 256 × 1 | `499c533f9417` |
+| [functional.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/functional.nii) | NII | 43,192 | Opened | 17 × 21 × 3 × 20 | `0591d9f8c21f` |
+| [Nefertiti&#95;R.nii](https://raw.githubusercontent.com/spm/spm/bb4d80d45baccebe74631816c7612512142641c2/toolbox/DEM/Nefertiti_R.nii) | NII | 307,984 | Opened | 221 × 174 × 1 | `f6f7ff7c6282` |
+| [seed.nii](https://raw.githubusercontent.com/spm/spm/bb4d80d45baccebe74631816c7612512142641c2/toolbox/DEM/seed.nii) | NII | 524,640 | Opened | 256 × 256 × 1 | `b78f19289947` |
+| [small&#95;64D.nii](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/small_64D.nii) | NII | 130,352 | Opened | 10 × 10 × 10 × 65 | `75d43294b968` |
+| [squircle.nii](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Data/data/images/squircle.nii) | NII | 16,736 | Opened | 16 × 16 × 16 | `bd147c676450` |
+| [example&#95;nifti2.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example_nifti2.nii.gz) | NII.GZ | 21,160 | Opened | 32 × 20 × 12 × 2 | `a53e59e70eb0` |
+| [example4d.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d.nii.gz) | NII.GZ | 346,451 | Opened | 128 × 96 × 24 × 2 | `42097dfbab9d` |
+| [func&#95;discrete.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/func_discrete.nii.gz) | NII.GZ | 6,981 | Opened | 2 × 3 × 4 × 82 | `86b641ad82c8` |
+| [functional.nii.gz](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/nipy/testing/functional.nii.gz) | NII.GZ | 41,659 | Opened | 17 × 21 × 3 × 20 | `e24870ec36fc` |
+| [minimal.nii.gz](https://raw.githubusercontent.com/pyvista/data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/minimal.nii.gz) | NII.GZ | 455 | Opened | 64 × 64 × 10 | `0715b03dd711` |
+| [mni&#95;basal&#95;ganglia.nii.gz](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/examples/data/mni_basal_ganglia.nii.gz) | NII.GZ | 50,916 | Opened | 197 × 233 × 189 | `25b3e9146484` |
+| [mni152&#95;pveseg.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/mni152_pveseg.nii.gz) | NII.GZ | 454,960 | Opened | 207 × 256 × 215 | `3e3f66e093e1` |
+| [S0&#95;10slices.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/S0_10slices.nii.gz) | NII.GZ | 193,028 | Opened | 128 × 128 × 10 | `b77985d533c8` |
+| [small&#95;25.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/small_25.nii.gz) | NII.GZ | 3,705 | Opened | 10 × 8 × 2 × 26 | `980b2029a0e3` |
+| [torsoLabel.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/torsoLabel.nii.gz) | NII.GZ | 43,556 | Opened | 384 × 320 × 89 | `63d6f34036e1` |
+
+</details>
+
+## Sources
+
+Each link points to a fixed revision. The inventory includes attachments and inputs that test error handling.
+
+<details>
+<summary>Files and revisions (110)</summary>
+
+| File | Repository | Revision | SHA-256 prefix |
+| --- | --- | --- | --- |
+| [anatomical.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/anatomical.nii) | nipy/nibabel | `853a7ff435ff` | `1c089f37b6597a38` |
+| [reoriented_anat_moved.nii](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/reoriented_anat_moved.nii) | nipy/nibabel | `853a7ff435ff` | `fd54cf0ce7b52935` |
+| [standard.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/standard.nii.gz) | nipy/nibabel | `853a7ff435ff` | `f9556106668e78b5` |
+| [someones_anatomy.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/doc/source/downloads/someones_anatomy.nii.gz) | nipy/nibabel | `853a7ff435ff` | `90ac41bfa42c3368` |
+| [someones_epi.nii.gz](https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/doc/source/downloads/someones_epi.nii.gz) | nipy/nibabel | `853a7ff435ff` | `612d459e8965dd29` |
+| [FA.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/FA.nii.gz) | niivue/niivue | `63f1dbc2a899` | `c9d2223995322c77` |
+| [FLAIR.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/FLAIR.nii.gz) | niivue/niivue | `63f1dbc2a899` | `a50cf2bbc2287564` |
+| [aal.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/aal.nii.gz) | niivue/niivue | `63f1dbc2a899` | `af9fcba494209550` |
+| [avg152T1_RL_nifti.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/avg152T1_RL_nifti.nii.gz) | niivue/niivue | `63f1dbc2a899` | `8a731128dac4de46` |
+| [cope1.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/cope1.nii.gz) | niivue/niivue | `63f1dbc2a899` | `d44ef976e9ec4e68` |
+| [fslmean.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/fslmean.nii.gz) | niivue/niivue | `63f1dbc2a899` | `6232dfdaf4dfa89a` |
+| [lesion.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/lesion.nii.gz) | niivue/niivue | `63f1dbc2a899` | `a90ec084d47d403c` |
+| [scale.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/scale.fits) | astropy/astropy | `859c5de8489f` | `d15ed0e1587df5bf` |
+| [m13.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/hdu/compressed/tests/data/m13.fits) | astropy/astropy | `859c5de8489f` | `eb3e208edbe302ca` |
+| [allsky_rosat.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/allsky/allsky_rosat.fits) | astropy/astropy-data | `268364ef8954` | `22b77adc0bcb3c34` |
+| [gc_msx_e.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_msx_e.fits) | astropy/astropy-data | `268364ef8954` | `3687fb3763911825` |
+| [gc_2mass_h.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_h.fits) | astropy/astropy-data | `268364ef8954` | `73ce70037ca12f9b` |
+| [gc_2mass_j.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_j.fits) | astropy/astropy-data | `268364ef8954` | `ff0c98cdfa450caa` |
+| [gc_2mass_k.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/galactic_center/gc_2mass_k.fits) | astropy/astropy-data | `268364ef8954` | `763ef344df3ac8fa` |
+| [input_file.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/tutorials/FITS-Header/input_file.fits) | astropy/astropy-data | `268364ef8954` | `bdf668787738242f` |
+| [2BEG.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/2BEG.pdb) | biopython/biopython | `b038c32321c0` | `d9eabd867c51f702` |
+| [2n0n_M1.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/2n0n_M1.pdb) | biopython/biopython | `b038c32321c0` | `e02187d928c59b9e` |
+| [disordered.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/disordered.pdb) | biopython/biopython | `b038c32321c0` | `9c9f7a7c5b4d26c6` |
+| [bsubtilis.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/bsubtilis.fa) | biopython/biopython | `b038c32321c0` | `fec92db127d19daf` |
+| [ecoli.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/ecoli.fa) | biopython/biopython | `b038c32321c0` | `06ffdb448ab0bcad` |
+| [hg38.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/hg38.fa) | biopython/biopython | `b038c32321c0` | `9b76408b85ea4713` |
+| [dna.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/dna.fa) | biopython/biopython | `b038c32321c0` | `347948e3db4b19f0` |
+| [ls_orchid.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Doc/examples/ls_orchid.fasta) | biopython/biopython | `b038c32321c0` | `ea19b38ca97622a6` |
+| [opuntia.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Doc/examples/opuntia.fasta) | biopython/biopython | `b038c32321c0` | `97f8abf943e3bb6e` |
+| [heart.vtk](https://raw.githubusercontent.com/enthought/mayavi/371354125354165a093899d4b770e11ea4da39d3/examples/mayavi/data/heart.vtk) | enthought/mayavi | `371354125354` | `b2a00dcd47bcd3bf` |
+| [matrix.vtk](https://raw.githubusercontent.com/pyvista/data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/matrix.vtk) | pyvista/data | `5a3de12d34c2` | `d773e130280ba067` |
+| [smoke.vtk](https://raw.githubusercontent.com/visit-dav/visit/6d7c26eef798bb7c77932b83b1a340a210898ede/scripts/docker/ManyLinuxTestHarness/common/data/smoke.vtk) | visit-dav/visit | `6d7c26eef798` | `bb43e82abe1dccce` |
+| [aia_171_level1.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/aia_171_level1.fits) | SunPy/sunpy | `f652a3a9c117` | `71d7f9f56908bd22` |
+| [efz20040301.000010_s.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/EIT/efz20040301.000010_s.fits) | SunPy/sunpy | `f652a3a9c117` | `b1e0f0f93ffaa43e` |
+| [efz20040301.010016_s.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/EIT/efz20040301.010016_s.fits) | SunPy/sunpy | `f652a3a9c117` | `2b1f1f45cf3bcc9f` |
+| [hsi_image_20101016_191218.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/hsi_image_20101016_191218.fits) | SunPy/sunpy | `f652a3a9c117` | `a42fd28e44ff055e` |
+| [resampled_hmi.fits](https://raw.githubusercontent.com/SunPy/sunpy/f652a3a9c1178e9767c3c4f540d58bb269fc4cb4/sunpy/data/test/resampled_hmi.fits) | SunPy/sunpy | `f652a3a9c117` | `742c302bc13472df` |
+| [1904-66_AZP.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/modeling/tests/data/1904-66_AZP.fits) | astropy/astropy | `859c5de8489f` | `51d95450d35cb6c8` |
+| [checksum.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/checksum.fits) | astropy/astropy | `859c5de8489f` | `80a6eddb9b9a0b62` |
+| [checksum_false.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/checksum_false.fits) | astropy/astropy | `859c5de8489f` | `dd05a0919709f923` |
+| [fixed-1890.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/io/fits/tests/data/fixed-1890.fits) | astropy/astropy | `859c5de8489f` | `6964192bbd4cc154` |
+| [header_newlines.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/wcs/tests/data/header_newlines.fits) | astropy/astropy | `859c5de8489f` | `13507c58b2ced9c8` |
+| [sip-wcs.fits](https://raw.githubusercontent.com/astropy/astropy/859c5de8489f6e115d2672aff21be24dacd377b3/astropy/nddata/tests/data/sip-wcs.fits) | astropy/astropy | `859c5de8489f` | `9e1e83ee784c446e` |
+| [irac_ch1_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch1_flight.fits) | astropy/astropy-data | `268364ef8954` | `883afac151a1b438` |
+| [irac_ch2_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch2_flight.fits) | astropy/astropy-data | `268364ef8954` | `8e41f387147b9689` |
+| [irac_ch3_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch3_flight.fits) | astropy/astropy-data | `268364ef8954` | `87374702abbc3f97` |
+| [irac_ch4_flight.fits](https://raw.githubusercontent.com/astropy/astropy-data/268364ef8954367a4d3defadd6bf5fc8b1445542/photometry/irac_ch4_flight.fits) | astropy/astropy-data | `268364ef8954` | `bd264da90ef9fc76` |
+| [20230706_000525_n4eua.fts](https://media.githubusercontent.com/media/sunpy/data/a10fdd852270aa6d8c990956bee34df532114836/sunpy/v1/20230706_000525_n4eua.fts) | sunpy/data | `a10fdd852270` | `601ffb2a2deb03a8` |
+| [BIR_20110607_062400_10.fit](https://media.githubusercontent.com/media/sunpy/data/a10fdd852270aa6d8c990956bee34df532114836/sunpy/v1/BIR_20110607_062400_10.fit) | sunpy/data | `a10fdd852270` | `bebc63960ac50131` |
+| [1mvm.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/1mvm.pdb) | CGAL/cgal | `02cfbbd49e01` | `7f4a7662faf8bd47` |
+| [1t7i.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/1t7i.pdb) | CGAL/cgal | `02cfbbd49e01` | `c271aa0cc9b9d6ce` |
+| [4lfq.pdb](https://raw.githubusercontent.com/CGAL/cgal/02cfbbd49e01b7433fa6e666196a9f2df699d56e/Skin_surface_3/examples/Skin_surface_3/data/4lfq.pdb) | CGAL/cgal | `02cfbbd49e01` | `77a12f7d6c71f13e` |
+| [ions.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/ions.pdb) | biopython/biopython | `b038c32321c0` | `fb2fd494d116ecd3` |
+| [occupancy.pdb](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/PDB/occupancy.pdb) | biopython/biopython | `b038c32321c0` | `f7f366ce94cfdfee` |
+| [Al2O3.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/Al2O3.pdb) | mrdoob/three.js | `3927a1ffcee1` | `8e89ea9d163f0b1d` |
+| [aspirin.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/aspirin.pdb) | mrdoob/three.js | `3927a1ffcee1` | `2b720bcb8e155ad9` |
+| [caf2.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/caf2.pdb) | mrdoob/three.js | `3927a1ffcee1` | `fec5c7f0df920ca1` |
+| [cocaine.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/cocaine.pdb) | mrdoob/three.js | `3927a1ffcee1` | `11e18b4d3aa92fa8` |
+| [cu.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/cu.pdb) | mrdoob/three.js | `3927a1ffcee1` | `e9ecaf549bed768d` |
+| [diamond.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/diamond.pdb) | mrdoob/three.js | `3927a1ffcee1` | `fe5e420ddf7b8d25` |
+| [glucose.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/glucose.pdb) | mrdoob/three.js | `3927a1ffcee1` | `e6893392290be896` |
+| [graphite.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/graphite.pdb) | mrdoob/three.js | `3927a1ffcee1` | `23ca49f73cb6163e` |
+| [lycopene.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/lycopene.pdb) | mrdoob/three.js | `3927a1ffcee1` | `a47e53ed0db3daef` |
+| [nacl.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/nacl.pdb) | mrdoob/three.js | `3927a1ffcee1` | `e71dd826410f2181` |
+| [nicotine.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/nicotine.pdb) | mrdoob/three.js | `3927a1ffcee1` | `8147b117aa9695cc` |
+| [ybco.pdb](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/models/pdb/ybco.pdb) | mrdoob/three.js | `3927a1ffcee1` | `95678be779e8b6cf` |
+| [2LYZ.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/2LYZ.pdb) | pyvista/vtk-data | `5a3de12d34c2` | `aa97b5e2f0660834` |
+| [2j6g.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/2j6g.pdb) | pyvista/vtk-data | `5a3de12d34c2` | `7c48c4ca406d27d3` |
+| [3GQP.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/3GQP.pdb) | pyvista/vtk-data | `5a3de12d34c2` | `4bf8c6f493546cea` |
+| [caffeine.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/caffeine.pdb) | pyvista/vtk-data | `5a3de12d34c2` | `b1e6124e492ac525` |
+| [lys.pdb](https://raw.githubusercontent.com/pyvista/vtk-data/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3/Data/lys.pdb) | pyvista/vtk-data | `5a3de12d34c2` | `ee2f7dfb8d6fb37d` |
+| [balAcu1.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/balAcu1.fa) | biopython/biopython | `b038c32321c0` | `1dda02a865a1c788` |
+| [calJac4.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/calJac4.fa) | biopython/biopython | `b038c32321c0` | `af0fc2761b9e5d76` |
+| [drosophila.fasta](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/drosophila.fasta) | biopython/biopython | `b038c32321c0` | `7ca851970adf3cb3` |
+| [egfr_nucl.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/egfr_nucl.fa) | biopython/biopython | `b038c32321c0` | `40de3eefa413a9ac` |
+| [est.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/est.fa) | biopython/biopython | `b038c32321c0` | `7cde84457dbd7f8a` |
+| [fasta_34.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/fasta_34.fa) | biopython/biopython | `b038c32321c0` | `f21c71202fa4e16f` |
+| [hg38.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/hg38.fa) | biopython/biopython | `b038c32321c0` | `3c58ce1b423d23f0` |
+| [mm39.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/mm39.fa) | biopython/biopython | `b038c32321c0` | `3a857e8bf9fdea77` |
+| [multi.fna](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/GFF/multi.fna) | biopython/biopython | `b038c32321c0` | `13b5dc4ad3b22f7d` |
+| [nucl1.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl1.fa) | biopython/biopython | `b038c32321c0` | `0f0cf0c1df05d244` |
+| [nucl2.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl2.fa) | biopython/biopython | `b038c32321c0` | `3dab0a327fc95e64` |
+| [nucl3.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl3.fa) | biopython/biopython | `b038c32321c0` | `85f30cfb4b05f110` |
+| [nucl4.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl4.fa) | biopython/biopython | `b038c32321c0` | `5c00b092455b74f3` |
+| [nucl5.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/codonalign/nucl5.fa) | biopython/biopython | `b038c32321c0` | `d84e34efc569d5b2` |
+| [panTro5.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/panTro5.fa) | biopython/biopython | `b038c32321c0` | `0b7df5816408268b` |
+| [panTro6.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/panTro6.fa) | biopython/biopython | `b038c32321c0` | `604142e535987b10` |
+| [panTro6.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/panTro6.fa) | biopython/biopython | `b038c32321c0` | `1f59d8142819d6c0` |
+| [rheMac10.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/rheMac10.fa) | biopython/biopython | `b038c32321c0` | `ae75370571a80c83` |
+| [rn7.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Align/rn7.fa) | biopython/biopython | `b038c32321c0` | `fd48868e6372a517` |
+| [rna.fa](https://raw.githubusercontent.com/biopython/biopython/b038c32321c045aeefaada169a257ecc4b8a55de/Tests/Blat/rna.fa) | biopython/biopython | `b038c32321c0` | `4300acfa2385be55` |
+| [interleaved.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/interleaved.fa) | samtools/htslib | `0ce6f9fce842` | `2f0e0a88bd0661a7` |
+| [name2.fa](https://raw.githubusercontent.com/samtools/htslib/0ce6f9fce842e6108b759b88b48efdf25ca43af4/test/fastq/name2.fa) | samtools/htslib | `0ce6f9fce842` | `dafb7ea3faff90bc` |
+| [aniso_vox.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/aniso_vox.nii.gz) | dipy/dipy | `e602708dabfa` | `8440b6366d3dbd58` |
+| [ascm_out_test.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/ascm_out_test.nii.gz) | dipy/dipy | `e602708dabfa` | `ac2de81b10e52e5d` |
+| [test_piesno.nii.gz](https://raw.githubusercontent.com/dipy/dipy/e602708dabfa30ba154ec176d862b6f1b50f3055/dipy/data/files/test_piesno.nii.gz) | dipy/dipy | `e602708dabfa` | `af525e88611350f4` |
+| [AIL.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/AIL.nii.gz) | niivue/niivue | `63f1dbc2a899` | `46c44e26c21bee75` |
+| [LAS_drawing_correct.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/tests/images/LAS_drawing_correct.nii.gz) | niivue/niivue | `63f1dbc2a899` | `269ef80e0c003be7` |
+| [draw.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/draw.nii.gz) | niivue/niivue | `63f1dbc2a899` | `a91c11fe7cdf7cd6` |
+| [fslt.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/fslt.nii.gz) | niivue/niivue | `63f1dbc2a899` | `e88aeedbcf32ed38` |
+| [hippo.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/hippo.nii.gz) | niivue/niivue | `63f1dbc2a899` | `1e39c9b6ea708947` |
+| [hippolr.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/hippolr.nii.gz) | niivue/niivue | `63f1dbc2a899` | `a01807707b07d36b` |
+| [inia19-NeuroMaps.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/inia19-NeuroMaps.nii.gz) | niivue/niivue | `63f1dbc2a899` | `291c1b1075190f03` |
+| [inia19-t1-brain.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/inia19-t1-brain.nii.gz) | niivue/niivue | `63f1dbc2a899` | `0fef8a1f9444865d` |
+| [mean_func.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/mean_func.nii.gz) | niivue/niivue | `63f1dbc2a899` | `92a84e0b135c727a` |
+| [spmMotor.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/spmMotor.nii.gz) | niivue/niivue | `63f1dbc2a899` | `844cb579905d3245` |
+| [tstat1.nii.gz](https://raw.githubusercontent.com/niivue/niivue/63f1dbc2a89922ee51ee2964bbb94bb831f8a187/packages/niivue/demos/images/tstat1.nii.gz) | niivue/niivue | `63f1dbc2a899` | `88a53de6751f9eeb` |
+| [image_10426.nii.gz](https://raw.githubusercontent.com/nilearn/nilearn/5fda1b5e3d90f3171f7f99715c1d669d8178708a/nilearn/datasets/data/image_10426.nii.gz) | nilearn/nilearn | `5fda1b5e3d90` | `badcac9bed4734f2` |
+| [anatomical.nii.gz](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/nipy/testing/anatomical.nii.gz) | nipy/nipy | `7d90ecc4c7d9` | `d2e46e4f67438a19` |
+| [some_blobs.nii](https://raw.githubusercontent.com/nipy/nipy/7d90ecc4c7d99c5fbd8954fd87d3d68d978777f8/nipy/labs/spatial_models/tests/some_blobs.nii) | nipy/nipy | `7d90ecc4c7d9` | `d04fe91e364bc117` |
+
+</details>
+

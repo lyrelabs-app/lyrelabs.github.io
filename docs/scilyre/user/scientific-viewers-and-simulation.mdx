@@ -1,0 +1,137 @@
+---
+title: "Scientific viewers"
+sidebar_position: 10
+---
+
+# Scientific viewers
+
+LyreLabs matches each scientific file to a specialized viewer based on format and schema metadata. Always verify axis units, coordinate frames, and header metadata before interpreting plotted or rendered measurements.
+
+## Choose a scientific viewer
+
+| Domain | Supported formats and views |
+| --- | --- |
+| Tables and signals | CSV, TSV, EDF, WAV, NPZ, and Zarr rendered as tables, waveforms, and spectrograms |
+| Images and fields | FITS and NIfTI rendered as intensity maps, scalar/vector fields, orthogonal slices, and contours |
+| Biological data | PDB molecular structures, FASTA/FASTQ sequences, and BED annotation tracks |
+| CAD drawings and surfaces | DXF, STEP, IGES, and Open CASCADE BREP |
+| Geometry and robotics | OBJ, PLY, OFF, GLB, 3MF, USD, USDZ, URDF, and ROS/MCAP recordings |
+| Spatial and analytical data | GeoJSON, Shapefile, network graphs, and interactive Plotly figures |
+
+A single record can pair multiple synchronized views. In <UIPath path="Optical diffraction and interference" />, inspect the 2D intensity map first, then switch to the central profile to read intensity along a calibrated physical axis. For simulation traces stored in `.signals.csv` or `.signals.tsv` with a `time` column, equal timestamps render in file order so instantaneous events display as vertical steps, whereas numerical Flow blocks expect strictly increasing timestamps.
+
+<Screenshot id="optical-diffraction" />
+<Screenshot id="optical-profile" />
+<Walkthrough id="diffraction-profile" />
+
+## Check column and record names
+
+Tabular CSV and TSV exports sometimes include an unnamed index column, which Explore labels by column number (such as `#1`, prefixing another `#` on collisions) while preserving the source header. Assign unique column names before binding a table to a dataset schema. FASTA previews keep alignment gaps and stop symbols intact and append a bracketed file index whenever sequence IDs repeat. Use unique identifiers for BED overlays and standard `A`, `C`, `G`, `T`, or `N` symbols for DNA analysis blocks.
+
+## Inspect a volume
+
+Open any single-file NIfTI-1 or NIfTI-2 volume (`.nii` or `.nii.gz`), choose a voxel axis, scrub the slice slider, and adjust the intensity window. Displayed axes follow stored voxel order directly. On 4D time series, step through **Frame** to compare the same slice under a fixed intensity window while scoping annotations to the active frame, axis, and slice. In Flows, set **Frame** (zero-based, matching the viewer's first frame) on **Read NIfTI scalar volume** ahead of **Extract voxel slice**.
+
+<Screenshot id="volume-axis" />
+<Screenshot id="volume-axis-changed" />
+<Walkthrough id="volume-inspection" />
+
+<Screenshot id="spatial-annotations" />
+
+See also [Inspect CAD geometry](cad-design.mdx#inspect-cad-geometry) and [interactive numerical computation](circuit-simulation.mdx#explore-interactive-numerical-computation).
+
+## Compare principal components
+
+Open <UIPath path="Wine chemical fingerprints" /> to explore principal component analysis on chemical measurements, adjusting projections, retained component counts, filtering, and feature scaling before switching to the explained-variance view to inspect retained variance across components.
+
+<Screenshot id="pca-controls" />
+<Screenshot id="pca-variance" />
+<Walkthrough id="pca-explained-variance" />
+
+## Try live LyreLabs viewers
+
+Select <UIPath path="Open in LyreLabs viewer" /> beneath a listing to inspect its contents. For the CSV file, switch between the table and signal views. Use the first column for time and compare the two voltage columns with the [charging curves in Explore](explore-and-sessions.mdx#try-live-explore-viewers).
+
+### Tabular CSV viewer
+
+For a 1 V step, the numerical value of the normalised response equals the capacitor voltage in volts. The values below use time constants of one and two seconds. At two seconds the slower circuit reaches the voltage the faster circuit reached at one second.
+
+```csv title="charging.csv" viewer height=280
+time_s,tau_1s_V,tau_2s_V
+0,0,0
+1,0.6321,0.3935
+2,0.8647,0.6321
+3,0.9502,0.7769
+4,0.9817,0.8647
+5,0.9933,0.9179
+```
+
+### FASTA sequence browser
+
+```fasta title="sample.fasta" viewer height=280
+>seq_alpha | Illustrative sequence A
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+>seq_beta | Illustrative sequence B
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCAATAG
+```
+
+### 3D molecular structure viewer
+
+The coordinates describe two idealised water molecules in ångströms. Select the two oxygen atoms to compare their positions. Their x coordinates differ by 2.85 Å and their other coordinates match, so the separation is 2.85 Å.
+
+```pdb title="water-dimer.pdb" viewer height=380
+ATOM      1  O   HOH A   1       0.000   0.000   0.000  1.00  0.00           O
+ATOM      2  H1  HOH A   1       0.757   0.586   0.000  1.00  0.00           H
+ATOM      3  H2  HOH A   1      -0.757   0.586   0.000  1.00  0.00           H
+ATOM      4  O   HOH A   2       2.850   0.000   0.000  1.00  0.00           O
+ATOM      5  H1  HOH A   2       3.607   0.586   0.000  1.00  0.00           H
+ATOM      6  H2  HOH A   2       2.093   0.586   0.000  1.00  0.00           H
+CONECT    1    2    3
+CONECT    4    5    6
+END
+```
+
+### 3D mesh geometry viewer
+
+```obj title="tetrahedron.obj" viewer height=380
+# Regular tetrahedron centred at the origin, coordinates rounded to 0.001
+v 0.0 1.0 0.0
+v -0.943 -0.333 0.544
+v 0.943 -0.333 0.544
+v 0.0 -0.333 -1.089
+f 1 2 3
+f 1 3 4
+f 1 4 2
+f 2 4 3
+```
+
+### Geographic GeoJSON map viewer
+
+GeoJSON stores longitude before latitude. [Guildford](https://www.geonames.org/2647793/guildford.html) and [London](https://www.geonames.org/2643743/london.html) lie west of the prime meridian, while [Hamburg](https://www.geonames.org/2911298/hamburg.html) lies east of it. The points use [GeoNames](https://www.geonames.org/about.html) place coordinates under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+```geojson title="cities.geojson" viewer height=380
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Guildford, UK" },
+      "geometry": { "type": "Point", "coordinates": [-0.57427, 51.23536] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "London, UK" },
+      "geometry": { "type": "Point", "coordinates": [-0.12574, 51.50853] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hamburg, Germany" },
+      "geometry": { "type": "Point", "coordinates": [9.99302, 53.55073] }
+    }
+  ]
+}
+```
+
+## Simulations and training
+
+For interactive physics environments, articulated robots, and reinforcement learning, continue to [Run simulations and train policies](simulation-and-training.mdx).
