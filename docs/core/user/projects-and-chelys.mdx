@@ -5,13 +5,25 @@ sidebar_position: 3
 
 # Projects, storage and Chelys
 
-Every project groups its own datasets, saved sessions, Flows, interactive environments, code repositories, and model bindings. Switching projects updates both the visible resources and the actions available inside Project Chat.
+A project keeps its files, settings and revision history together. Switching projects also changes the conversations and tools available in Chat.
 
 ## Manage projects
 
 From the Projects dashboard you can create an empty project, import a project archive, open a shared remote project, or clone an entry from the example catalogue. Tags, favourites, and filters keep larger workspaces organized, while project properties define the project's identity and enabled tool scopes.
 
 <Screenshot id="projects-dashboard" />
+
+<!-- page: ide -->
+### Import a public repository
+
+Open <UIPath path="Import / join > Import from web" />. Paste the public repository address from GitHub, GitLab or Codeberg, or an HTTPS link to a ZIP archive. Select the project type and review the name before choosing **Import project**. The new project contains a snapshot of the files. The original repository and its history remain separate.
+
+The project type list follows the installed language tools. To enable web import, set <UIPath path="Settings > General > Projects > Web import proxies" /> to one or more trusted HTTPS proxy addresses separated by commas. The app tries each address in order. Clearing the list hides the command. Each proxy receives the archive URL, so use public links without credentials.
+<!-- endpage -->
+
+### Add example catalogues
+
+Enter comma-separated HTTPS links to catalogue JSON files under <UIPath path="Settings > General > Projects > Project template catalogues" />. Reopen **Example projects** to load them alongside the bundled examples. The server must allow browser requests from your app. If a catalogue is unavailable, the others remain searchable.
 
 ### Choose the project scope
 
@@ -20,7 +32,9 @@ Open <UIPath path="Edit project details > Scope" /> next to the project title to
 <Screenshot id="project-scope" />
 <Walkthrough id="project-scope" />
 
+<!-- page: explore -->
 For instance, an aerodynamics study can combine <UIPath path="Experimental protocols" /> with <UIPath path="Gas dynamics" />. To show or hide a single block or importer while keeping the overall scope intact, expand <UIPath path="Resource visibility exceptions" />, search by name, and select <UIPath path="Always show" />, <UIPath path="Hide" />, or <UIPath path="Use scope" />. Adjusting scope filters the controls offered for new work and keeps existing Flows and their execution settings intact.
+<!-- endpage -->
 
 ### Back up or transfer a project
 
@@ -34,6 +48,7 @@ For instance, an aerodynamics study can combine <UIPath path="Experimental proto
 
 Choose <UIPath path="Download with device references" /> to keep large local files outside the ZIP archive, back up those source files separately, and re-grant browser file access if prompted after importing on another machine.
 
+<!-- page: explore -->
 ### Share a live page
 
 Use a page broadcast to show a collaborator how you work. For example, run Robot chess in Explore while a colleague watches the board from Sessions. They can follow the moves and keep their own session list open.
@@ -73,6 +88,7 @@ During a brief interruption, keep the view open while LyreLabs retries. Playback
 #### Stop sharing or watching
 
 **Stop watching all** closes incoming views and keeps your own broadcasts running. An input added separately through **Manage sources** stays connected until you remove that input. Use **Stop broadcasting** to end one outgoing feed for everyone. **Close all broadcasts** ends your outgoing feeds and closes your incoming views.
+<!-- endpage -->
 
 ### Share workspace files
 
@@ -90,8 +106,11 @@ Transfers support **Pause**, **Resume**, and **Cancel transfer**. After a reload
 
 <Screenshot id="project-sharing" />
 
+<!-- page: flows -->
 To distribute saved Flows separately from file projects, select **Share saved collection** in **Share project** so recipients can download and import the JSON in **Flows**, and click **Update shared copy** to publish newer snapshots while transferring referenced media separately. File transfers include binary files and empty directories and skip hidden paths, temporary files, editor backups, and `node_modules`. Drafts, prior revisions, and device file permissions remain local to the originating device.
+<!-- endpage -->
 
+<!-- page: explore -->
 ### Share datasets and session media
 
 1. Open <UIPath path="Share project > Saved workspace files > Explore tabs, datasets and session media" /> and select **Choose resources**.
@@ -99,6 +118,7 @@ To distribute saved Flows separately from file projects, select **Share saved co
 3. On the receiving device, select **Review resources**, inspect transfer sizes, and choose **Download** next to each item you want. Datasets and sessions always download only on explicit user confirmation.
 
 Shared Explore tabs preserve sources, annotations, and viewer layout, creating a saved session and opening a new tab when Explore is active. Downloads use the same pause, resume, and integrity verification as file transfers, and existing local datasets or sessions with matching IDs remain preserved. Direct WebRTC transfers stream data on demand, whereas encrypted storage uploads snapshots immediately upon sharing. Selecting **Stop sharing resources** withdraws the offer while keeping completed recipient copies and remote uploads intact. Keep linked files reachable until downloads finish. Recipients receive independent browser copies bound to their own device permissions.
+<!-- endpage -->
 
 ### Share a Chelys service
 
@@ -117,7 +137,7 @@ Clearing the checkbox withdraws the shared service, and recipients can click **S
 | Device storage | Large datasets and existing local directories | Requires browser File System Access support and user permission |
 | Remote storage | Multi-device synchronization and shared projects | Requires a connected storage service and valid credentials |
 
-Monitor browser storage consumption in the sidebar and choose the appropriate destination when saving inside Datasets, Sessions, or the IDE. Refresh connected remote collections before overwriting shared files and resolve reported conflicts before continuing.
+Check the storage indicator in the sidebar before importing large files. Choose a storage destination with enough free space.
 
 <Screenshot id="storage-settings" />
 
@@ -133,4 +153,8 @@ Connect Chelys whenever you want remote storage or native tasks, language server
 <Screenshot id="chelys-settings" />
 <Walkthrough id="connect-chelys" />
 
-Once paired, start the required service inside Chelys and choose it in your [task runner](ide-and-tasks.mdx#execute-a-script), [Flow](publishing.mdx#compile-in-a-flow), or [document compiler](publishing.mdx#connect-a-typesetter).
+Once paired, start the service in Chelys and select it in the workspace where you plan to use it.
+
+<!-- page: flows -->
+For example, [compile a document in a Flow](publishing.mdx#compile-in-a-flow) using a remote compiler.
+<!-- endpage -->

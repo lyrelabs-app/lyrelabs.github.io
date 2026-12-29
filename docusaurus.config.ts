@@ -49,7 +49,7 @@ const config: Config = {
                     remarkPlugins: [[npm2yarn, { sync: true }]],
                 },
                 blog: false,
-                theme: { customCss: './src/css/custom.css' },
+                theme: { customCss: ['./src/css/custom.css', './src/generated/theme.css'] },
             } satisfies Options,
         ],
     ],
@@ -80,7 +80,7 @@ const config: Config = {
                     position: 'left',
                     label: 'Developer',
                 },
-                { to: '/docs/user/walkthroughs', label: 'Walkthroughs', position: 'left' },
+                { to: '/docs/user/walkthroughs', label: 'Video guides', position: 'left' },
                 { type: 'search', position: 'right' },
                 {
                     to: '/download',
@@ -104,7 +104,7 @@ const config: Config = {
                     items: [
                         { label: 'Getting started', to: '/docs/user/getting-started' },
                         { label: 'Examples', to: '/docs/user/examples' },
-                        { label: 'Walkthroughs', to: '/docs/user/walkthroughs' },
+                        { label: 'Video guides', to: '/docs/user/walkthroughs' },
                     ],
                 },
                 {

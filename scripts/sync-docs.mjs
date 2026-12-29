@@ -1,10 +1,11 @@
 // scripts/sync-docs.mjs
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { copyFile, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
-import { palettes } from './palettes.mjs';
+import { guideColours, palettes } from './palettes.mjs';
 import { coreScript, docsRootFor, scoped, siteDir, sourceRoot, sources } from './sources.mjs';
 
 const destination = join(siteDir, '.synced-docs');
@@ -15,6 +16,9 @@ const owners = {};
 const navigation = [];
 const plugins = [];
 const selection = JSON.parse(process.env.LYRELABS_DOCS_PLUGINS || '{}');
+const available = (id) => !selection.disabled?.includes(id) &&
+    (!Array.isArray(selection.enabled) || selection.enabled.includes(id));
+const visible = (id) => available(id) && !selection.hiddenPages?.includes(id);
 const codeBlocks = new Map();
 const pluginIds = new Set();
 const pluginDir = join(metadata, 'plugins');
@@ -101,13 +105,7 @@ try {
         }
         for (const section of manifest.sections) {
             const required = manifest.navigation?.[section]?.requiresPlugin;
-            if (
-                scoped &&
-                required &&
-                (selection.disabled?.includes(required) ||
-                    (Array.isArray(selection.enabled) && !selection.enabled.includes(required)))
-            )
-                continue;
+            if (required && !available(required)) continue;
             if (!localPath(section) || !/^(user|developer)\//.test(section))
                 throw Error(`Invalid chapter: ${section}`);
             const route = section.replace(/\.mdx?$/, '');
@@ -170,11 +168,17 @@ try {
         if (!/\.mdx?$/.test(section)) continue;
         const file = join(staging, section);
         let body = await readFile(file, 'utf8');
+        body = body.replace(
+            /^<!-- page: (!?)([\w.-]+) -->\n([\s\S]*?)^<!-- endpage -->$/gm,
+            (_, inverse, page, content) => visible(page) !== Boolean(inverse) ? content.trimEnd() : '',
+        );
+        if (body.includes('<!-- page:') || body.includes('<!-- endpage -->'))
+            throw Error('Unclosed page section in ' + section);
         if (section.startsWith('user/')) body = filterGuideMedia(body, plans);
         // An app can refer readers to a chapter owned by a different app.
         // In an isolated build keep the label without a dead link. The full site
         // still applies Docusaurus' strict cross-repository link checks.
-        if (scoped) {
+        if (scoped || selection.disabled?.length || Array.isArray(selection.enabled)) {
             if (/\/index\.mdx?$/.test(section)) {
                 body = body
                     .split('\n')
@@ -227,9 +231,14 @@ try {
         ].join('\n'),
     );
     await rm(join(siteDir, 'static/compiler'), { recursive: true, force: true });
+    const themes = await palettes(sources.map(sourceRoot));
+    const pair = process.env.LYRELABS_DOCS_THEMES
+        ? JSON.parse(process.env.LYRELABS_DOCS_THEMES)
+        : (await import(pathToFileURL(join(sourceRoot(sources.find(({ id }) => id === 'core')), 'lyrelabs.app.ts')).href)).default.defaultTheme.system;
+    await writeFile(join(metadata, 'theme.css'), guideColours(themes, pair));
     for (const [name, values] of [
         ['docs-owners', owners],
-        ['palettes', await palettes(sources.map(sourceRoot))],
+        ['palettes', themes],
         ['navigation', navigation],
         ['plugins', plugins],
     ])

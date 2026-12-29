@@ -362,3 +362,28 @@ npm run publish:media -- --dry-run --destination s3://my-site/releases/1.0.0/
 Use the first command for the entire site. The second updates just `docs/<app>/media/` and `<app>/examples/projects/` in an existing staging area. The project directories include the index and its matching archives. Use the full build when pages, file names, translations or media references change. Remove `--dry-run` to transfer the files. Neither command deletes remote files.
 
 Serve the release prefix as the origin root. Check directory index routing, video seeking and the MIME types for WebM and WebAssembly. Open an illustrated example from each application before switching the public origin to the new prefix. Keep the previous prefix available for rollback. Avoid long-lived caches on HTML, project indexes and media paths that may change between releases.
+
+## Open an example on a specific page
+
+In the project’s `example.json`, set `startPage` to the destination page ID. An optional `pageOptions` object supplies the initial view. The page reads it once with `takePageOptions(projectId, pageId)` from the plugin SDK and validates its own fields. Only a bundled catalogue entry with a local project archive can request automatic compilation.
+
+For example, the arXiv manuscript keeps its images and class files beside the main source. The IDE opens that file and uses its directory as the build root.
+
+```json
+{
+    "startPage": "ide",
+    "pageOptions": {
+        "project": "arxiv-template-20",
+        "path": "arxiv-style-master/template.tex",
+        "compile": {
+            "compiler": "busytex",
+            "format": "pdf",
+            "options": { "engine": "pdftex", "flatten": true }
+        }
+    }
+}
+```
+
+Use `project` for the file project ID inside the archive and `path` for the file to display. Set `main` to compile a different file while editing a chapter. Omit `compile` to open the file without running a build. The compiler supplies the available formats, option names and defaults.
+
+In `lyrelabs.app.ts`, set `userdataProfiles.default.settings['project-import-proxies']` to a comma-separated list of HTTPS proxy URLs. A proxy receives the encoded archive address in its `url` query parameter. A combined application can set `inheritProjectProxies` to collect defaults from its packs. An explicit setting takes precedence, including an empty string.

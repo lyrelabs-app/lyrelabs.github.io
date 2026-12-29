@@ -26,3 +26,17 @@ export async function palettes(roots) {
             id, displayName, colours: { ...bases[base], ...tokens },
         }));
 }
+
+export function guideColours(themes, pair) {
+    return ['light', 'dark'].map((mode) => {
+        const id = pair[mode];
+        const palette = themes.find((entry) => entry.id === id);
+        if (!palette) throw Error('Missing documentation palette ' + id);
+        const declarations = ['bg', 'panel', 'surface', 'line', 'text', 'muted', 'accent-bg', 'ink', 'accent'].map((key) => {
+            const value = palette.colours[key];
+            if (!value) throw Error('Missing ' + key + ' in palette ' + id);
+            return '  --lyre-' + key + ': ' + value + ';';
+        });
+        return 'html[data-theme="' + mode + '"] {\n' + declarations.join('\n') + '\n}';
+    }).join('\n');
+}

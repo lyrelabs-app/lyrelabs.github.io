@@ -8,7 +8,7 @@ Open a manuscript in TeXlyre to edit its source and preview the compiled documen
 
 <Screenshot id="texlyre-source" />
 
-To try the presentation in the walkthrough, open **Presentations · Touying Metropolis** from the project gallery and select `main.typ`. In <UIPath path="Compile options > Output format" />, choose **SVG** and select <UIPath path="Compile" />. Scroll over the preview to move through the slides and watch the illustrations animate.
+Choose **Presentations · Touying Metropolis** from the example gallery. The IDE opens `main.typ` and compiles it to SVG. Allow the browser to download any required packages, then scroll through the preview to see the slides animate.
 
 <Walkthrough id="texlyre-source" />
 
@@ -20,7 +20,21 @@ On a phone, use <UIPath path="Files" />, <UIPath path="IDE" />, <UIPath path="Ou
 
 The project gallery includes manuscripts, conference papers, talks, theses, field notes and reports. A guest session lasts 24 hours, and an account upgrade preserves open projects. When you sign in on the same browser origin, TeXlyre migrates local accounts and projects from version 1. See [Projects, storage and Chelys](projects-and-chelys.mdx) for local accounts, project transfers and passkey pairing across devices.
 
-## Compile a file project or dashboard report
+## Open a bundled example
+
+Select **Example projects** on the Projects dashboard and choose **New project** on a manuscript. The IDE opens its source and applies the compiler settings for that copy. Approve any package downloads you need. Later edits use your saved choices.
+
+| Project | Main document | Browser output |
+| --- | --- | --- |
+| arXiv preprint | `arxiv-style-master/template.tex` | pdfLaTeX, PDF |
+| Rover Resume | `rover-resume-main/templates/fancy rover/fancy-rover.tex` | XeLaTeX, PDF |
+| PDF animations and optional content layers | `demo_ocg_animate.tex` | LuaLaTeX, PDF |
+| Touying Metropolis | `main.typ` | Typst, SVG |
+| Video and audio | `examples/article.typ` | Typst, SVG |
+
+When a LaTeX template keeps its images, classes and bibliography beside a nested main file, enable **Use the main folder as project root** in **Compile options**. This changes the temporary build directory. It leaves the project files in place. For Typst sources that import a sibling folder such as `../src`, keep the full project tree.
+
+## Compile a file project
 
 Open the root file and select <UIPath path="Compile options" /> beside <UIPath path="Compile" />. For a manuscript with several chapters, set <UIPath path="Main document" /> to the parent file. Select <UIPath path="Compiler" /> and <UIPath path="Output format" />, then check the version details for the selected output. If two releases support the same file, choose the release you need. TeXlyre saves the compiler, format and settings for each main document in the current browser profile.
 
@@ -35,7 +49,9 @@ Choose a side panel, an external window or both under <UIPath path="Preview loca
 | Quarto `.qmd`, Markdown, Jupyter `.ipynb` | Pandoc for static documents | HTML, Word or OpenDocument |
 | Quarto `.qmd` or `.Rmd` with Python or R | TeXlyre execution adapter and Pandoc | HTML, Word or OpenDocument |
 
+<!-- page: evaluation -->
 For a dashboard report, open <UIPath path="Evaluation > Reports" />, choose the report and select <UIPath path="Compile" />. Under <UIPath path="Source format" />, select <UIPath path="Quarto" />, <UIPath path="LaTeX" /> or <UIPath path="Typst" />. Choose the compiler and output format, review <UIPath path="Compiler settings" /> and select <UIPath path="Compile" /> to preview the report. Select <UIPath path="Edit in IDE" /> to copy the source and its `charts/chart-N.png` and `tables/table-N.md` assets into the linked file project.
+<!-- endpage -->
 
 ## AsciiDoc and Djot
 
@@ -219,6 +235,7 @@ Pair your account under <UIPath path="Settings > Connectivity > Chelys connectio
 
 For services with export formats, choose <UIPath path="Action > Export" /> and select a format. Run <UIPath path="Run file" /> in the IDE or <UIPath path="Run export" /> in the report editor. Select <UIPath path="Export" /> to save the result. For engine settings and source examples, see [LaTeX typesetting](latex.mdx), [Typst typesetting](typst.mdx) and [Quarto and notebooks](quarto-and-notebooks.mdx).
 
+<!-- page: flows -->
 ## Compile in a Flow
 
 Save the file project before you choose a revision in a Flow. Keep the manuscript, analysis script, bibliography and figures in the same project so the compiler can read the script outputs. For a single document, use <UIPath path="Programming > Compile document" /> on its own. Select a saved revision and a source file, then choose <UIPath path="Edit source" />. You can edit and compile a document or run a script with the IDE disabled. Use <UIPath path="Preview" /> to inspect a document or <UIPath path="Output" /> to read a script’s log.
@@ -232,3 +249,4 @@ To regenerate figures before each build, connect the two blocks in order.
 3. Enter a project-relative path such as `reports/analysis.typ`, choose a compiler and format, select <UIPath path="Apply settings" /> and run the Flow.
 
 Read diagnostics from <UIPath path="log" /> on either block and open the compiled document from <UIPath path="file" />. Connect <UIPath path="files" /> to <UIPath path="Pack file project" /> to archive split pages and assets. Connect a text block to <UIPath path="source" /> to override the entry file for one run. See [Build and run Flows](flows-and-environments.mdx) for execution controls.
+<!-- endpage -->

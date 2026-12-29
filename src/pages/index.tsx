@@ -38,7 +38,7 @@ export default function Home() {
                                 Get started
                             </Link>
                             <Link className="button button--secondary" to="/docs/user/walkthroughs">
-                                Watch walkthroughs
+                                Watch video guides
                             </Link>
                         </div>
                     </div>

@@ -44,7 +44,8 @@
         },
         "developer/chat-commands.md": {
             "category": "Platform",
-            "order": 80
+            "order": 80,
+            "requiresPlugin": "chat"
         },
         "developer/documentation.md": {
             "category": "Platform",
@@ -60,7 +61,8 @@
         },
         "developer/reference/flow-coverage.md": {
             "category": "Contracts and resources",
-            "order": 40
+            "order": 40,
+            "requiresPlugin": "flows"
         },
         "developer/reference/localization.md": {
             "category": "Contracts and resources",
@@ -80,7 +82,8 @@
         },
         "user/chat-and-walkthroughs.mdx": {
             "category": "Workflows and guides",
-            "order": 20
+            "order": 20,
+            "requiresPlugin": "chat"
         },
         "user/flows-and-environments.mdx": {
             "category": "Workflows and guides",
@@ -109,11 +112,13 @@
         },
         "developer/project-walkthroughs.md": {
             "category": "Platform",
-            "order": 70
+            "order": 70,
+            "requiresPlugin": "walkthroughs"
         },
         "user/author-walkthroughs.mdx": {
             "category": "Workflows and guides",
-            "order": 30
+            "order": 30,
+            "requiresPlugin": "walkthroughs"
         },
         "user/examples.mdx": {
             "category": "Workflows and guides",

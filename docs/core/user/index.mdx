@@ -1,12 +1,12 @@
 ---
-title: "LyreLabs user guide"
+title: "User guide"
 sidebar_position: 1
 slug: /user
 ---
 
-# LyreLabs user guide
+# User guide
 
-LyreLabs is a workspace for inspecting research data, designing experiments, running computations, and reviewing results inside a single project. Every project collects its sources, annotations, models, source code, and reusable workflows together so you can move from initial inspection to reproducible execution without switching tools.
+Start with a project, choose the tools you need and invite collaborators when you are ready to share your work. The guides below cover the tools included in this application.
 
 ## Start here
 
@@ -23,12 +23,19 @@ Follow [Getting started](getting-started.mdx) to create a local account and open
 | Publish LaTeX, Typst, Quarto, or Markdown manuscripts | [TeXlyre workspace](publishing.mdx), [LaTeX](latex.mdx), [BibLaTeX](biblatex.mdx), [Typst](typst.mdx), [Quarto](quarto-and-notebooks.mdx), [References and editors](references-and-editors.mdx) |
 | Explore scientific data or train a controller | [Scientific viewers](scientific-viewers-and-simulation.mdx), [Simulations and training](simulation-and-training.mdx) |
 | Run and compare predictive models | [Models](benchmarking.mdx), [Evaluation](evaluation.mdx) |
-| Collaborate with an assistant or author a guide | [Chat](chat-and-walkthroughs.mdx), [Walkthrough authoring](author-walkthroughs.mdx) |
+| Ask an assistant or talk to collaborators | [Chat](chat-and-walkthroughs.mdx) |
+| Record an interactive guide | [Walkthrough authoring](author-walkthroughs.mdx) |
 | Configure storage, execution, and workspace tools | [Projects and Chelys](projects-and-chelys.mdx), [Settings and plugins](settings-and-plugins.mdx) |
 
 ## How the workspace fits together
 
+<!-- page: explore -->
 A **source** is the file, record, stream, or interactive environment under investigation, and a **session** captures its viewer layout and annotations so you can return to the same state later. A **dataset** organizes related records for systematic processing, while a **Flow** connects data, models, scripts, and environments through typed ports so any single-source procedure tested in Explore can be repeated across an entire collection. File projects in the <UIPath path="IDE" /> keep source files, compilers, and revision history alongside the rest of your study.
+<!-- endpage -->
+
+<!-- page: !explore -->
+A project keeps source files, revision history and collaboration settings together. Select **Projects** to switch between manuscripts.
+<!-- endpage -->
 
 <WorkspaceCarousel />
 

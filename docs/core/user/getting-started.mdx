@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Getting started
 
-This guide covers starting LyreLabs locally, creating a local account, and opening the *Photographic inspection* example project.
+Create a local account or use a guest session to try an example project.
 
 ## Install and start LyreLabs
 
@@ -19,7 +19,7 @@ npm run build:full
 npm run preview
 ```
 
-Open the local address printed by the preview server. The first build stages browser runtimes locally, including [BusyTeX for LaTeX](latex.mdx). To run a standalone application instead, open its repository directory and run `npm ci` followed by `npm run build`. Its installed packs determine which pages and examples appear. The screenshots and steps below use the full workbench. If you prefer the Chromium extension, open `chrome://extensions`, turn on <UIPath path="Developer mode" />, choose <UIPath path="Load unpacked" />, and select `dist/extension/` from the full workbench or ExpLyre build.
+Open the local address printed by the preview server. To build one application after installation, open its repository directory and run `npm ci` followed by `npm run build`. The installed packs determine which tools and examples appear.
 
 ## Create a local account
 
@@ -42,9 +42,11 @@ When an application enables guest access, select the guest option on the sign-in
 ## Open your first project
 
 1. Select <UIPath path="Example projects" /> from the Projects dashboard.
-2. Search for *Photographic inspection* and check its description for data and runtime requirements.
+2. Choose an example and check its description for data and runtime requirements.
 3. Select <UIPath path="New project" /> on the gallery card and wait for the workspace to load.
+<!-- page: walkthroughs -->
 4. Follow the project walkthrough if one opens, or choose <UIPath path="Skip for now" /> to explore on your own.
+<!-- endpage -->
 
 <Screenshot id="project-gallery" />
 
@@ -58,8 +60,14 @@ The Projects dashboard lists local, imported, and remote projects with search, f
 
 <Screenshot id="projects-dashboard" />
 
+<!-- page: explore -->
 Inside a project, the navigation sidebar switches between workspace pages while the central viewport renders the active resource and adjacent docks show context, properties, and tools. Explore opens individual sources and saved sessions, Datasets manages collections of records, Flows builds computation graphs, Environments edits interactive experiments, and IDE handles scripts and file history.
 
 <Screenshot id="explore-workspace" />
 
 Open a second source tab or inspect the active viewer controls to explore the workspace layout. Next, read [Explore and sessions](explore-and-sessions.mdx) to save your first review, or browse [Example projects](examples.mdx) to try another domain.
+<!-- endpage -->
+
+<!-- page: !explore -->
+Open **IDE** to edit files and view output. Use **Projects** to return to the dashboard.
+<!-- endpage -->

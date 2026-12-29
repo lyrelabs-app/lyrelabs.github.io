@@ -5,7 +5,7 @@ sidebar_position: 13
 
 # Settings and plugins
 
-Use <UIPath path="Settings" /> to configure appearance, offline caching, recording quality, and remote service connections, and open <UIPath path="Plugins" /> to inspect or toggle installed workspace capabilities.
+Use <UIPath path="Settings" /> to choose a theme, manage offline files and connect to remote services.
 
 ## Find a preference
 
@@ -13,6 +13,7 @@ Select the gear icon in the project header to open Settings, then browse categor
 
 <Screenshot id="settings" />
 
+<!-- page: walkthroughs -->
 To configure walkthrough captures and video exports, navigate to <UIPath path="Settings > Execution > Media processing > Capture and video export quality" external />. Automatic quality adapts to your hardware, or you can select an explicit preset to cap resolution and target frame rate:
 
 | Preset | Resolution limit | Frame rate |
@@ -25,6 +26,7 @@ The actual frame rate depends on both the capture source and browser performance
 
 <Screenshot id="media-quality" />
 <Walkthrough id="media-quality" />
+<!-- endpage -->
 
 ## Work offline
 
@@ -60,6 +62,7 @@ Choosing a fixed layout disables automatic breakpoint switching when you resize 
 
 <Screenshot id="light-theme" />
 
+<!-- page: plugins -->
 ## Manage installed capabilities
 
 Open <UIPath path="Plugins" /> to review which pages, commands, and settings panels are active. Recipes contribute Flow blocks, viewers, runtimes, evaluators, and annotation tools. Turning off the Flows plugin removes the visual graph editor while allowing other pages to execute saved Flows.
@@ -67,3 +70,4 @@ Open <UIPath path="Plugins" /> to review which pages, commands, and settings pan
 <Screenshot id="plugins" />
 
 If an expected block or command is missing, verify both the [project scope](projects-and-chelys.mdx#choose-the-project-scope) and whether its owning plugin is enabled. Disabling a plugin also removes shortcuts pointing to it, such as <UIPath path="Edit in IDE" /> inside Evaluation, while keeping remaining capabilities like [report compilation](publishing.mdx) intact. See [Projects and Chelys](projects-and-chelys.mdx) for service pairing and [Example projects](examples.mdx) for runtime prerequisites.
+<!-- endpage -->
