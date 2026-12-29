@@ -37,6 +37,12 @@ The Typst examples use [Typst](https://typst.app/) through [TeXlyre’s distribu
 | Tufte handout and book layouts | [Kevin Godby, Bil Kleb and Bill Wood](https://github.com/Tufte-LaTeX/tufte-latex), © 2007–2015, Apache 2.0 |
 | Video and audio in SVG | `video-svg` and `audio-svg`, © 2026, MIT |
 
+## Workspace icons and language support
+
+The workspace adapts [Feather icons](https://github.com/feathericons/feather) by Cole Bemis and [Lucide icons](https://lucide.dev/license) by the Lucide contributors. See the MIT and ISC notices in the application’s `licenses/` directory.
+
+TextMate grammars retain their individual licences in `vendor/grammars/`. The optional [LilyPond grammar](https://github.com/jeandeaual/vscode-lilypond-syntax) by Alexis Jeandeau is available under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/).
+
 ## Editors and services
 
 The names and marks in workspace screenshots identify the corresponding tools. The providers retain their respective trademarks.
