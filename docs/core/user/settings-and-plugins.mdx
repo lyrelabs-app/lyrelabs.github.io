@@ -11,6 +11,8 @@ Use <UIPath path="Settings" /> to choose a theme, manage offline files and conne
 
 Select the gear icon in the project header to open Settings, then browse categories or search by preference name.
 
+Choose **Save changes** to keep pending edits or **Discard** to restore the saved values. **Save and reload** also restarts the app. When a preference has already been saved and needs a restart, the button reads **Reload**. Save open work before reloading.
+
 <Screenshot id="settings" />
 
 <!-- page: walkthroughs -->
@@ -28,6 +30,12 @@ The actual frame rate depends on both the capture source and browser performance
 <Walkthrough id="media-quality" />
 <!-- endpage -->
 
+## Open files from your device
+
+Install the web app from your browser. On supported devices, select one or more files and choose the app from **Open with** or **Share**. Each app lists the formats supplied by its editors and viewers. Availability depends on your browser and operating system.
+
+Sign in or continue as a guest, review the file names and choose **Import project**. The project contains copies of the files. Editing a copy leaves the original on your device unchanged.
+
 ## Work offline
 
 Open <UIPath path="Settings > Connectivity > Offline access" /> to configure network behaviour for all accounts sharing the current browser profile and installation.
@@ -43,6 +51,8 @@ Open <UIPath path="Settings > Connectivity > Offline access" /> to configure net
 3. Save open work, select a network mode, choose **Apply and reload**, and reload any other tabs using this installation.
 4. Disconnect from the network and verify that your project opens and runs. Switch back to **Online** whenever you need additional downloads or Chelys services.
 
+App updates reuse unchanged offline packages. After an update, check **Offline files** for packages that need a new download before disconnecting.
+
 Check the host list under **Offline access** before choosing **Air-gapped**. An empty list blocks remote downloads. A listed host can supply packages over HTTPS. Project collaboration and remote execution stay off. Downloads that redirect to another address or require cookies may fail.
 
 Air-gapped mode relies on the web app's service worker. Browsers can still probe for service worker updates, and Chromium may issue a navigation request that includes the query string and cookies while waking a stopped service worker. For strict physical isolation, disconnect the host network interface or enforce a browser network policy. Clearing browser site data deletes all cached offline files.
@@ -50,6 +60,8 @@ Air-gapped mode relies on the web app's service worker. Browsers can still probe
 ## Customize appearance
 
 Open <UIPath path="Settings > General > Appearance" /> to set **Workspace layout** and **Color theme** independently. The navigation bar also provides a quick toggle between paired light and dark palettes, including options designed for colour-vision differences.
+
+The percentage beside each **Interface language** shows how much of this app has been translated. Untranslated labels appear in English. Choose **Save and reload** to switch languages.
 
 | Layout | Behaviour |
 | --- | --- |
