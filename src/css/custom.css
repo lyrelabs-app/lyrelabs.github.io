@@ -106,7 +106,7 @@ html[data-theme='dark'] .button--secondary:hover {background:var(--lyre-panel)}
   .carousel-caption span {transition:opacity .22s ease}
   .carousel-dots button {transition:background-color .22s ease}
 }
-@keyframes preview-in {from {opacity:0} to {opacity:1}}
+@keyframes preview-in {from {opacity:0;filter:blur(5px)} to {opacity:1;filter:blur(0)}}
 .carousel-dots {display:flex;justify-content:center;gap:2px;padding:0 0 4px}
 .carousel-dots button {width:24px;height:24px;border:0;border-radius:10px;background:var(--lyre-line);background-clip:content-box;cursor:pointer;padding:10px 3px}
 .carousel-dots [aria-current=true] {background-color:var(--ifm-color-primary)}

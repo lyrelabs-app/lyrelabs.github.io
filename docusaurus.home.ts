@@ -13,9 +13,12 @@ const config: Config = {
     tagline: 'A research lab in your browser',
     trailingSlash: true,
     staticDirectories: [],
+    plugins: [require.resolve('./scripts/home-assets.cjs')],
     customFields: {
         ...guides.customFields,
         guideBase: guides.baseUrl,
+        viewerEntry: process.env.LYRELABS_DOCS_RUNTIME_ROOT ? '/assets/explore/docs-api.js' : undefined,
+        splash: process.env.LYRELABS_SITE_SPLASH,
         applications: JSON.parse(process.env.LYRELABS_SITE_APPS || '[]'),
     },
     presets: [
@@ -74,6 +77,7 @@ const config: Config = {
                         external('GitHub', 'https://github.com/lyrelabs-app/lyrelabs'),
                         external('Release media', String(guides.customFields?.mediaRelease)),
                         external('Attributions', guide('docs/user/attributions/')),
+                        external('Example credits', new URL('/assets/explore/credits.txt', guides.url).href),
                     ],
                 },
             ],

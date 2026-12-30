@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 
 import { WorkspacePreview } from '../components/GuideMedia';
 import catalogue from '../generated/media.json';
-import Membrane from './Membrane';
+import ExploreCarousel from './ExploreCarousel';
 import './home.css';
 
 type App = { id: string; title: string; tagline: string };
@@ -109,7 +109,7 @@ export default function Home() {
                             </a>
                         </div>
                     </div>
-                    <Membrane />
+                    <ExploreCarousel />
                 </section>
                 <section id="workspace">
                     <p className="home-kicker">Workspace</p>

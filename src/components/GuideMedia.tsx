@@ -527,48 +527,61 @@ export function WorkspaceCarousel() {
     return (
         <section className="workspace-carousel" aria-label="Workspace preview">
             <WorkspacePreview id={highlights[index].id} />
+            <CarouselControls items={highlights} index={index} select={setIndex} />
+        </section>
+    );
+}
+
+export function CarouselControls({ items, index, select, children }: {
+    items: readonly { id: string; caption: string }[];
+    index: number;
+    select(index: number): void;
+    children?: React.ReactNode;
+}) {
+    return (
+        <>
             <div className="carousel-toolbar">
-                {highlights.length > 1 && (
+                {items.length > 1 && (
                     <button
                         type="button"
                         aria-label="Previous preview"
                         onClick={() =>
-                            setIndex((index + highlights.length - 1) % highlights.length)
+                            select((index + items.length - 1) % items.length)
                         }
                     >
                         <PageArrow previous />
                     </button>
                 )}
                 <div className="carousel-caption" aria-live="polite" aria-atomic="true">
-                    {highlights.map(({ id, caption }, i) => (
+                    {children ?? items.map(({ id, caption }, i) => (
                         <span key={id} aria-hidden={i !== index}>
                             {caption}
                         </span>
                     ))}
                 </div>
-                {highlights.length > 1 && (
+                {items.length > 1 && (
                     <button
                         type="button"
                         aria-label="Next preview"
-                        onClick={() => setIndex((index + 1) % highlights.length)}
+                        onClick={() => select((index + 1) % items.length)}
                     >
                         <PageArrow />
                     </button>
                 )}
             </div>
-            {highlights.length > 1 && (
+            {items.length > 1 && (
                 <div className="carousel-dots">
-                    {highlights.map(({ id, caption }, i) => (
+                    {items.map(({ id, caption }, i) => (
                         <button
                             type="button"
                             key={id}
                             aria-label={caption}
                             aria-current={i === index ? 'true' : undefined}
-                            onClick={() => setIndex(i)}
+                            onClick={() => select(i)}
                         />
                     ))}
                 </div>
             )}
-        </section>
+        </>
     );
 }

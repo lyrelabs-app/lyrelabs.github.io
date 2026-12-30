@@ -13,7 +13,7 @@ import {
     type LyreLabsMountedViewer,
     type RuntimePaths,
     type LyreLabsViewerDescriptor,
-    ensureViewerStyles,
+    loadViewerRuntime,
     loadLyreLabsRuntime,
     useRuntimePaths,
 } from './runtime';
@@ -599,10 +599,9 @@ function LiveViewerBlock({
         const controller = new AbortController();
         setLoading(true);
         setError('');
-        ensureViewerStyles(runtimePaths);
         host.innerHTML = '';
 
-        loadLyreLabsRuntime(runtimePaths)
+        loadViewerRuntime(runtimePaths)
             .then((api) =>
                 api.viewers.mount({
                     host,

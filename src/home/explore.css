@@ -1,0 +1,101 @@
+.lab-demo {
+    margin: 0;
+    min-width: 0;
+    isolation: isolate;
+    --text: var(--lyre-text);
+}
+.lab-demo-scene {
+    position: relative;
+    height: clamp(272px, 28vw, 385px);
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--lyre-accent) 11%, transparent), transparent 70%);
+}
+.lab-demo-stage, .lab-demo-stage > .lyre-viewer-host {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+.lab-demo-stage {
+    overflow: hidden;
+    mask-image: radial-gradient(ellipse, black 51%, transparent 72%);
+}
+.lab-demo-stage > .lyre-viewer-host {
+    --bg: transparent;
+    --panel: transparent;
+    --surface: transparent;
+    --text: var(--lyre-text);
+    --accent: var(--lyre-accent);
+    background: transparent;
+    opacity: 0;
+}
+.lab-demo-stage > .lyre-viewer-host.is-current {opacity: 1}
+.lab-demo-stage :is(.research-viewport,.research-viewport-surface,.spatial-scene-surface) {
+    background: transparent;
+}
+.lab-demo-stage :is(.annotation-mounted-header,.spatial-controls,.spatial-camera-tools,.scientific-legend,.modebar,.research-viewport > output,.openseadragon-container > div:not(.openseadragon-canvas)) {
+    display: none;
+}
+.lab-demo-stage .deep-zoom-surface {transform: scale(1.62)}
+.lab-demo-stage [data-example=arm] .spatial-scene-surface {transform: scale(1.16)}
+.lab-demo-loader,.lab-demo-error {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    color:var(--lyre-accent);
+}
+.lab-demo-loader {pointer-events:none}
+.lab-demo-loader svg {width:62px;filter:drop-shadow(0 2px 8px var(--lyre-bg))}
+.lab-demo[data-status=ready] .lab-demo-loader {visibility:hidden;opacity:0}
+.lab-demo[data-status=error] .lab-demo-stage {visibility:hidden}
+.lab-demo figcaption {max-width:490px;margin:auto}
+.lab-demo .carousel-toolbar {border:0;padding:0 8px}
+.lab-demo .carousel-caption {display:block;font-size:1.06rem;color:var(--lyre-text)}
+.lab-demo .carousel-dots {padding:0}
+.lab-demo .carousel-dots button {height:30px;padding-block:13px}
+.lab-demo .lab-demo-action, .lab-demo-action label, .lab-demo-action [role=group] {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+.lab-demo .lab-demo-action {
+    text-align:center;
+    color:var(--lyre-muted);
+    flex-wrap:wrap;
+    gap:4px 14px;
+    font-size:.91rem;
+    line-height:1.45;
+    min-height:38px;
+}
+.lab-demo-action label {color:var(--lyre-text);font-weight:500}
+.lab-demo-action input {accent-color:var(--lyre-accent);cursor:pointer;width:128px;height:30px;margin:0}
+.lab-demo-action output {min-width:4ch;font-variant-numeric:tabular-nums}
+.lab-demo-action [role=group] {gap:3px}
+.lab-demo-action button,.lab-demo-error button {
+    border:1px solid transparent;background:transparent;color:var(--lyre-text);
+    border-radius:6px;font:inherit;cursor:pointer;padding:5px 9px;
+}
+.lab-demo-action button:is(:hover,[aria-pressed=true]),.lab-demo-error button {
+    background:var(--lyre-accent-bg);color:var(--lyre-accent);
+}
+@media (prefers-reduced-motion:no-preference) {
+    .lab-demo-stage > .lyre-viewer-host {transition:opacity .36s ease}
+    .lab-demo-stage > .is-current {animation:preview-in .36s ease-out}
+    .lab-demo-loader {animation:show-loader .2s .16s backwards}
+    .lab-demo[data-status=ready] .lab-demo-loader {transition:opacity .18s .26s,visibility 0s .44s}
+    @keyframes show-loader {from {opacity:0}}
+}
+@media (prefers-reduced-motion:reduce) {
+    .lab-demo-loader svg {display:none}
+    .lab-demo-loader::after {content:"Loading example…"}
+}
+@media (max-width:1050px) {
+    .lab-demo .lab-demo-action {min-height:60px;flex-direction:column}
+}
+@media (max-width:820px) {
+    .lab-demo {max-width:590px;width:100%;margin:auto}
+    .lab-demo-scene {height:clamp(245px,64vw,354px)}
+    .lab-demo .carousel-toolbar button {width:40px;height:40px}
+}

@@ -9,8 +9,7 @@ import { getPageFiles } from './pageContext';
 import {
     type LyreLabsMountedViewer,
     type LyreLabsViewerDescriptor,
-    ensureViewerStyles,
-    loadLyreLabsRuntime,
+    loadViewerRuntime,
     useRuntimePaths,
 } from './runtime';
 
@@ -54,10 +53,9 @@ export default function LyreLabsViewer({
         const controller = new AbortController();
         setLoading(true);
         setError('');
-        ensureViewerStyles(runtimePaths);
         host.innerHTML = '';
 
-        loadLyreLabsRuntime(runtimePaths)
+        loadViewerRuntime(runtimePaths)
             .then((api) =>
                 api.viewers.mount({
                     host,

@@ -90,24 +90,32 @@ export function useRuntimePaths() {
     return useMemo(() => ({ assets, api: appPath ?? assets }), [assets, appPath]);
 }
 
-export type RuntimePaths = ReturnType<typeof useRuntimePaths>;
+export type RuntimePaths = ReturnType<typeof useRuntimePaths> & { entry?: string };
 
 let cachedRuntime: Promise<LyreLabsDocsRuntime> | undefined;
-let viewerCssLoaded = false;
+let viewerStyles: Promise<void> | undefined;
 
-export function ensureViewerStyles(paths: RuntimePaths): void {
-    if (viewerCssLoaded || typeof document === 'undefined') return;
-    viewerCssLoaded = true;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = new URL('viewer.css', new URL(paths.assets, window.location.href)).href;
-    document.head.append(link);
+export async function loadViewerRuntime(paths: RuntimePaths): Promise<LyreLabsDocsRuntime> {
+    viewerStyles ??= new Promise<void>((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = new URL('viewer.css', new URL(paths.assets, window.location.href)).href;
+        link.onload = () => resolve();
+        link.onerror = () => {
+            viewerStyles = undefined;
+            link.remove();
+            reject(new Error('Could not load the viewer styles.'));
+        };
+        document.head.append(link);
+    });
+    const [runtime] = await Promise.all([loadLyreLabsRuntime(paths), viewerStyles]);
+    return runtime;
 }
 
 export function loadLyreLabsRuntime(paths: RuntimePaths): Promise<LyreLabsDocsRuntime> {
     if (!cachedRuntime) {
         const resolvedBase = new URL(paths.api, window.location.href).href;
-        cachedRuntime = createBrowserRuntime(resolvedBase).catch((error) => {
+        cachedRuntime = createBrowserRuntime(resolvedBase, paths.entry).catch((error) => {
             cachedRuntime = undefined;
             throw error;
         });

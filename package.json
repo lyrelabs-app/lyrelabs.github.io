@@ -30,20 +30,21 @@
     "@docusaurus/remark-plugin-npm2yarn": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "0.55.3",
     "@mdx-js/react": "3.1.1",
+    "domutils": "file:packages/domutils",
     "fflate": "0.8.4",
     "prism-react-renderer": "2.4.1",
     "prismjs-bibtex": "2.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "6.0.3",
-    "domutils": "file:packages/domutils"
+    "typescript": "6.0.3"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2"
   },
   "overrides": {
     "serialize-javascript": "7.1.3",
