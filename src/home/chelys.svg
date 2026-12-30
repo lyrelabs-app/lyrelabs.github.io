@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="10 10 180 180" role="img" aria-label="Chelys">
+  <title>Chelys</title>
+  <path d="M78 37.5v25l-49 83q-11 17 9 17h46l21.22-30.31M122 37.5v25l49 83q11 17-9 17h-41" fill="none" stroke="currentColor" stroke-width="20"/>
+  <path d="M50 104h100" fill="none" stroke="currentColor" stroke-width="14"/>
+  <circle cx="100" cy="104" r="17" fill="currentColor" stroke="white" stroke-width="6"/>
+</svg>

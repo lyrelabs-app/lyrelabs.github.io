@@ -16,6 +16,8 @@
 .lab-choice button:is(:hover,[aria-expanded=true]) {color:var(--lyre-accent)}
 .lab-home .lab-choice p {font-size:1rem;margin:8px 0 12px}
 .lab-examples .preview-stack {border-radius:12px;box-shadow:0 16px 50px #00142c22;outline:1px solid var(--lyre-line);overflow:hidden}
+.lab-host {display:flex;align-items:center;gap:14px}
+.lab-host svg {color:var(--lyre-accent)}
 .lab-more {display:inline-block;margin-top:2rem;font-weight:600}
 .lab-apps {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 .lab-apps article {display:flex;gap:18px;background:var(--lyre-panel);border:1px solid var(--lyre-line);border-radius:12px;padding:26px}

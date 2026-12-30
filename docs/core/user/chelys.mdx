@@ -1,0 +1,52 @@
+---
+title: Set up Chelys
+sidebar_position: 3.1
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+# Set up Chelys
+
+Chelys runs tools on a desktop or server. A browser on another computer can use those tools through a paired LyreLabs account. For example, a laptop can edit a paper while a workstation runs TeX Live.
+
+## Connect the host
+
+1. Install [Chelys](https://github.com/lyrelabs-app/chelys#installation) on the computer that will run the tools. Start Chelys and sign in.
+2. Check the WebRTC signaling servers in both clients. For a local installation on one computer, use `ws://ywebrtc.localhost:8082/` with the [Core signaling server](https://github.com/lyrelabs-app/infrastructure). For separate computers, use a secure server that both can reach. Restart Chelys after changing the address.
+3. In the workspace, [pair your account](projects-and-chelys.mdx#connect-chelys). Open <UIPath path="Settings > Connectivity > Chelys instances" external /> and select your machine. Choose **Connect & inspect** to see its available tools.
+
+## Start a plugin
+
+In Chelys, open **Plugins** and choose **Browse recipes**. Search for a tool and select **Add recipe**. A recipe specifies how to install the tool or connect to a running instance. Review the source and the files it can access before installing it.
+
+Choose **Connect to existing** if the tool already has a WebSocket endpoint. Enter its address as seen from the Chelys machine. Select **Start**. The plugin card shows **Running** when the host has started the connection.
+
+<ThemedImage
+  alt="Chelys lists TexLab, TeX Live and Media templates as running plugins"
+  sources={{
+    light: require('@site/static/img/chelys/dashboard-light.png').default,
+    dark: require('@site/static/img/chelys/dashboard-dark.png').default,
+  }}
+/>
+
+A plugin can belong to several services. For example, a group called **Document preparation** can include the **Media templates** plugin. Stopping the group leaves its member plugins available to other groups.
+
+## Verify a service from the workspace
+
+1. Open <UIPath path="Settings > Connectivity > Chelys instances" external />. Select the connected machine and choose **Refresh inventory**.
+2. Under **Services**, choose **Manage** beside the group.
+3. Select **Check members**. Check the machine and status beside each member. If a member is missing, return to the host and start the corresponding plugin.
+
+<ThemedImage
+  alt="The service inspector shows Media templates running on the selected machine"
+  sources={{
+    light: require('@site/static/img/chelys/inspection-light.png').default,
+    dark: require('@site/static/img/chelys/inspection-dark.png').default,
+  }}
+/>
+
+## Recover a connection
+
+If the machine disappears, confirm that Chelys is running and choose **Refresh discovery**. After a host restart, reconnect the account if necessary and refresh the inventory. An editor with a disconnected language server may need to select the server again.
+
+If a plugin appears in the inventory but a request fails, open its logs and check the endpoint on the host. A running bridge can still point to a tool that has stopped. Review the destination and file list before resending any project files.

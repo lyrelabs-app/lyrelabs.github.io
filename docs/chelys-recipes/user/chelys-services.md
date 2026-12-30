@@ -1,6 +1,6 @@
 # Install and connect Chelys services
 
-Choose the versioned endpoint or service recipe belonging to your target application under `recipes/<app>/` in `chelys-recipes`. Each application groups its own service recipes by domain (such as `texlyre`, `codelyre`, `data`, and `mlyre`) so operators can deploy only the backends a workspace requires.
+First [set up the Chelys host](chelys.mdx). Choose a versioned endpoint or service recipe under `recipes/<app>/` in `chelys-recipes`. Each application groups its own service recipes by domain (such as `texlyre`, `codelyre`, `data`, and `mlyre`) so operators can deploy only the backends a workspace requires.
 
 ## Install and connect
 

@@ -2,7 +2,7 @@
 
 ## Registry and distribution
 
-The unified `chelys-recipes` repository stores all TeXlyre and LyreLabs recipes (language servers, document typesetters, agents, Garage storage, computation endpoints, and workflow service groups) grouped by owning application under `recipes/<app>/<category>/<id>/<version>/`. Run `npm run validate` to check every manifest, bridge copy, and icon entry across all nine application folders (`core`, `texlyre`, `codelyre`, `data`, `mlyre`, `explyre`, `circlyre`, `scilyre`, and `simlyre`).
+The `chelys-recipes` repository stores LyreLabs recipes (language servers, document typesetters, agents, Garage storage, computation endpoints, and workflow service groups) grouped by owning application under `recipes/<app>/<category>/<id>/<version>/`. Run `npm run validate` to check every manifest, bridge copy, and icon entry across all nine application folders (`core`, `texlyre`, `codelyre`, `data`, `mlyre`, `explyre`, `circlyre`, `scilyre`, and `simlyre`).
 
 Endpoint manifests and the generated API catalogue record each recipe's owning `app`, functional `category` (such as Computer Vision or Media Processing), and runtime `type` (`lsp`, `typesetter`, `acp`, `storage`, `endpoint`, or `service`). Shared metadata in `scripts/recipe-metadata.json` populates regenerated endpoint manifests, `registry.json` defines the default GitHub Pages base URL and container image prefix, and GitHub Actions updates the deployed Pages URL and GHCR namespace on release.
 

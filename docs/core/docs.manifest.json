@@ -23,6 +23,7 @@
         "user/flows-and-environments.mdx",
         "user/getting-started.mdx",
         "user/index.mdx",
+        "user/chelys.mdx",
         "user/projects-and-chelys.mdx",
         "user/settings-and-plugins.mdx",
         "user/attributions.md",
@@ -93,6 +94,10 @@
         "user/getting-started.mdx": {
             "category": "Workspace",
             "order": 10
+        },
+        "user/chelys.mdx": {
+            "category": "Workspace",
+            "order": 25
         },
         "user/projects-and-chelys.mdx": {
             "category": "Workspace",

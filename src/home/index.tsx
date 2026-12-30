@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { WorkspacePreview } from '../components/GuideMedia';
 import catalogue from '../generated/media.json';
 import ExploreCarousel from './ExploreCarousel';
+import ChelysLogo from './chelys.svg';
 import './home.css';
 
 type App = { id: string; title: string; tagline: string };
@@ -151,6 +152,17 @@ export default function Home() {
                             </article>
                         ))}
                     </div>
+                </section>
+                <section id="chelys">
+                    <p className="home-kicker">Desktop infrastructure</p>
+                    <h2 className="lab-host"><ChelysLogo width="44" height="44" aria-hidden="true" />Chelys</h2>
+                    <p>
+                        Run tools on a computer you control. Connect a workspace to use its language
+                        servers, compile a document or share a service with collaborators.
+                    </p>
+                    <a className="lab-more" href={base + 'docs/user/chelys/'}>
+                        Set up Chelys →
+                    </a>
                 </section>
                 <section className="lab-offline">
                     <div>
