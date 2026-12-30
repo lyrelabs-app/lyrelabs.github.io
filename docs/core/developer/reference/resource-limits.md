@@ -6,7 +6,9 @@ Portable document caps are independent of device RAM, and single-read buffers ar
 
 ## Current allocation contracts
 
-Walkthrough clips follow standard revisioned file-project contracts (128 MiB per file and 512 MiB of unique content per file project), replacing narrower legacy caps. The publisher validates referenced media directly, prunes unused editor-owned attachments before committing snapshots, and leaves manually managed files, other guides, and prior revisions intact. Walkthrough manifests stay bounded to 24 guides, 24 steps per guide, and 4 MiB per JSON manifest so focus and callout timelines fit within the limit.
+A file project can contain 512 MiB of unique content. One file can use the whole budget. Revisions count identical objects once within each tree. Large typesetter inputs travel in acknowledged chunks of up to 1 MiB. The receiving bridge validates each file against its SHA-256 digest.
+
+Walkthrough clips retain a separate 128 MiB media budget per file. The publisher validates referenced media directly, prunes unused editor-owned attachments before committing snapshots, and leaves manually managed files, other guides, and prior revisions intact. Walkthrough manifests stay bounded to 24 guides, 24 steps per guide, and 4 MiB per JSON manifest so focus and callout timelines fit within the limit.
 
 Under **Settings -> Execution -> Media processing**, Automatic, Compact, Balanced, and High control capture and export quality (Automatic selects Compact on low-memory devices and Balanced otherwise) without changing persistence limits. Known-duration exports compute bitrate headroom while still checking encoded output size, and interactive captures approaching the portable cap finalize with a notice so captured footage is preserved, though an oversized late encoder chunk can still trigger an explicit error.
 
@@ -18,7 +20,7 @@ The table below summarizes representative limits across subsystems while the own
 
 | Subsystem | Policy | Rationale and follow-up direction |
 | --- | --- | --- |
-| Project files, IDE trees, session archives | Fixed portable bounds | 128 MiB/file, 512 MiB/file tree, 288 MiB unique session content, and 20 MiB auxiliary files (excluding recordings) stay identical across storage backends. Link large originals directly to avoid embedding duplicate copies. |
+| Project files, IDE trees, session archives | Fixed portable bounds | 512 MiB of unique content per file tree, 288 MiB unique session content, and 20 MiB auxiliary files (excluding recordings) stay identical across storage backends. Link large originals directly to avoid embedding duplicate copies. |
 | Project archive export (`compat/project-archive.ts`) | Fixed 32 MiB optimization threshold | Avoids re-packing large local files solely for remote archive hash checks while still exporting remote revisions, targeting revision-identity comparisons next. |
 | Native datasets and record materialization | Fixed materialization cap with lazy range reads | Linked source size stays decoupled from copied record budgets. Extend range-backed consumers and leave RAM caps fixed. |
 | JSON/CSV codecs and lazy layouts | Fixed single-part and schema caps with adaptive caches | 64 MiB whole-file JSON/CSV parsing stays separate from dataset size because large tables stream through lazy layouts with stable page geometry. |

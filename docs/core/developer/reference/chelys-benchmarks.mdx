@@ -92,9 +92,11 @@ One additional WebRTC transfer uses the simulated WAN. Upload takes 507.7 second
 
 ## Large source document
 
-A 208 MiB LaTeX file contains 212,992 comment lines and a final section. Native pdfLaTeX produces a one-page PDF in 1.228 seconds. The [portable file limit](./resource-limits.md) is 128 MiB, so Core rejects this file before remote compilation. The test also checks the rejection of a single oversized transport message.
+The project archive test exports and imports the 325.7 MiB data file above in 38.1 seconds. Its SHA-256 digest matches the original. A single file can use the full [project budget](./resource-limits.md).
 
-The TexLab test sends the same source as incremental edits to one open document. Each edit waits for a symbol response before the next one starts. TexLab returns the final section after 19.859 seconds. This input measures source transfer and parsing with very little page layout work. An illustrated document of the same size has different rendering costs.
+A second test uses one 208 MiB LaTeX source with 212,992 comment lines and a final section. Native pdfLaTeX builds one page in 1.303 seconds. For each remote build the runner disconnects after the first acknowledged chunk and opens a fresh connection. The complete retry takes 7.995 seconds over direct WebSocket and 12.643 seconds over shared WebRTC. Both PDFs contain the same text as the native build. The timings exclude the earlier archive check and the interrupted upload. Type checking and package tests shared the host during this run, so the figures describe one recovery test.
+
+The TexLab test sends the same source as incremental edits to one open document. Each edit waits for a symbol response before the next begins. TexLab returns the final section after 22.323 seconds. This test measures transfer and parsing with little page layout work. The illustrated builds below exercise the preview.
 
 ## Typing during a build
 
@@ -142,37 +144,45 @@ The larger Org file contains 1,200 trials and the same image. Both editors keep 
 
 ### Shared reviews during a build
 
-Three collaborators open one source file with **Track changes** enabled and the review panel visible. One holds a key while compiling. The other two replace text in ten different paragraphs each. The source and reviews travel through Yjs over WebSocket. All three use the owner’s Chelys services over WebRTC without signing in to the host.
+Six editors open the same 811,888-character Org file in each application. A separate run uses seven editors and a 774,248-character LaTeX file in TeXlyre. Everyone opens the review panel and enables **Track changes**. One writer holds a key through the first PDF preview. Each other editor changes ten separate paragraphs. Yjs carries the text and reviews over WebSocket. The owner shares Chelys services over WebRTC.
 
-Each run starts with one proposed change and two comments per three discussions. Each comment has a reply. After typing, the runner compares the text, proposals, discussion anchors and replies across the three editors. It checks that each quote still matches its range and that the last discussion is reachable. All three editors agree on the original discussions and 21 new proposals in each run.
+Each file starts with 800 proposed changes and 1,600 comments, each with a reply. The runner compares the text, proposals, anchors and replies across editors and checks each quote against its source. All editors agree on the 51 new proposals in each Org run and 61 in the LaTeX run. The runner also scrolls to the last discussion and checks the end, middle and beginning of the PDF.
 
 <PlotlyChart
   title="Typing with the review panel open"
-  caption="Time from the keyboard event to its handler and the next animation frame at p95. Each label gives the editor, source format and initial number of discussions. All four runs use the simulated WAN with word wrap off."
+  caption="Time from the keyboard event to its handler and the next animation frame at p95. Labels give the application, source format and number of editors. All three runs use the simulated WAN with word wrap off."
   height={390}
   data={[
-    {"type":"bar","name":"Editor receives key","x":["LyreLabs · Org · 600","TeXlyre · LaTeX · 600","LyreLabs · Org · 1,200","TeXlyre · Org · 1,200"],"y":[7.5,6.7,9.9,6.5]},
-    {"type":"bar","name":"Next frame","x":["LyreLabs · Org · 600","TeXlyre · LaTeX · 600","LyreLabs · Org · 1,200","TeXlyre · Org · 1,200"],"y":[28.1,25.7,32.1,25.9]}
+    {"type":"bar","name":"Editor receives key","x":["LyreLabs · Org · 6","TeXlyre · Org · 6","TeXlyre · LaTeX · 7"],"y":[8.5,10.8,19.1]},
+    {"type":"bar","name":"Next frame","x":["LyreLabs · Org · 6","TeXlyre · Org · 6","TeXlyre · LaTeX · 7"],"y":[30.3,27.1,53.7]}
   ]}
   layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Time from key press (ms)"}}}
 />
 
-| Editor and file | Discussions | Pages | Keys | Slowest key delivery | Frames over 50 ms | Slowest frame | TexLab p95 |
+| App and source | Pages | Keys | Slowest key delivery | Frames over 50 ms | Slowest frame | Writer timer peak | TexLab p95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LyreLabs · Org | 600 | 76 | 357 | 37.7 ms | 6 | 95.5 ms | 399 ms |
-| TeXlyre · LaTeX | 600 | 53 | 357 | 29.2 ms | 3 | 57.1 ms | 423 ms |
-| LyreLabs · Org | 1,200 | 151 | 357 | 32.4 ms | 9 | 79.9 ms | 597 ms |
-| TeXlyre · Org | 1,200 | 151 | 357 | 31.7 ms | 3 | 75.2 ms | 566 ms |
+| LyreLabs · Org · 6 | 301 | 468 | 38.5 ms | 4 | 84 ms | 129.6 ms | 923 ms |
+| TeXlyre · Org · 6 | 301 | 499 | 55.9 ms | 10 | 109.7 ms | 175.8 ms | 859 ms |
+| TeXlyre · LaTeX · 7 | 209 | 422 | 49.1 ms | 25 | 127.9 ms | 580.1 ms | 908 ms |
 
-Each collaborator sends 16 incremental section edits to TexLab on a separate LaTeX manuscript. All 48 symbol replies per run contain the new title. The timing includes the round trip and the first request includes opening the document. Two collaborators also build three PDFs each with pdfLaTeX and XeLaTeX. The third writes and reads eight 256 KiB objects and verifies their hashes.
+The editors recorded all 1,389 characters. One key took longer than 50 ms to reach the editor. The next animation callback took longer than 50 ms on 39 occasions. This measures when Chrome can start the next frame. Display latency adds to that time.
 
-A 16 ms timer measures how long other work can wait in each tab. The Chelys dashboard records at most 7.9 ms of extra delay. The writer’s timer waits up to 187 ms while Chrome continues to deliver input. The frame measurements above show when the next animation callback runs. They do not measure the time for pixels to reach a physical display.
+Each tab also runs a 16 ms timer. The table shows the longest delay beyond that interval in the writer’s tab. The dashboard recorded up to 24.1 ms of extra delay. Chrome can keep handling keyboard input while a timer waits.
+
+Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 304 symbol replies contain the new section title. The first round trip includes opening that manuscript. In each run four editors also build three PDFs each, two using pdfLaTeX and two using XeLaTeX. The remaining editors each write and read eight 256 KiB objects and verify their hashes.
+
+Two repeats of the seven-editor run used the same source and network settings. Both delivered every character. A type check ran alongside the first repeat. The build tools were idle in the second. The difference between these runs includes variation in scheduling and network traffic.
+
+| Other work on the host | Keys | Keys over 50 ms | Slowest key | Frames over 50 ms | Writer timer peak |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Type checking | 354 | 7 | 62.7 ms | 61 | 554.1 ms |
+| Build tools idle | 354 | 4 | 64.1 ms | 35 | 364.2 ms |
 
 ## Reproduce the measurements
 
 The reference machine runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The runs use Node.js 24.13.1, Chrome 159, TexLab 5.25.1 (5.26.0 for the watcher repeats), lsp-ws-proxy 0.8.0 and TeX Live 2025. The browser harness loads the generated LyreLabs account, project and service modules. The dashboard uses the production Chelys frontend with a local RPC adapter. The shared project runs use a standalone CodeMirror editor. The keyboard runs load the complete IDE workspace in a virtual X11 display. Neither includes physical keyboard latency. The IDE tests use SILE 0.15.13, LilyPond 2.26.0, Quarto 1.10.18, Slidev 52.18.0, PreTeXt 2.57.0 and Sphinx 9.1.0. Emacs 30.2 supplies Org 9.7.11 for the Org 9.8.12 adapter.
 
-Follow the [Chelys build instructions](https://github.com/lyrelabs-app/chelys#benchmarks) and run these commands in the Chelys checkout. Seed 576 fixes the service assignments. The background setting starts the external tools with a Linux nice value of 10.
+Install `pdftotext` for the large source comparison. Follow the [Chelys build instructions](https://github.com/lyrelabs-app/chelys#benchmarks) and run these commands in the Chelys checkout. Seed 576 fixes the service assignments. The background setting starts the external tools with a Linux nice value of 10.
 
 ```sh
 export BENCHMARK_SEED=576 BENCHMARK_BACKGROUND=1
@@ -185,12 +195,12 @@ BENCHMARK_APP=texlyre BENCHMARK_ENGINE=pretext,org npm run benchmarks -- --ide -
 BENCHMARK_ENGINE=org BENCHMARK_SIZE=300 BENCHMARK_OUTPUT=benchmark-results/org-300 npm run benchmarks -- --ide
 BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 npm run benchmarks -- --ide
 BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 BENCHMARK_APP=texlyre npm run benchmarks -- --ide --wan
-BENCHMARK_ENGINE=org BENCHMARK_SIZE=600 npm run benchmarks -- --reviews --wan
-BENCHMARK_APP=texlyre BENCHMARK_SIZE=600 npm run benchmarks -- --reviews --wan
 for app in lyrelabs texlyre; do
-  BENCHMARK_APP="$app" BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 \
-    BENCHMARK_OUTPUT="benchmark-results/$app-org-1200" npm run benchmarks -- --reviews --wan
+  BENCHMARK_APP="$app" BENCHMARK_ENGINE=org BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=6 \
+    BENCHMARK_OUTPUT="benchmark-results/$app-org-2400" npm run benchmarks -- --reviews --wan
 done
+BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=7 \
+  BENCHMARK_OUTPUT=benchmark-results/texlyre-texlive-2400 npm run benchmarks -- --reviews --wan
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
 npm run benchmarks -- --document
 npm run benchmarks -- --file --wan
