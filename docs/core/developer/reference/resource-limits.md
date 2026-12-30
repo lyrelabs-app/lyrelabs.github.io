@@ -1,12 +1,35 @@
 # Resource budgets and portable limits
 
-The platform separates fixed portable file-format bounds from adaptive device-memory caches. Review the applicable limit before buffering payloads, retaining decoded bitmaps, spawning workers, or persisting archives. Values listed here document the normative code contracts (not user-configurable overrides).
+Core checks file sizes before importing a project, saving a snapshot or passing data to an engine. The same checks apply to browser storage, device folders and remote projects. Device memory determines cache sizes separately.
 
-Portable document caps are independent of device RAM, and single-read buffers are independent of total source size. Every portable archive must validate identically across browsers, device folders, Chelys services, IDE history, and project imports. Network protocol frames and untrusted-input complexity guards never vary with account settings, and exact scientific computations never silently degrade based on available memory.
+## Set limits for a build
+
+Set only the overrides a host needs in its `lyrelabs.app.ts`. For example, this host accepts projects up to 1 GiB and 5,000 entries.
+
+```ts
+limits: {
+    projectBytes: 1024 ** 3,
+    projectEntries: 5000,
+},
+```
+
+The CLI checks these values when it composes the app. Each value must be a positive integer within the default ceiling. The archive budget must cover the project budget and a companion must fit within the source budget. Rebuild the host to apply changes. Packs and account settings cannot change them.
+
+| Build option | Default | Applies to |
+| --- | ---: | --- |
+| `projectBytes`, `projectEntries` | 2 GiB, 10,000 | Unique file content and the number of files and directories |
+| `archiveBytes` | 2 GiB | Buffered archive output and decompression |
+| `modelBytes`, `evaluationBytes` | 2 GiB each | Model downloads and evaluation batches |
+| `historyBytes`, `recordingBytes` | 2 GiB each | Retained history and packet archives |
+| `mediaBytes`, `sourceBytes` | 128 MiB each | Media previews and editable session sources |
+| `companionBytes` | 20 MiB | Auxiliary files |
+| `editorBytes`, `gitBytes` | 2 MiB, 256 MiB | Text editing and Git transfers |
+
+A project can hold a binary file too large to open as editable text. A lower local budget can also prevent a collaborator from opening a project created elsewhere. Protocol frames, decoder safety checks and service limits still apply.
 
 ## Current allocation contracts
 
-A file project can contain 512 MiB of unique content. One file can use the whole budget. Revisions count identical objects once within each tree. Large typesetter inputs travel in acknowledged chunks of up to 1 MiB. The receiving bridge validates each file against its SHA-256 digest.
+A file project can contain 2 GiB of unique content. One file can use the whole budget. Revisions count identical objects once within each tree. Large typesetter inputs travel in acknowledged chunks of up to 1 MiB. The receiving bridge validates each file against its SHA-256 digest.
 
 Walkthrough clips retain a separate 128 MiB media budget per file. The publisher validates referenced media directly, prunes unused editor-owned attachments before committing snapshots, and leaves manually managed files, other guides, and prior revisions intact. Walkthrough manifests stay bounded to 24 guides, 24 steps per guide, and 4 MiB per JSON manifest so focus and callout timelines fit within the limit.
 
@@ -20,7 +43,7 @@ The table below summarizes representative limits across subsystems while the own
 
 | Subsystem | Policy | Rationale and follow-up direction |
 | --- | --- | --- |
-| Project files, IDE trees, session archives | Fixed portable bounds | 512 MiB of unique content per file tree, 288 MiB unique session content, and 20 MiB auxiliary files (excluding recordings) stay identical across storage backends. Link large originals directly to avoid embedding duplicate copies. |
+| Project files, IDE trees, session archives | Fixed portable bounds | 2 GiB of unique content per file tree, 288 MiB unique session content, and 20 MiB auxiliary files (excluding recordings) stay identical across storage backends. Link large originals directly to avoid embedding duplicate copies. |
 | Project archive export (`compat/project-archive.ts`) | Fixed 32 MiB optimization threshold | Avoids re-packing large local files solely for remote archive hash checks while still exporting remote revisions, targeting revision-identity comparisons next. |
 | Native datasets and record materialization | Fixed materialization cap with lazy range reads | Linked source size stays decoupled from copied record budgets. Extend range-backed consumers and leave RAM caps fixed. |
 | JSON/CSV codecs and lazy layouts | Fixed single-part and schema caps with adaptive caches | 64 MiB whole-file JSON/CSV parsing stays separate from dataset size because large tables stream through lazy layouts with stable page geometry. |
@@ -31,7 +54,7 @@ The table below summarizes representative limits across subsystems while the own
 | Presentation event metadata | Fixed schema bounds | 30-minute span, 80 ms event sampling, and 100 edited events keep manifests compact independently of video quality settings. |
 | Audio decode, image tensors, media clips | Fixed decoded pixel and PCM bounds | Offline Web Audio decodes complete buffers under 256 MiB encoded and decoded guards preflighted by duration and sample rate. Arbitrary-length audio requires streaming demuxing. |
 | NIfTI, FITS, point clouds, scientific arrays | Fixed exact computation limits | NIfTI enforces 64 MiB input, decompressed, and decoded bounds (16,777,216 float32 voxels). Support larger data through tiling or explicit preview downsampling without altering exact maths. |
-| Evaluation batches and reports | Fixed batch/report bounds | 512 MiB materialized batches and 100 MiB reports guard browser memory. Scale large evaluations via incremental batch persistence without dropping samples. |
+| Evaluation batches and reports | Fixed batch/report bounds | 2 GiB materialized batches and 100 MiB reports guard browser memory. Scale large evaluations via incremental batch persistence without dropping samples. |
 | Chat providers, attachments, threads | Fixed document and provider bounds | 16 MiB aggregate attachments and 2 MiB thread documents prevent runaway prompts. Reference project ranges directly to avoid inlining huge files. |
 | IDE search, editor, notebooks, runtimes | Bounded materialized buffers | Full-text search and notebook JSON materialize in memory, while large binaries belong in specialized viewers. |
 | Models and WASM assets | Fixed verified runtime constraints | Browser, WebGPU, engine, and package constraints vary per runtime and must not be bypassed with an unchecked toggle. |

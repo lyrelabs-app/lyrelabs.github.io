@@ -171,12 +171,37 @@ Each tab also runs a 16 ms timer. The table shows the longest delay beyond that 
 
 Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 304 symbol replies contain the new section title. The first round trip includes opening that manuscript. In each run four editors also build three PDFs each, two using pdfLaTeX and two using XeLaTeX. The remaining editors each write and read eight 256 KiB objects and verify their hashes.
 
-Two repeats of the seven-editor run used the same source and network settings. Both delivered every character. A type check ran alongside the first repeat. The build tools were idle in the second. The difference between these runs includes variation in scheduling and network traffic.
+### Larger review sessions
 
-| Other work on the host | Keys | Keys over 50 ms | Slowest key | Frames over 50 ms | Writer timer peak |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Type checking | 354 | 7 | 62.7 ms | 61 | 554.1 ms |
-| Build tools idle | 354 | 4 | 64.1 ms | 35 | 364.2 ms |
+Eight editors share 1,032,648 characters of LaTeX with 3,200 discussions. The first two runs use the same source and network settings. The writer holds a key until the PDF appears, so a faster build produces fewer key events.
+
+CodeMirror and Yjs apply each edit immediately. Once the file has unsaved edits, the IDE collects the latest draft for each file every 100 ms. Saving or leaving the editor flushes the queue. Long unwrapped lines can scroll horizontally without changing the width of the editor.
+
+<PlotlyChart
+  title="Keyboard and timer delays during a PDF build"
+  caption="The first two groups compare eight editors in TeXlyre. The larger runs use nine or ten editors with 400 discussions per editor. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
+  height={390}
+  data={[
+    {"type":"bar","name":"Key delivery","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[34.7,8.7,16.5,14.4,19.2]},
+    {"type":"bar","name":"Next frame","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[90.2,24.8,46,32.6,51.2]},
+    {"type":"bar","name":"Writer timer","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[188.8,23,45.9,30.2,47.9]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Delay (ms)"}}}
+/>
+
+| Run | Pages | Keys | Keys over 50 ms | Frames over 50 ms | Writer timer peak | Chelys timer peak |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TeXlyre · 8 before | 279 | 532 | 12 | 103 | 832 ms | 15.3 ms |
+| TeXlyre · 8 after | 279 | 528 | 0 | 2 | 169.3 ms | 13.6 ms |
+| TeXlyre · LaTeX · 9 | 314 | 495 | 2 | 20 | 672.2 ms | 15.9 ms |
+| LyreLabs · Org · 9 | 451 | 567 | 0 | 13 | 248.1 ms | 7 ms |
+| TeXlyre · LaTeX · 10 | 349 | 410 | 0 | 22 | 343.2 ms | 11.9 ms |
+
+All nine editors agreed on 1,281 proposed changes, 2,400 comments and their replies in each larger run. The LaTeX file contained 1,161,848 characters and the Org file contained 1,199,488. Every key reached the editor. With nine editors, the slowest key took 59.8 ms in TeXlyre and 34.9 ms in LyreLabs.
+
+In the ten-editor run, all copies of the 1,291,048-character source agreed on 1,425 proposed changes. The slowest key took 43.2 ms. TexLab returned the updated section titles in 1.15 seconds at p95.
+
+The writer’s timer still stalled occasionally. A repository check overlapped the nine-editor LaTeX run. Other work on the same machine can affect these peaks. Compare repeated runs on an idle host before estimating capacity.
 
 ## Reproduce the measurements
 
@@ -201,6 +226,14 @@ for app in lyrelabs texlyre; do
 done
 BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=7 \
   BENCHMARK_OUTPUT=benchmark-results/texlyre-texlive-2400 npm run benchmarks -- --reviews --wan
+for size in 3200 3600 4000; do
+  BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=$size \
+    BENCHMARK_EDITORS=$((size / 400)) BENCHMARK_BACKGROUND=1 \
+    BENCHMARK_OUTPUT="benchmark-results/texlyre-texlive-$size" npm run benchmarks -- --reviews --wan
+done
+BENCHMARK_APP=lyrelabs BENCHMARK_ENGINE=org BENCHMARK_SIZE=3600 BENCHMARK_EDITORS=9 \
+  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT=benchmark-results/lyrelabs-org-3600 \
+  npm run benchmarks -- --reviews --wan
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
 npm run benchmarks -- --document
 npm run benchmarks -- --file --wan
