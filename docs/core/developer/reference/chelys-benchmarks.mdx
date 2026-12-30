@@ -98,10 +98,10 @@ The TexLab test sends the same source as incremental edits to one open document.
 
 ## Typing during a build
 
-The collaborator opens the IDE without signing in to Chelys. An owner shares the typesetters through the project. The collaborator starts a PDF build over WebRTC and holds one key in the source editor for at least 12 seconds. Chrome receives keyboard events from X11 at 30 repeats per second. Across two batches covering seven engines, all 2,735 key presses appear in the editor. Of the 74 that take more than 50 ms to reach the next animation frame, 69 occur in the Org source.
+The collaborator opens the IDE without signing in to Chelys. An owner shares the typesetters through the project. The collaborator starts a PDF build over WebRTC and holds one key in the source editor for at least 12 seconds. Chrome receives keyboard events from X11 at 30 repeats per second. The first two batches cover seven engines before the scrolling change described below. All 2,735 key presses appear in the editor. Of the 74 that take more than 50 ms to reach the next animation frame, 69 occur in the Org source.
 
 <PlotlyChart
-  title="Keyboard input during PDF compilation"
+  title="Keyboard input during PDF compilation before the scrolling change"
   caption="Each pair shows the 95th percentile in one LyreLabs build. Both measurements start at the keyboard event timestamp. The second ends at the next animation frame callback, before the browser presents the frame."
   height={360}
   data={[
@@ -111,7 +111,7 @@ The collaborator opens the IDE without signing in to Chelys. An owner shares the
   layout={{"barmode":"group","xaxis":{"title":"Typesetter"},"yaxis":{"title":"Time from key press (ms)"}}}
 />
 
-The sources contain 300 numbered trials and an image of a damped wave. Slidev uses 30 slides and a title slide. LilyPond pairs each trial with four bars of rest. Quarto runs Python to display the image and plot a second series. The first preview measures the time from the IDE’s file transfer prompt to the first full-size PDF canvas. The second build uses the original snapshot on the same service. Changes made during the first build leave its preview marked as stale.
+The sources in the first two batches contain 300 numbered trials and an image of a damped wave. Slidev uses 30 slides and a title slide. LilyPond pairs each trial with four bars of rest. Quarto runs Python to display the image and plot a second series. The first preview measures the time from the IDE’s file transfer prompt to the first full-size PDF canvas. The second build uses the original snapshot on the same service. Changes made during the first build leave its preview marked as stale.
 
 | Typesetter | PDF pages | First preview (s) | Second PDF build (s) | Other outputs checked |
 | --- | ---: | ---: | ---: | --- |
@@ -131,7 +131,42 @@ In **Tools** → **Run file** → **Compiler settings**, the test turns **Execut
 
 A TeXlyre run with the simulated WAN spends much of each keystroke scanning unchanged PreTeXt lines. Core now reuses tokens when the line and its incoming grammar state match. The time to deliver a key at p95 falls from 22.5 to 4.3 ms in the repeat. The next frame takes 72.4 ms at p95 before the change and 25.8 ms afterwards. Four of the 357 events in the repeat still wait more than 50 ms for the next frame.
 
-The Org source has an inline image on a line about 38,000 characters long. During typing, Chrome spends much of each frame measuring the unwrapped text. With word wrap off, the next frame takes 69.8 ms at p95 and 69 of 357 keys wait over 50 ms. With word wrap on, p95 falls to 20.3 ms and two of 357 keys wait over 50 ms. A second unwrapped run records 76.7 ms at p95. All three runs produce a 39-page PDF. The runner switches to continuous scrolling and checks the canvas and text layer on the last, middle and first pages.
+The Org file embeds an image on a line about 38,000 characters long. Typing in the paragraph below it used to make the editor rebuild part of that line on every keystroke. With word wrap off, 69 of 357 keys waited over 50 ms for the next frame. Core now checks whether the caret needs to scroll before moving the visible range. Editing a partially displayed line still uses CodeMirror’s own scrolling. On the same 39-page file, the next frame now takes 19.5 ms at p95, down from 69.8 ms. Two of 357 keys wait over 50 ms.
+
+The larger Org file contains 1,200 trials and the same image. Both editors keep word wrap off. The runner checks the inserted text, caret position and PDF canvas and text layer on the last, middle and first pages.
+
+| Editor | Link | Pages | Keys | Key delivery p95 | Next frame p95 | Frames over 50 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| LyreLabs | Local | 151 | 357 | 3.3 ms | 19.5 ms | 2 |
+| TeXlyre | Simulated WAN | 151 | 357 | 4.2 ms | 23.0 ms | 4 |
+
+### Shared reviews during a build
+
+Three collaborators open one source file with **Track changes** enabled and the review panel visible. One holds a key while compiling. The other two replace text in ten different paragraphs each. The source and reviews travel through Yjs over WebSocket. All three use the owner’s Chelys services over WebRTC without signing in to the host.
+
+Each run starts with one proposed change and two comments per three discussions. Each comment has a reply. After typing, the runner compares the text, proposals, discussion anchors and replies across the three editors. It checks that each quote still matches its range and that the last discussion is reachable. All three editors agree on the original discussions and 21 new proposals in each run.
+
+<PlotlyChart
+  title="Typing with the review panel open"
+  caption="Time from the keyboard event to its handler and the next animation frame at p95. Each label gives the editor, source format and initial number of discussions. All four runs use the simulated WAN with word wrap off."
+  height={390}
+  data={[
+    {"type":"bar","name":"Editor receives key","x":["LyreLabs · Org · 600","TeXlyre · LaTeX · 600","LyreLabs · Org · 1,200","TeXlyre · Org · 1,200"],"y":[7.5,6.7,9.9,6.5]},
+    {"type":"bar","name":"Next frame","x":["LyreLabs · Org · 600","TeXlyre · LaTeX · 600","LyreLabs · Org · 1,200","TeXlyre · Org · 1,200"],"y":[28.1,25.7,32.1,25.9]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Time from key press (ms)"}}}
+/>
+
+| Editor and file | Discussions | Pages | Keys | Slowest key delivery | Frames over 50 ms | Slowest frame | TexLab p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LyreLabs · Org | 600 | 76 | 357 | 37.7 ms | 6 | 95.5 ms | 399 ms |
+| TeXlyre · LaTeX | 600 | 53 | 357 | 29.2 ms | 3 | 57.1 ms | 423 ms |
+| LyreLabs · Org | 1,200 | 151 | 357 | 32.4 ms | 9 | 79.9 ms | 597 ms |
+| TeXlyre · Org | 1,200 | 151 | 357 | 31.7 ms | 3 | 75.2 ms | 566 ms |
+
+Each collaborator sends 16 incremental section edits to TexLab on a separate LaTeX manuscript. All 48 symbol replies per run contain the new title. The timing includes the round trip and the first request includes opening the document. Two collaborators also build three PDFs each with pdfLaTeX and XeLaTeX. The third writes and reads eight 256 KiB objects and verifies their hashes.
+
+A 16 ms timer measures how long other work can wait in each tab. The Chelys dashboard records at most 7.9 ms of extra delay. The writer’s timer waits up to 187 ms while Chrome continues to deliver input. The frame measurements above show when the next animation callback runs. They do not measure the time for pixels to reach a physical display.
 
 ## Reproduce the measurements
 
@@ -147,7 +182,15 @@ npm run benchmarks -- --clients=20 --wan
 BENCHMARK_WORKER_CPUS=3-7,11-15 npm run benchmarks -- --clients=20 --wan
 BENCHMARK_ENGINE=pretext,sile,sphinx,org,slidev,lilypond,quarto npm run benchmarks -- --ide
 BENCHMARK_APP=texlyre BENCHMARK_ENGINE=pretext,org npm run benchmarks -- --ide --wan
-BENCHMARK_ENGINE=org BENCHMARK_WRAP=1 npm run benchmarks -- --ide
+BENCHMARK_ENGINE=org BENCHMARK_SIZE=300 BENCHMARK_OUTPUT=benchmark-results/org-300 npm run benchmarks -- --ide
+BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 npm run benchmarks -- --ide
+BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 BENCHMARK_APP=texlyre npm run benchmarks -- --ide --wan
+BENCHMARK_ENGINE=org BENCHMARK_SIZE=600 npm run benchmarks -- --reviews --wan
+BENCHMARK_APP=texlyre BENCHMARK_SIZE=600 npm run benchmarks -- --reviews --wan
+for app in lyrelabs texlyre; do
+  BENCHMARK_APP="$app" BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 \
+    BENCHMARK_OUTPUT="benchmark-results/$app-org-1200" npm run benchmarks -- --reviews --wan
+done
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
 npm run benchmarks -- --document
 npm run benchmarks -- --file --wan
