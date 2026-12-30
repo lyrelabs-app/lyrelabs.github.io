@@ -9,6 +9,7 @@
         "developer/index.md",
         "developer/reference/asset-downloads.md",
         "developer/reference/behaviour-defaults.md",
+        "developer/reference/chelys-benchmarks.mdx",
         "developer/reference/flow-coverage.md",
         "developer/reference/import-compatibility.mdx",
         "developer/reference/localization.md",
@@ -59,6 +60,10 @@
         "developer/reference/behaviour-defaults.md": {
             "category": "Contracts and resources",
             "order": 20
+        },
+        "developer/reference/chelys-benchmarks.mdx": {
+            "category": "Platform",
+            "order": 65
         },
         "developer/reference/flow-coverage.md": {
             "category": "Contracts and resources",

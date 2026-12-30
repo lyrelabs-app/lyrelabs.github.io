@@ -365,6 +365,9 @@ try {
                 assert.equal(item.collides, false, `Title collided with legend on "${item.title}"`);
             }
         };
+        await go('/docs/developer/reference/chelys-benchmarks/', '.plotly-canvas svg.main-svg');
+        await checkPlotlyCharts();
+        await save('bench-chelys');
         if (enabled('texlyre')) {
             await go('/docs/user/latex/', '.runnable-code');
             assert.ok(

@@ -198,7 +198,7 @@ function CodeRunner({
             if (/^(ts|typescript)$/.test(language)) {
                 const ts = await loadTsCompiler(compilerUrl);
                 const result = ts.transpileModule(source, {
-                    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+                    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
                     reportDiagnostics: true,
                 });
                 const errors =

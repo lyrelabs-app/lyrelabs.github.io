@@ -1,0 +1,117 @@
+# Chelys benchmarks
+
+<div className="benchmark-stats">
+  <div className="benchmark-stat"><strong>300</strong><span>Concurrent service sessions on one host</span></div>
+  <div className="benchmark-stat"><strong>15</strong><span>Projects with identical text on every client</span></div>
+  <div className="benchmark-stat"><strong>2.7 ms</strong><span>Editor dispatch time at p95 with 20 collaborators</span></div>
+  <div className="benchmark-stat"><strong>309.3 MiB</strong><span>Peak daemon memory during the 300 requests</span></div>
+</div>
+
+Three LyreLabs clients share one Chelys account. Each publishes five projects to the same 20 collaborators. Each collaborator opens one WebRTC service session per project, then sends all 15 requests together. The 300 sessions use 23 browser contexts for the owners and collaborators, plus a separate Chelys dashboard.
+
+The request mix includes 46 TexLab symbol queries, 26 pdfLaTeX jobs, 27 XeLaTeX jobs, 99 storage round trips and 102 SHA-256 requests. All 300 finish in 16.26 seconds. Storage takes the longest. Each storage client writes and reads 256 KiB, so those requests alone move 49.5 MiB across the shared link.
+
+<PlotlyChart
+  title="Time to finish a request at p95"
+  caption="Each group shows the 95th percentile for one operation. Timing starts after the WebRTC channels open. A storage request includes the write, read and checksum check."
+  height={360}
+  data={[
+    {"type":"bar","name":"Local 150","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.286,0.291,2.076,1.65,2.193]},
+    {"type":"bar","name":"WAN 150","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[1.124,0.26,2.192,1.81,7.502]},
+    {"type":"bar","name":"WAN 300","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.858,1.3,4.156,4.176,16.257]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Service"},"yaxis":{"title":"Request time (s)"}}}
+/>
+
+## Shared projects and typing
+
+With ten collaborators, the storage round trip at p95 takes 2.19 seconds locally and 7.50 seconds over the simulated wide area network (WAN). Both runs use the same service assignments. Linux netem applies a 100 Mbit/s limit, 30 ms of delay per direction, 4 ms of jitter and 0.1% random packet loss. Signalling, project updates and WebRTC traffic share that link. The connections between Chelys and its local tools stay on the host.
+
+Each collaborator inserts 12 characters in each project at 120 ms intervals. The three owners type in separate 14,500-line documents at the same time. CodeMirror applies the local edits to the same Yjs text that receives remote changes. The runner checks the contribution of each writer and compares the final SHA-256 digest of each document across all its replicas.
+
+<PlotlyChart
+  title="Editor and browser delays at p95"
+  caption="The owner series uses the highest p95 of the three owner tabs. In the split run, ten logical processors are available to collaborators and external tools."
+  height={360}
+  data={[
+    {"type":"bar","name":"Editor dispatch","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[1.8,2.3,2.7,2.1]},
+    {"type":"bar","name":"Owner timer","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[2.1,2,4.2,2.1]},
+    {"type":"bar","name":"Dashboard timer","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[0.1,0.2,0.2,0.3]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Network and session count"},"yaxis":{"title":"Time (ms)"}}}
+/>
+
+The editor measurement covers synchronous dispatch. A separate 16 ms timer measures scheduling delay in each browser context. At 300 sessions, 1718 owner edits reach the shared documents. The slowest dispatch takes 45.4 ms. The owner tabs record 25 timer delays above 50 ms, with a maximum of 286.3 ms. A short dispatch time can coincide with a long wait before the browser handles input.
+
+| Run | Edits | Longest dispatch (ms) | Owner timer max (ms) | Dashboard timer max (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Local 150 | 881 | 42.8 | 130.3 | 34 |
+| WAN 150 | 878 | 14.2 | 115.9 | 10 |
+| WAN 300 | 1718 | 45.4 | 286.3 | 4.2 |
+| WAN 300 split | 1733 | 17.7 | 82.6 | 11.5 |
+
+## Host and tool processes
+
+| Run | Daemon RSS (MiB) | Daemon CPU (%) | Loop delay (ms) | Group PSS (MiB) | Mean cores |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Local 150 | 165.1 | 66.0 | 53.6 | 2688.8 | 4.7 |
+| WAN 150 | 203.2 | 46.2 | 54.6 | 3449.2 | 4.8 |
+| WAN 300 | 309.3 | 84.7 | 101.9 | 6218.9 | 6.4 |
+| WAN 300 split | 302.4 | 54.4 | 57.9 | 7702.2 | 6.9 |
+
+The daemon samples its resident memory and CPU once per second. CPU percentages use one logical processor as 100%. The loop column gives the maximum event loop delay with a 10 ms sampling interval. Group memory and average CPU usage include the browsers, compilers, language servers, local services and the runner. Linux proportional set size (PSS) divides shared pages among processes. The sampling window starts at dispatch and ends after the last job and at least eight seconds of editing. Shorter peaks can fall between samples.
+
+The split run limits the collaborator browser and external tools to five physical cores. The operating system can schedule the owners, dashboard and Chelys on all eight. The maximum owner timer delay changes from 286.3 to 82.6 ms and the requests finish in 15.50 seconds. The shared machine still contributes to the observed delays.
+
+### File watcher limit
+
+A second assignment (seed 719) opens 74 TexLab sessions. In two trials, 68 language servers answer and six exit during file watcher initialization. TexLab reports `Too many open files`. Linux allows 128 inotify instances per user on this machine, and other processes use about 60 before the test. The daemon stays available, the other 226 requests finish and all 15 projects converge.
+
+When sizing a host, count language server processes separately from open channels. Check `/proc/sys/fs/inotify/max_user_instances` and the other processes running under the same account. A workload with more language servers can reach the watcher limit before it reaches the memory limit.
+
+## Single file transfers
+
+The input is the TeXlyre `texlive-extra.data` archive (341,568,560 bytes). Both routes use the same storage bridge and a temporary filesystem backend. The direct route connects to its WebSocket. The second route uses the service that a project owner shares through Chelys. Each upload writes one object in 256 KiB frames. The reader checks its length and SHA-256 digest after the download.
+
+<PlotlyChart
+  title="Transfer time for one 325.7 MiB file"
+  caption="The three local runs use the same input and backend. Each bar shows the median for one direction."
+  height={320}
+  data={[
+    {"type":"bar","name":"Direct WebSocket","x":["Upload","Download"],"y":[2.91,4.194]},
+    {"type":"bar","name":"Chelys WebRTC","x":["Upload","Download"],"y":[9.091,5.821]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Transfer direction"},"yaxis":{"title":"Time (s)"}}}
+/>
+
+The median round trip takes 7.105 seconds on the direct connection and 15.463 seconds through Chelys. The initial hash pass precedes timing. Download time includes verification. The benchmark streams the storage protocol directly, so the result applies to the bridge and transport. The buffered Core storage client and portable project format have separate limits.
+
+One additional WebRTC transfer uses the simulated WAN. Upload takes 507.7 seconds (5.38 Mbit/s of payload) and download takes 489.0 seconds (5.59 Mbit/s). The digest matches and the daemon peaks at 165.9 MiB of resident memory. The 100 Mbit/s setting caps the link rate. Packet loss, jitter and retransmissions affect the payload rate. The documentation build shares the machine during this single integrity check, so use the three local runs for the direct comparison.
+
+## Large source document
+
+A 208 MiB LaTeX file contains 212,992 comment lines and a final section. Native pdfLaTeX produces a one-page PDF in 1.228 seconds. The [portable file limit](./resource-limits.md) is 128 MiB, so Core rejects this file before remote compilation. The test also checks the rejection of a single oversized transport message.
+
+The TexLab test sends the same source as incremental edits to one open document. Each edit waits for a symbol response before the next one starts. TexLab returns the final section after 19.859 seconds. This input measures source transfer and parsing with very little page layout work. An illustrated document of the same size has different rendering costs.
+
+## Reproduce the measurements
+
+The reference machine runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The runs use Node.js 24.13.1, Chrome 159, TexLab 5.25.1, lsp-ws-proxy 0.8.0 and TeX Live 2025. The browser harness loads the generated LyreLabs account, project and service modules. The dashboard uses the production Chelys frontend with a local RPC adapter. The measurements exclude the native window manager, full IDE layout and physical keyboard latency.
+
+Follow the [Chelys build instructions](https://github.com/lyrelabs-app/chelys#benchmarks) and run these commands in the Chelys checkout. Seed 576 fixes the service assignments. The background setting starts the external tools with a Linux nice value of 10.
+
+```sh
+export BENCHMARK_SEED=576 BENCHMARK_BACKGROUND=1
+npm run benchmarks -- --clients=10
+npm run benchmarks -- --clients=10 --wan
+npm run benchmarks -- --clients=20 --wan
+BENCHMARK_WORKER_CPUS=3-7,11-15 npm run benchmarks -- --clients=20 --wan
+unset BENCHMARK_SEED BENCHMARK_BACKGROUND
+npm run benchmarks -- --document
+npm run benchmarks -- --file --wan
+for run in 1 2 3; do
+  BENCHMARK_OUTPUT="benchmark-results/file-$run" npm run benchmarks -- --file
+done
+```
+
+Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. To repeat the watcher test, run `BENCHMARK_SEED=719 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.
