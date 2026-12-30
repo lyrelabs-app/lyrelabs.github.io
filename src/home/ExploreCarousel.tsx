@@ -129,9 +129,7 @@ export default function ExploreCarousel() {
                 )}
             </div>
             <figcaption>
-                <CarouselControls items={examples} index={index} select={select}>
-                    <strong>{example.caption}</strong>
-                </CarouselControls>
+                <CarouselControls items={examples} index={index} select={select} />
                 <div className="lab-demo-action">
                     {example.id === 'arm' ? (
                         <label>Elbow

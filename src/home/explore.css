@@ -51,7 +51,7 @@
 .lab-demo[data-status=error] .lab-demo-stage {visibility:hidden}
 .lab-demo figcaption {max-width:490px;margin:auto}
 .lab-demo .carousel-toolbar {border:0;padding:0 8px}
-.lab-demo .carousel-caption {display:block;font-size:1.06rem;color:var(--lyre-text)}
+.lab-demo .carousel-caption {font-weight:700;font-size:1.06rem;color:var(--lyre-text)}
 .lab-demo .carousel-dots {padding:0}
 .lab-demo .carousel-dots button {height:30px;padding-block:13px}
 .lab-demo .lab-demo-action, .lab-demo-action label, .lab-demo-action [role=group] {

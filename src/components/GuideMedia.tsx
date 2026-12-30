@@ -532,11 +532,10 @@ export function WorkspaceCarousel() {
     );
 }
 
-export function CarouselControls({ items, index, select, children }: {
+export function CarouselControls({ items, index, select }: {
     items: readonly { id: string; caption: string }[];
     index: number;
     select(index: number): void;
-    children?: React.ReactNode;
 }) {
     return (
         <>
@@ -553,7 +552,7 @@ export function CarouselControls({ items, index, select, children }: {
                     </button>
                 )}
                 <div className="carousel-caption" aria-live="polite" aria-atomic="true">
-                    {children ?? items.map(({ id, caption }, i) => (
+                    {items.map(({ id, caption }, i) => (
                         <span key={id} aria-hidden={i !== index}>
                             {caption}
                         </span>
