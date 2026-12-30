@@ -173,35 +173,40 @@ Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 3
 
 ### Larger review sessions
 
-Eight editors share 1,032,648 characters of LaTeX with 3,200 discussions. The first two runs use the same source and network settings. The writer holds a key until the PDF appears, so a faster build produces fewer key events.
+Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the review changes. Both use Core `ffcc853` as the baseline. The writer holds a key until the PDF appears, so the number of key events depends on build time.
 
-CodeMirror and Yjs apply each edit immediately. Once the file has unsaved edits, the IDE collects the latest draft for each file every 100 ms. Saving or leaving the editor flushes the queue. Long unwrapped lines can scroll horizontally without changing the width of the editor.
+The review panel maps discussions in source order. For each unchanged span of text, it calculates how far the discussions moved in characters and lines. It checks changed discussions against their Yjs anchors. Review decisions still check the live source. A change in offset alone leaves the contents of a discussion card unchanged.
 
 <PlotlyChart
   title="Keyboard and timer delays during a PDF build"
-  caption="The first two groups compare eight editors in TeXlyre. The larger runs use nine or ten editors with 400 discussions per editor. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
+  caption="Each pair compares 12 editors in TeXlyre. The last two use a larger LaTeX document and an Org document. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
   height={390}
   data={[
-    {"type":"bar","name":"Key delivery","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[34.7,8.7,16.5,14.4,19.2]},
-    {"type":"bar","name":"Next frame","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[90.2,24.8,46,32.6,51.2]},
-    {"type":"bar","name":"Writer timer","x":["Before · 8","After · 8","TeXlyre · 9","LyreLabs · 9","TeXlyre · 10"],"y":[188.8,23,45.9,30.2,47.9]}
+    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[30.6,20.1,53,24.9,38.1,25.5]},
+    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[88.3,86,141,93.5,120.7,76.9]},
+    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[80.3,115.6,130.9,162.2,198.2,85.9]}
   ]}
   layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Delay (ms)"}}}
 />
 
-| Run | Pages | Keys | Keys over 50 ms | Frames over 50 ms | Writer timer peak | Chelys timer peak |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TeXlyre · 8 before | 279 | 532 | 12 | 103 | 832 ms | 15.3 ms |
-| TeXlyre · 8 after | 279 | 528 | 0 | 2 | 169.3 ms | 13.6 ms |
-| TeXlyre · LaTeX · 9 | 314 | 495 | 2 | 20 | 672.2 ms | 15.9 ms |
-| LyreLabs · Org · 9 | 451 | 567 | 0 | 13 | 248.1 ms | 7 ms |
-| TeXlyre · LaTeX · 10 | 349 | 410 | 0 | 22 | 343.2 ms | 11.9 ms |
+| Run | Pages | Keys | Delivery over 50 ms | Keys waiting over 50 ms for a frame | Writer peak (ms) | Reviewer peak (ms) | Chelys peak (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before A | 418 | 747 | 12 | 136 | 713.9 | 633.5 | 24 |
+| After A | 418 | 978 | 7 | 173 | 676.2 | 275.6 | 20.1 |
+| Before B | 418 | 826 | 53 | 229 | 1815.6 | 596.7 | 37.1 |
+| After B | 418 | 778 | 9 | 159 | 693 | 279.8 | 16.7 |
+| TeXlyre · 13 | 453 | 806 | 26 | 220 | 875.1 | 417.6 | 32.2 |
+| LyreLabs · 12 | 601 | 793 | 7 | 92 | 798.3 | 359.8 | 23.6 |
 
-All nine editors agreed on 1,281 proposed changes, 2,400 comments and their replies in each larger run. The LaTeX file contained 1,161,848 characters and the Org file contained 1,199,488. Every key reached the editor. With nine editors, the slowest key took 59.8 ms in TeXlyre and 34.9 ms in LyreLabs.
+Key delivery and the next frame were faster at p95 in both pairs. The longest timer delays fell for the writer and reviewers, but the writer’s p95 timer delay increased in both pairs. The writer’s timer runs until the last service finishes, including any time after key release. The proportion of time spent typing varies with the PDF build.
 
-In the ten-editor run, all copies of the 1,291,048-character source agreed on 1,425 proposed changes. The slowest key took 43.2 ms. TexLab returned the updated section titles in 1.15 seconds at p95.
+The reviewer peak is the longest timer delay across all other editors. The frame measurement ends at the next animation callback. Several keys can share a frame. All browsers and compilers share one machine, so the measurements include competition for CPU time.
 
-The writer’s timer still stalled occasionally. A repository check overlapped the nine-editor LaTeX run. Other work on the same machine can affect these peaks. Compare repeated runs on an idle host before estimating capacity.
+With four editors on the same 418-page document, the writer’s p95 timer delay went from 14.3 to 15.5 ms. The next frame took 18.8 and 19.7 ms at p95. No key took more than 50 ms to reach the editor. The four-editor run also starts fewer compiler and language server jobs, so it measures the combined effect of fewer editors and less service traffic.
+
+The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 4,928 keys across the six runs reached the shared files.
+
+In the 13-editor run, peak proportional set size across all processes was 8.09 GiB. Over the busiest ten consecutive one-second sampling intervals, those processes used 13.8 logical CPUs on average. Chelys itself peaked at 176 MiB of resident memory. The writer’s longest timer delay was 875 ms, and 220 of 806 key events waited more than 50 ms for a frame.
 
 ## Reproduce the measurements
 
@@ -226,13 +231,17 @@ for app in lyrelabs texlyre; do
 done
 BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=7 \
   BENCHMARK_OUTPUT=benchmark-results/texlyre-texlive-2400 npm run benchmarks -- --reviews --wan
-for size in 3200 3600 4000; do
+BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=4800 BENCHMARK_EDITORS=4 \
+  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT="benchmark-results/texlyre-four-${RUN_ID:-1}" \
+  npm run benchmarks -- --reviews --wan
+# Change RUN_ID for each repeat to keep the previous measurements.
+for size in 4800 5200; do
   BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=$size \
     BENCHMARK_EDITORS=$((size / 400)) BENCHMARK_BACKGROUND=1 \
-    BENCHMARK_OUTPUT="benchmark-results/texlyre-texlive-$size" npm run benchmarks -- --reviews --wan
+    BENCHMARK_OUTPUT="benchmark-results/texlyre-texlive-$size-${RUN_ID:-1}" npm run benchmarks -- --reviews --wan
 done
-BENCHMARK_APP=lyrelabs BENCHMARK_ENGINE=org BENCHMARK_SIZE=3600 BENCHMARK_EDITORS=9 \
-  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT=benchmark-results/lyrelabs-org-3600 \
+BENCHMARK_APP=lyrelabs BENCHMARK_ENGINE=org BENCHMARK_SIZE=4800 BENCHMARK_EDITORS=12 \
+  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT=benchmark-results/lyrelabs-org-4800 \
   npm run benchmarks -- --reviews --wan
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
 npm run benchmarks -- --document
