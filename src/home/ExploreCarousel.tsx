@@ -21,7 +21,7 @@ const examples = [
     { id: 'lorenz', caption: 'Lorenz attractor', viewerId: 'graph.plotly',
         hint: 'Drag a box to zoom in. Double-click to reset.' },
     { id: 'novel', caption: 'Les Misérables', viewerId: 'network.relationships',
-        file: 'novel.network.json', hint: 'Point to a character to see who appears with them.' },
+        file: 'novel.network.json', hint: 'Tap a character or a line. Numbers count coappearances.' },
     { id: 'sky', caption: 'Hubble eXtreme Deep Field', viewerId: 'image.deep-zoom',
         file: 'hubble_deep_field.jpg', hint: 'Pinch or scroll to zoom. Drag to explore the galaxies.' },
 ] as const;

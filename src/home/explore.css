@@ -16,9 +16,9 @@
 }
 .lab-demo-stage {
     overflow: hidden;
-    mask-image: radial-gradient(ellipse, black 51%, transparent 72%);
 }
 .lab-demo-stage > .lyre-viewer-host {
+    mask-image: radial-gradient(ellipse, black 51%, transparent 72%);
     --bg: transparent;
     --panel: transparent;
     --surface: transparent;
@@ -36,6 +36,12 @@
 }
 .lab-demo-stage .deep-zoom-surface {transform: scale(1.62)}
 .lab-demo-stage [data-example=arm] .spatial-scene-surface {transform: scale(1.16)}
+.lab-demo-stage [data-example=novel] {
+    --bg: var(--lyre-bg);
+    mask-image: linear-gradient(transparent, black 6px, black calc(100% - 6px), transparent),
+        linear-gradient(to right, transparent, black 6px, black calc(100% - 6px), transparent);
+    mask-composite: intersect;
+}
 .lab-demo-loader,.lab-demo-error {
     position:absolute;
     inset:0;
