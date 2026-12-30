@@ -5,10 +5,11 @@ import type { Config } from '@docusaurus/types';
 import { themes } from 'prism-react-renderer';
 
 import { version } from './package.json';
+import branding from './src/generated/branding.json';
 import navigation from './src/generated/navigation.json';
 import pluginList from './src/generated/plugins.json';
 
-const appIcon = process.env.LYRELABS_DOCS_ICON || 'img/lyrelabs.png';
+const configOrigin = process.env.LYRELABS_DOCS_URL || 'http://localhost:3000';
 const appTitle = process.env.LYRELABS_DOCS_TITLE || 'LyreLabs';
 const appUrl = process.env.LYRELABS_APP_URL || 'http://localhost:8000';
 const baseUrl = '/' + (process.env.LYRELABS_DOCS_BASE_URL || '').replace(/^\/+|\/+$/g, '');
@@ -24,9 +25,9 @@ const config: Config = {
     ]),
     title: appTitle,
     tagline: process.env.LYRELABS_DOCS_TAGLINE || 'Research workspace documentation',
-    url: process.env.LYRELABS_DOCS_URL || 'http://localhost:3000',
+    url: configOrigin,
     baseUrl: baseUrl === '/' ? '/' : baseUrl + '/',
-    favicon: appIcon,
+    favicon: branding.srcDark ? undefined : branding.icon,
     trailingSlash: true,
     onBrokenLinks: 'throw',
     markdown: { format: 'detect', hooks: { onBrokenMarkdownLinks: 'throw' } },
@@ -71,7 +72,7 @@ const config: Config = {
         colorMode: { defaultMode: 'dark', respectPrefersColorScheme: true },
         navbar: {
             title: appTitle,
-            logo: { alt: appTitle, src: appIcon },
+            logo: { alt: appTitle, src: branding.src, srcDark: branding.srcDark ?? undefined },
             items: [
                 { type: 'docSidebar', sidebarId: 'user', position: 'left', label: 'User guide' },
                 {
@@ -120,6 +121,9 @@ const config: Config = {
                 {
                     title: 'Resources',
                     items: [
+                        ...(process.env.LYRELABS_DOCS_SHARED_RUNTIME === '1' && baseUrl !== '/'
+                            ? [{ label: 'LyreLabs home', href: configOrigin, target: '_self' }]
+                            : []),
                         { label: 'Download and install', to: '/download' },
                         { label: 'Settings and plugins', to: '/docs/user/settings-and-plugins' },
                         { label: 'Attributions', to: '/docs/user/attributions' },

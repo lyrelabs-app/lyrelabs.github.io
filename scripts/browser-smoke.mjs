@@ -78,21 +78,34 @@ try {
                 const carousel = document.querySelector('.workspace-carousel');
                 if (!carousel) return [];
                 const states = [];
-                for (const dot of carousel.querySelectorAll('.carousel-dots button')) {
+                const select = async (dot) => {
                     dot.click();
                     await new Promise(requestAnimationFrame);
-                    const image = carousel.querySelector('img');
+                    const end = performance.now() + 10000;
+                    while (carousel.querySelector('[aria-busy=true]')) {
+                        if (performance.now() > end) throw Error('Preview did not load');
+                        await new Promise(requestAnimationFrame);
+                    }
+                    if (carousel.querySelector('[role=status]')) throw Error('Preview unavailable');
+                    const image = carousel.querySelector('.preview-stack > div:last-of-type img');
                     await image.decode();
+                    return image;
+                };
+                for (const dot of carousel.querySelectorAll('.carousel-dots button')) {
+                    const image = await select(dot);
                     states.push({
                         caption: carousel.querySelector('.carousel-caption [aria-hidden=false]')?.innerText,
                         label: dot.getAttribute('aria-label'),
+                        src: image.src,
                         alt: image.alt,
                         height: carousel.offsetHeight,
                     });
                 }
-                carousel.querySelector('.carousel-dots button')?.click();
+                const first = carousel.querySelector('.carousel-dots button');
+                if (first) await select(first);
                 return states;
             })()`);
+            assert.equal(new Set(states.map(({ src }) => src)).size, states.length);
             for (const state of states) {
                 assert.equal(state.caption, state.label);
                 assert.notEqual(state.caption, state.alt);
@@ -128,7 +141,7 @@ try {
         await checkCarousel();
         if (await page.evaluate('document.querySelectorAll(".carousel-dots button").length > 1')) {
             const preview = await page.evaluate(`(async () => {
-                const image = document.querySelector('.workspace-carousel img');
+                const image = document.querySelector('.preview-stack > div:last-of-type img');
                 await image.decode();
                 const link = image.closest('a');
                 return {
@@ -155,7 +168,7 @@ try {
             } else assert.equal(preview.fit, 'contain');
             await page.evaluate('document.querySelector("[aria-label=\'Next preview\']").click()');
             await wait(
-                `document.querySelector(".workspace-carousel img").src!==${JSON.stringify(preview.src)}`,
+                `document.querySelector(".preview-stack > div:last-of-type img").src!==${JSON.stringify(preview.src)}`,
             );
         }
         await go('/docs/user/getting-started/', '.theme-doc-markdown');

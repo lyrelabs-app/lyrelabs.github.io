@@ -8,6 +8,18 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { guideColours, palettes } from './palettes.mjs';
 import { coreScript, docsRootFor, scoped, siteDir, sourceRoot, sources } from './sources.mjs';
 
+async function guideBranding(themes, pair) {
+    const icon = process.env.LYRELABS_DOCS_ICON || 'img/lyrelabs.svg';
+    if (process.env.LYRELABS_DOCS_ICON && process.env.LYRELABS_DOCS_TINT_LOGO !== 'true')
+        return { icon, src: icon, srcDark: null };
+    const svg = await readFile(join(siteDir, 'static', icon), 'utf8');
+    const tinted = (id) => {
+        const { accent } = themes.find((theme) => theme.id === id).colours;
+        return 'data:image/svg+xml,' + encodeURIComponent(svg.replaceAll('currentColor', accent));
+    };
+    return { icon, src: tinted(pair.light), srcDark: tinted(pair.dark) };
+}
+
 const destination = join(siteDir, '.synced-docs');
 const staging = await mkdtemp(destination + '-');
 const metadata = join(siteDir, 'src/generated');
@@ -237,6 +249,7 @@ try {
         : (await import(pathToFileURL(join(sourceRoot(sources.find(({ id }) => id === 'core')), 'lyrelabs.app.ts')).href)).default.defaultTheme.system;
     await writeFile(join(metadata, 'theme.css'), guideColours(themes, pair));
     for (const [name, values] of [
+        ['branding', await guideBranding(themes, pair)],
         ['docs-owners', owners],
         ['palettes', themes],
         ['navigation', navigation],

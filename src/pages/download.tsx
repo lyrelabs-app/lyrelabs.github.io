@@ -7,6 +7,8 @@ import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import React from 'react';
 
+import BrandMark from '../components/BrandMark';
+
 export default function Download() {
     const user = useBaseUrl('downloads/lyrelabs-user-guide.zip');
     const dev = useBaseUrl('downloads/lyrelabs-developer-reference.zip');
@@ -20,30 +22,52 @@ export default function Download() {
             description={`Install ${title} and take the guides offline.`}
         >
             <main className="download-page">
-                <h1>Download and install</h1>
-                <p className="home-description">
-                    Open {title} in your browser or build it locally. Download the guides to read
-                    them offline.
-                </p>
+                <div className="download-title">
+                    <BrandMark size={48} />
+                    <h1>Download and install {title}</h1>
+                </div>
+                <div className="home-sections two-columns">
+                    <section className="guide-card">
+                        <h2>Browser workspace</h2>
+                        <p>
+                            Open {title} and start a project on this device. No installation is
+                            required.
+                        </p>
+                        <a className="button button--primary" href={String(customFields?.appUrl)}>
+                            Open workspace ↗
+                        </a>
+                    </section>
+                    <section className="guide-card">
+                        <h2>Examples and recordings</h2>
+                        <p>
+                            Choose the archives that start with <code>{repository}-</code> for
+                            project files, screenshots and video guides.
+                        </p>
+                        <a
+                            className="button button--secondary"
+                            href={String(customFields?.mediaRelease)}
+                        >
+                            Browse release files ↗
+                        </a>
+                    </section>
+                </div>
                 <section className="guide-card">
-                    <h2>Browser workspace</h2>
+                    <h2>Local build</h2>
                     <p>
-                        To build {title} locally, install Node.js 24 or later and run these
-                        commands from the directory containing the repository.
+                        With Node.js 24 or later and access to the source repositories, run these
+                        commands from the parent directory.
                     </p>
-                    <a
-                        className="button button--primary"
-                        href={String(customFields?.appUrl)}
-                    >
-                        Open workspace ↗
-                    </a>
                     <CodeBlock language="bash">
-                        {repository === 'lyrelabs' ? 'git clone https://github.com/lyrelabs-app/lyrelabs.git\ncd lyrelabs\nnpm run install:apps\nnpm run build:full:apps\nnpm run preview:apps' : `cd ${repository}\nnpm ci\nnpm run build\nnpm run preview`}
+                        {repository === 'lyrelabs'
+                            ? 'git clone https://github.com/lyrelabs-app/lyrelabs.git\ncd lyrelabs\nnpm run install:apps\nnpm run build:full:apps\nnpm run preview:apps'
+                            : `cd ${repository}\nnpm ci\nnpm run build\nnpm run preview`}
                     </CodeBlock>
-                    <p>
-                        To use local changes in the sibling repositories, replace{' '}
-                        <code>npm run build</code> with <code>npm run build -- --local</code>.
-                    </p>
+                    {repository !== 'lyrelabs' && (
+                        <p>
+                            To use local changes in the sibling repositories, replace{' '}
+                            <code>npm run build</code> with <code>npm run build -- --local</code>.
+                        </p>
+                    )}
                     <Link to="/docs/user/getting-started">Read installation instructions →</Link>
                 </section>
                 {customFields?.hasExtension === true && (
@@ -51,16 +75,17 @@ export default function Download() {
                         <h2>Browser extension</h2>
                         <p>
                             After building {title}, open the browser extension manager, enable
-                            Developer mode and load the unpacked <code>dist/extension/</code> directory.
+                            Developer mode and load the unpacked{' '}
+                            <code>
+                                {repository === 'lyrelabs'
+                                    ? 'dist/apps/lyrelabs/extension/'
+                                    : 'dist/extension/'}
+                            </code>{' '}
+                            directory.
                         </p>
                     </section>
                 )}
                 <h2>Offline documentation</h2>
-                <p>
-                    For original screenshots, walkthroughs and example projects, open the{' '}
-                    <a href={String(customFields?.mediaRelease)}>LyreLabs release</a> and
-                    download the archives that start with <code>{repository}-</code>.
-                </p>
                 <div className="home-sections two-columns">
                     <article className="guide-card">
                         <h3>User guide</h3>

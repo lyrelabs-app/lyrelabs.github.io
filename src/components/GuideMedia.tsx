@@ -126,8 +126,12 @@ function useMediaUrl(path: string) {
     return origin ? new URL(local, String(origin)).href : local;
 }
 
-function ScreenshotPreview({ shot, eager = false }: { shot: Shot; eager?: boolean }) {
+function ScreenshotPreview({ shot }: { shot: Shot }) {
     const src = useMediaUrl(shot.src);
+    return <ScreenshotLink shot={shot} src={src} eager={false} />;
+}
+
+function ScreenshotLink({ shot, src, eager }: { shot: Shot; src: string; eager: boolean }) {
     const frame = shot.framing;
     return (
         <a
@@ -160,6 +164,54 @@ function ScreenshotPreview({ shot, eager = false }: { shot: Shot; eager?: boolea
             </span>
         </a>
     );
+}
+
+// Keep the displayed crop and its link together until the next frame is decoded.
+function PreviewStack({ shot, prefix = '' }: { shot: Shot; prefix?: string }) {
+    const src = useMediaUrl(prefix + shot.src);
+    const [frames, setFrames] = useState([{ shot, src }]);
+    const visible = frames[frames.length - 1];
+    const [failed, setFailed] = useState('');
+    useEffect(() => {
+        if (src === visible.src) return;
+        let cancelled = false;
+        const image = new Image();
+        image.src = src;
+        image.decode().then(
+            () => {
+                if (cancelled) return;
+                const next = { shot, src };
+                setFailed('');
+                setFrames(window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? [next] : [visible, next]);
+            },
+            () => {
+                if (!cancelled) setFailed(src);
+            },
+        );
+        return () => { cancelled = true; };
+    }, [src, shot, visible]);
+    return (
+        <div className="preview-stack" aria-busy={src !== visible.src && failed !== src}>
+            {frames.map((frame) => (
+                <div
+                    key={frame.src}
+                    inert={frame !== visible}
+                    onAnimationEnd={() => {
+                        if (frame === visible) setFrames([visible]);
+                    }}
+                >
+                    <ScreenshotLink {...frame} eager />
+                </div>
+            ))}
+            {failed === src && <span role="status">Preview unavailable</span>}
+        </div>
+    );
+}
+
+export function WorkspacePreview({ id, prefix }: { id: string; prefix?: string }) {
+    const shot = useAppearance(shots[id]);
+    return shot ? <PreviewStack shot={shot} prefix={prefix} /> : null;
 }
 
 export function Screenshot({ id }: { id: string }) {
@@ -467,15 +519,14 @@ const coverHighlights = {
 const highlights = Object.entries(coverHighlights)
     .filter(([id]) => id in shots)
     .slice(0, 6)
-    .map(([id, caption]) => ({ id, caption, shot: shots[id] }));
+    .map(([id, caption]) => ({ id, caption }));
 
 export function WorkspaceCarousel() {
     const [index, setIndex] = useState(0);
-    const current = useAppearance(highlights[index]?.shot);
-    if (!current) return null;
+    if (!highlights.length) return null;
     return (
         <section className="workspace-carousel" aria-label="Workspace preview">
-            <ScreenshotPreview shot={current} eager />
+            <WorkspacePreview id={highlights[index].id} />
             <div className="carousel-toolbar">
                 {highlights.length > 1 && (
                     <button
