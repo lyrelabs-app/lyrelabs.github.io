@@ -22,7 +22,7 @@ In Chelys, open **Plugins** and choose **Browse recipes**. Search for a tool and
 Choose **Connect to existing** if the tool already has a WebSocket endpoint. Enter its address as seen from the Chelys machine. Select **Start**. The plugin card shows **Running** when the host has started the connection.
 
 <ThemedImage
-  alt="Chelys lists TexLab, TeX Live and Media templates as running plugins"
+  alt="Chelys lists TexLab, TeX Live, Media templates and Tinymist as running plugins"
   sources={{
     light: require('@site/static/img/chelys/dashboard-light.png').default,
     dark: require('@site/static/img/chelys/dashboard-dark.png').default,
@@ -45,8 +45,20 @@ A plugin can belong to several services. For example, a group called **Document 
   }}
 />
 
+## Use a collaborator’s tools
+
+Only the host needs Chelys. For WebRTC, stop the recipe, set **Room override** to a separate room and start it again. The default room belongs to the host’s account. For WebSocket, use a secure address that every collaborator can reach.
+
+1. On the host’s workspace, open <UIPath path="Share project > Share services with collaborators" /> and select the tools to share.
+2. In the same project, a collaborator opens **Services shared with this project**, checks the owner and destination, and chooses **Use** for each tool.
+3. In the editor, select a language server or a typesetter. Review the files before sending them. A language server also receives unsaved edits.
+
+Several language servers can check one document. Identical diagnostics show their sources together. Choose a primary server for formatting and refactoring.
+
 ## Recover a connection
 
-If the machine disappears, confirm that Chelys is running and choose **Refresh discovery**. After a host restart, reconnect the account if necessary and refresh the inventory. An editor with a disconnected language server may need to select the server again.
+If the machine disappears, confirm that Chelys is running and choose **Refresh discovery**. Leave the editor open while Chelys restarts. The editor retries the selected language servers and sends the current document when they reconnect. You can keep typing while they are offline.
+
+Closing the pane or deselecting a server stops the retries. If a collaborator withdraws a tool or changes its address, check the new offer before choosing **Use** again.
 
 If a plugin appears in the inventory but a request fails, open its logs and check the endpoint on the host. A running bridge can still point to a tool that has stopped. Review the destination and file list before resending any project files.

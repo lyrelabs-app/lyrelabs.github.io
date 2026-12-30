@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="10 10 180 180" role="img" aria-label="Chelys">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Chelys">
   <title>Chelys</title>
-  <path d="M78 37.5v25l-49 83q-11 17 9 17h46l21.22-30.31M122 37.5v25l49 83q11 17-9 17h-41" fill="none" stroke="currentColor" stroke-width="20"/>
-  <path d="M50 104h100" fill="none" stroke="currentColor" stroke-width="14"/>
-  <circle cx="100" cy="104" r="17" fill="currentColor" stroke="white" stroke-width="6"/>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="18" d="M43 27C43 65 25 71 25 103a75 66 0 0 0 150 0c0-32-18-38-18-76M43 49h114M73 174h54"/>
+    <path stroke-width="12" d="M72 50v57m28-57v82m28-82v57"/>
+  </g>
 </svg>
