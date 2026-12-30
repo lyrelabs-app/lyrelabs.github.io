@@ -173,40 +173,42 @@ Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 3
 
 ### Larger review sessions
 
-Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the review changes. Both use Core `ffcc853` as the baseline. The writer holds a key until the PDF appears, so the number of key events depends on build time.
+Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the editor changes. All four comparisons use Core `4338ee0` as the baseline. The writer holds a key through the first PDF preview. Longer builds produce more key events. The timer continues until the last service finishes.
 
-The review panel maps discussions in source order. For each unchanged span of text, it calculates how far the discussions moved in characters and lines. It checks changed discussions against their Yjs anchors. Review decisions still check the live source. A change in offset alone leaves the contents of a discussion card unchanged.
+The editor keeps the caret visible as it moves. Once it stops, the cursor layer resumes blinking at the configured rate. This avoids starting a new CSS animation for each keystroke. In a split editor, CSS keeps the width of the other lines stable. Reserving extra width there made CodeMirror measure the end of every visible line as the writer typed.
 
 <PlotlyChart
   title="Keyboard and timer delays during a PDF build"
-  caption="Each pair compares 12 editors in TeXlyre. The last two use a larger LaTeX document and an Org document. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
-  height={390}
+  caption="A and B each use 12 TeXlyre editors. The next pair uses 13 TeXlyre editors. The last pair uses 12 LyreLabs editors and Org. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
+  height={420}
   data={[
-    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[30.6,20.1,53,24.9,38.1,25.5]},
-    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[88.3,86,141,93.5,120.7,76.9]},
-    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","TeXlyre · 13","LyreLabs · 12"],"y":[80.3,115.6,130.9,162.2,198.2,85.9]}
+    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[20.1,19.8,24.9,22.4,38.1,23.7,25.5,32.2]},
+    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[86,79.5,93.5,90.4,120.7,94.5,76.9,79.8]},
+    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[115.6,103.4,162.2,123.4,198.2,91,85.9,50]}
   ]}
   layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Delay (ms)"}}}
 />
 
 | Run | Pages | Keys | Delivery over 50 ms | Keys waiting over 50 ms for a frame | Writer peak (ms) | Reviewer peak (ms) | Chelys peak (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Before A | 418 | 747 | 12 | 136 | 713.9 | 633.5 | 24 |
-| After A | 418 | 978 | 7 | 173 | 676.2 | 275.6 | 20.1 |
-| Before B | 418 | 826 | 53 | 229 | 1815.6 | 596.7 | 37.1 |
-| After B | 418 | 778 | 9 | 159 | 693 | 279.8 | 16.7 |
-| TeXlyre · 13 | 453 | 806 | 26 | 220 | 875.1 | 417.6 | 32.2 |
-| LyreLabs · 12 | 601 | 793 | 7 | 92 | 798.3 | 359.8 | 23.6 |
+| Before A | 418 | 978 | 7 | 173 | 676.2 | 275.6 | 20.1 |
+| After A | 418 | 736 | 3 | 109 | 564.4 | 286 | 18.7 |
+| Before B | 418 | 778 | 9 | 159 | 693 | 279.8 | 16.7 |
+| After B | 418 | 645 | 2 | 130 | 752.4 | 207.5 | 16.1 |
+| Before 13 | 453 | 806 | 26 | 220 | 875.1 | 417.6 | 32.2 |
+| After 13 | 453 | 859 | 1 | 153 | 1050.5 | 421.2 | 20.4 |
+| Before Org | 601 | 793 | 7 | 92 | 798.3 | 359.8 | 23.6 |
+| After Org | 601 | 833 | 19 | 109 | 1011.4 | 724.1 | 43.3 |
 
-Key delivery and the next frame were faster at p95 in both pairs. The longest timer delays fell for the writer and reviewers, but the writer’s p95 timer delay increased in both pairs. The writer’s timer runs until the last service finishes, including any time after key release. The proportion of time spent typing varies with the PDF build.
+The writer’s timer improved at p95 in all four comparisons. Peak delays increased in three. In the 13-editor run, one timer fired 1.05 seconds late even though only one key took over 50 ms to reach the editor. With Org, key delivery and the next frame both took longer at p95. The longest wait for a frame rose from 246.4 to 400.6 ms.
 
 The reviewer peak is the longest timer delay across all other editors. The frame measurement ends at the next animation callback. Several keys can share a frame. All browsers and compilers share one machine, so the measurements include competition for CPU time.
 
-With four editors on the same 418-page document, the writer’s p95 timer delay went from 14.3 to 15.5 ms. The next frame took 18.8 and 19.7 ms at p95. No key took more than 50 ms to reach the editor. The four-editor run also starts fewer compiler and language server jobs, so it measures the combined effect of fewer editors and less service traffic.
+The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 6,428 keys across the eight runs reached the shared files.
 
-The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 4,928 keys across the six runs reached the shared files.
+With 13 editors, the busiest ten consecutive sampling intervals averaged 13.1 logical CPUs. Peak proportional set size across all processes was 7.84 GiB. The Chelys daemon peaked at 180 MiB of resident memory.
 
-In the 13-editor run, peak proportional set size across all processes was 8.09 GiB. Over the busiest ten consecutive one-second sampling intervals, those processes used 13.8 logical CPUs on average. Chelys itself peaked at 176 MiB of resident memory. The writer’s longest timer delay was 875 ms, and 220 of 806 key events waited more than 50 ms for a frame.
+With four editors on the same 418-page document, the writer’s p95 timer delay changed from 15.5 to 16.2 ms. The next frame took 19.7 and 20.2 ms at p95. All 403 keys reached the editor within 24 ms in the second run. The four-editor run starts fewer compiler and language server jobs, so it measures both changes in load together.
 
 ## Reproduce the measurements
 
