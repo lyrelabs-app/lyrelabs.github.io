@@ -67,6 +67,8 @@ The split run limits the collaborator browser and external tools to five physica
 
 A second assignment (seed 719) opens 74 TexLab sessions. In two trials, 68 language servers answer and six exit during file watcher initialization. TexLab reports `Too many open files`. Linux allows 128 inotify instances per user on this machine, and other processes use about 60 before the test. The daemon stays available, the other 226 requests finish and all 15 projects converge.
 
+The TexLab 5.26.0 recipe switches to polling project directories every five seconds if a native watcher cannot start. Two repeats with seed 719 reserve four physical cores for the browser and Chelys. In each repeat, eight processes use polling and all 74 symbol requests finish. The response times at p95 are 1.99 and 1.65 seconds. All 300 requests complete and all 15 projects converge in both runs. Open documents continue to receive edits through LSP.
+
 When sizing a host, count language server processes separately from open channels. Check `/proc/sys/fs/inotify/max_user_instances` and the other processes running under the same account. A workload with more language servers can reach the watcher limit before it reaches the memory limit.
 
 ## Single file transfers
@@ -94,9 +96,46 @@ A 208 MiB LaTeX file contains 212,992 comment lines and a final section. Native 
 
 The TexLab test sends the same source as incremental edits to one open document. Each edit waits for a symbol response before the next one starts. TexLab returns the final section after 19.859 seconds. This input measures source transfer and parsing with very little page layout work. An illustrated document of the same size has different rendering costs.
 
+## Typing during a build
+
+The collaborator opens the IDE without signing in to Chelys. An owner shares the typesetters through the project. The collaborator starts a PDF build over WebRTC and holds one key in the source editor for at least 12 seconds. Chrome receives keyboard events from X11 at 30 repeats per second. Across two batches covering seven engines, all 2,735 key presses appear in the editor. Of the 74 that take more than 50 ms to reach the next animation frame, 69 occur in the Org source.
+
+<PlotlyChart
+  title="Keyboard input during PDF compilation"
+  caption="Each pair shows the 95th percentile in one LyreLabs build. Both measurements start at the keyboard event timestamp. The second ends at the next animation frame callback, before the browser presents the frame."
+  height={360}
+  data={[
+    {"type":"bar","name":"Editor receives key","x":["SILE","LilyPond","Quarto","Slidev","PreTeXt","Sphinx","Org"],"y":[3.4,2.8,3.4,3.4,6,3.3,31.1]},
+    {"type":"bar","name":"Next frame","x":["SILE","LilyPond","Quarto","Slidev","PreTeXt","Sphinx","Org"],"y":[19.4,18.7,19,21.4,28.2,19.3,69.8]}
+  ]}
+  layout={{"barmode":"group","xaxis":{"title":"Typesetter"},"yaxis":{"title":"Time from key press (ms)"}}}
+/>
+
+The sources contain 300 numbered trials and an image of a damped wave. Slidev uses 30 slides and a title slide. LilyPond pairs each trial with four bars of rest. Quarto runs Python to display the image and plot a second series. The first preview measures the time from the IDE’s file transfer prompt to the first full-size PDF canvas. The second build uses the original snapshot on the same service. Changes made during the first build leave its preview marked as stale.
+
+| Typesetter | PDF pages | First preview (s) | Second PDF build (s) | Other outputs checked |
+| --- | ---: | ---: | ---: | --- |
+| SILE | 16 | 7.05 | 5.69 | |
+| LilyPond | 24 | 11.39 | 10.50 | 24 SVG pages |
+| Quarto | 33 | 17.17 | 15.29 | HTML, DOCX, EPUB, PDF via Typst |
+| Slidev | 31 | 10.24 | 5.93 | Site archive |
+| PreTeXt | 23 | 4.37 | 3.41 | Site archive and EPUB |
+| Sphinx | 25 | 3.43 | 0.81 | Site archive and EPUB |
+| Org | 39 | 8.01 | 3.74 | HTML |
+
+The second build ends when the browser receives the file. Compiler caches, connection setup and preview work all affect the difference between columns. The runner opens individual documents in their viewers and checks the HTML entries in site archives. Org’s HTML fixture embeds its image because an ordinary file link points outside the exported document. The LilyPond SVG export takes 35.27 seconds.
+
+In **Tools** → **Run file** → **Compiler settings**, the test turns **Execute code cells** on for the first Quarto run and off for the next. The adapter records both settings and both builds succeed. LyreLabs opens the DOCX in Documents from the Puter Everything extension. The EPUB reader and both notebook viewers display the supplied image and the Python plot. Notebook and JupyterLite read the executed notebook retained by Quarto on the host. No browser kernel runs Python in this test.
+
+### Editing the same line
+
+A TeXlyre run with the simulated WAN spends much of each keystroke scanning unchanged PreTeXt lines. Core now reuses tokens when the line and its incoming grammar state match. The time to deliver a key at p95 falls from 22.5 to 4.3 ms in the repeat. The next frame takes 72.4 ms at p95 before the change and 25.8 ms afterwards. Four of the 357 events in the repeat still wait more than 50 ms for the next frame.
+
+The Org source has an inline image on a line about 38,000 characters long. During typing, Chrome spends much of each frame measuring the unwrapped text. With word wrap off, the next frame takes 69.8 ms at p95 and 69 of 357 keys wait over 50 ms. With word wrap on, p95 falls to 20.3 ms and two of 357 keys wait over 50 ms. A second unwrapped run records 76.7 ms at p95. All three runs produce a 39-page PDF. The runner switches to continuous scrolling and checks the canvas and text layer on the last, middle and first pages.
+
 ## Reproduce the measurements
 
-The reference machine runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The runs use Node.js 24.13.1, Chrome 159, TexLab 5.25.1, lsp-ws-proxy 0.8.0 and TeX Live 2025. The browser harness loads the generated LyreLabs account, project and service modules. The dashboard uses the production Chelys frontend with a local RPC adapter. The measurements exclude the native window manager, full IDE layout and physical keyboard latency.
+The reference machine runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The runs use Node.js 24.13.1, Chrome 159, TexLab 5.25.1 (5.26.0 for the watcher repeats), lsp-ws-proxy 0.8.0 and TeX Live 2025. The browser harness loads the generated LyreLabs account, project and service modules. The dashboard uses the production Chelys frontend with a local RPC adapter. The shared project runs use a standalone CodeMirror editor. The keyboard runs load the complete IDE workspace in a virtual X11 display. Neither includes physical keyboard latency. The IDE tests use SILE 0.15.13, LilyPond 2.26.0, Quarto 1.10.18, Slidev 52.18.0, PreTeXt 2.57.0 and Sphinx 9.1.0. Emacs 30.2 supplies Org 9.7.11 for the Org 9.8.12 adapter.
 
 Follow the [Chelys build instructions](https://github.com/lyrelabs-app/chelys#benchmarks) and run these commands in the Chelys checkout. Seed 576 fixes the service assignments. The background setting starts the external tools with a Linux nice value of 10.
 
@@ -106,6 +145,9 @@ npm run benchmarks -- --clients=10
 npm run benchmarks -- --clients=10 --wan
 npm run benchmarks -- --clients=20 --wan
 BENCHMARK_WORKER_CPUS=3-7,11-15 npm run benchmarks -- --clients=20 --wan
+BENCHMARK_ENGINE=pretext,sile,sphinx,org,slidev,lilypond,quarto npm run benchmarks -- --ide
+BENCHMARK_APP=texlyre BENCHMARK_ENGINE=pretext,org npm run benchmarks -- --ide --wan
+BENCHMARK_ENGINE=org BENCHMARK_WRAP=1 npm run benchmarks -- --ide
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
 npm run benchmarks -- --document
 npm run benchmarks -- --file --wan
@@ -114,4 +156,4 @@ for run in 1 2 3; do
 done
 ```
 
-Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. To repeat the watcher test, run `BENCHMARK_SEED=719 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.
+Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. To repeat the watcher test, run `BENCHMARK_SEED=719 BENCHMARK_BACKGROUND=1 BENCHMARK_WORKER_CPUS=4-7,12-15 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.
