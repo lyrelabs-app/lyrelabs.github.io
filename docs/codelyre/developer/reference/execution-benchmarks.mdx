@@ -1,57 +1,57 @@
 # Code execution benchmarks
 
 <div className="benchmark-stats">
-  <div className="benchmark-stat"><strong>29.21 ms</strong><span>34-module codebase link (native esbuild: 11.60 ms)</span></div>
-  <div className="benchmark-stat"><strong>0.47 ms</strong><span>34-module build artifact validation</span></div>
-  <div className="benchmark-stat"><strong>4 / 4</strong><span>Browser sandbox guards verified</span></div>
-  <div className="benchmark-stat"><strong>5.889 ms</strong><span>65,536-sample JS pass (NumPy: 3.499 ms, pure Python: 28.196 ms)</span></div>
+  <div className="benchmark-stat"><strong>27.94 ms</strong><span>Link 36 modules</span></div>
+  <div className="benchmark-stat"><strong>0.48 ms</strong><span>Validate 36 linked modules</span></div>
+  <div className="benchmark-stat"><strong>4 / 4</strong><span>Invalid inputs rejected</span></div>
+  <div className="benchmark-stat"><strong>5.208 ms</strong><span>Process 65,536 samples in JavaScript</span></div>
 </div>
 
-These benchmarks compare CodeLyre's browser-targeted JavaScript module linker and runtime execution against native local tools (`esbuild`, Python, and NumPy) on real multi-file production trees from the LyreLabs codebase and matched numerical signal passes. Linking the 34-module `evaluation/annotation-reference.js` tree (131 KB) takes 29.21 ms in pure JavaScript Acorn versus 11.60 ms in native Go `esbuild`, and verifying a cached artifact takes 0.47 ms. On 65,536-sample signal synthesis and autocorrelation, V8 `Float64Array` completes in 5.889 ms compared to 3.499 ms in native NumPy and 28.196 ms in pure Python.
+CodeLyre prepares the modules for a worker once and checks the saved result before reuse. For `evaluation/annotation-reference.js`, linking 36 modules takes 27.94 ms at the median. Checking the same modules takes 0.48 ms. Both measurements run in Node.js and exclude worker startup.
 
 <PlotlyChart
-  title="Real repository ESM trees: LyreLabs Acorn linker vs. native esbuild"
-  caption="Median linking time across six real multi-file production module trees (11 to 34 files, 35 KB to 136 KB) from the compiled LyreLabs codebase."
+  title="Time to prepare JavaScript modules"
+  caption="Each group starts from the same entry file. Validation reuses the module graph from the linking step."
   height={350}
-  data={[{"type":"bar","name":"LyreLabs Acorn linker (ms)","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[5.31,7.81,14.48,20.71,25.06,29.21],"marker":{"color":"#087d72"}},{"type":"bar","name":"Native esbuild bundler (ms)","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[7.8,10.04,9.92,12.56,11.87,11.6],"marker":{"color":"#3b82f6"}},{"type":"bar","name":"LyreLabs artifact validator (ms)","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[0.08,0.09,0.16,0.19,0.34,0.47],"marker":{"color":"#64748b"}}]}
-  layout={{"barmode":"group","xaxis":{"title":"Real repository entry module","tickangle":-18},"yaxis":{"title":"Median time (ms)"}}}
+  data={[{"type":"bar","name":"CodeLyre linking","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[14.53,14.71,15.78,16.83,35.28,27.94],"marker":{"color":"#087d72"}},{"type":"bar","name":"esbuild bundling","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[14.92,13.99,15.67,18.43,17.19,17.29],"marker":{"color":"#3b82f6"}},{"type":"bar","name":"CodeLyre validation","x":["project-files","web-interface","table-view","report-publication","parameter-mapping","annotation-reference"],"y":[0.13,0.11,0.16,0.2,0.28,0.48],"marker":{"color":"#64748b"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Entry module","tickangle":-18},"yaxis":{"title":"Median time (ms)"}}}
 />
 
-## Real repository ESM trees: Acorn linker vs. native esbuild
+## Linking and validation
 
-Before dispatching a browser task to an isolated worker, `sourceModuleGraph` parses every reachable `.js` and `.mjs` file with Acorn in pure JavaScript, enforces relative-only imports and byte limits, and outputs modules in topological order. The table compares this browser-portable linker directly against the native Go `esbuild` bundler operating on the exact same six compiled production subtrees.
+CodeLyre parses imports with Acorn, checks paths and source sizes, then lists dependencies before the modules that import them. The esbuild column gives the time to bundle the same entry file into a single JavaScript module in memory. The two tools produce different outputs.
 
-| Entry module | Modules | Source bytes | LyreLabs link (ms) | Artifact validate (ms) | Native esbuild (ms) | Acorn / esbuild |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `projects/project-files.js` | 11 | 35633 | 5.31 | 0.08 | 7.80 | 0.68× |
-| `flows/web-interface.js` | 16 | 45793 | 7.81 | 0.09 | 10.04 | 0.78× |
-| `evaluation/table-view.js` | 24 | 66082 | 14.48 | 0.16 | 9.92 | 1.46× |
-| `evaluation/report-publication.js` | 29 | 89723 | 20.71 | 0.19 | 12.56 | 1.65× |
-| `flows/parameter-mapping.js` | 33 | 136385 | 25.06 | 0.34 | 11.87 | 2.11× |
-| `evaluation/annotation-reference.js` | 34 | 130915 | 29.21 | 0.47 | 11.60 | 2.52× |
+| Entry module | Modules | Source bytes | Link (ms) | Validate (ms) | Bundle (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `projects/project-files.js` | 14 | 38772 | 14.53 | 0.13 | 14.92 |
+| `flows/web-interface.js` | 18 | 47759 | 14.71 | 0.11 | 13.99 |
+| `evaluation/table-view.js` | 26 | 68048 | 15.78 | 0.16 | 15.67 |
+| `evaluation/report-publication.js` | 31 | 91689 | 16.83 | 0.20 | 18.43 |
+| `flows/parameter-mapping.js` | 35 | 142576 | 35.28 | 0.28 | 17.19 |
+| `evaluation/annotation-reference.js` | 36 | 137106 | 27.94 | 0.48 | 17.29 |
 
-## Runtime numerical throughput: CodeLyre JS vs. native Python and NumPy
+## Signal processing
 
-Each pass synthesizes a three-harmonic 64-bit floating-point signal and evaluates sample mean, variance, and lag-1 autocorrelation. Every runtime matches NumPy variance and autocorrelation within `1e-12`, illustrating the speed gap between browser V8 typed arrays, compiled C/BLAS NumPy kernels, and pure Python loops.
+Each run generates a signal with three harmonics and calculates its mean, variance and correlation with the preceding sample. JavaScript stores the samples in a `Float64Array`. When Python and NumPy are available, the runner checks that the JavaScript variance and correlation agree with NumPy to within `1e-12`.
 
 <PlotlyChart
-  title="Signal synthesis and autocorrelation: CodeLyre JS vs. native Python and NumPy"
-  caption="Median latency for synthesizing a three-harmonic signal and computing variance and lag-1 autocorrelation with verified agreement (< 1e-12) across runtimes."
+  title="Signal generation and autocorrelation"
+  caption="Both axes use a logarithmic scale. Each step along the horizontal axis quadruples the sample count."
   height={340}
-  data={[{"type":"scatter","mode":"lines+markers","name":"CodeLyre JS (V8 Float64Array)","x":[1024,4096,16384,65536],"y":[0.095,0.374,1.139,5.889],"line":{"color":"#087d72","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"Native Python + NumPy 2.3.5","x":[1024,4096,16384,65536],"y":[0.145,0.3,0.809,3.499],"line":{"color":"#3b82f6","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"Native pure Python 3.14.4","x":[1024,4096,16384,65536],"y":[0.457,1.484,6.26,28.196],"line":{"color":"#d97706","width":2.5}}]}
+  data={[{"type":"scatter","mode":"lines+markers","name":"JavaScript","x":[1024,4096,16384,65536],"y":[0.053,0.214,0.918,5.208],"line":{"color":"#087d72","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"NumPy 1.18.1","x":[1024,4096,16384,65536],"y":[0.054,0.174,0.87,4.296],"line":{"color":"#3b82f6","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"Python 3.7.6","x":[1024,4096,16384,65536],"y":[0.486,2.879,9.341,35.604],"line":{"color":"#d97706","width":2.5}}]}
   layout={{"xaxis":{"title":"Signal length (samples)","type":"log"},"yaxis":{"title":"Median execution time (ms)","type":"log"}}}
 />
 
-| Samples | CodeLyre JS (ms) | Native NumPy (ms) | Native pure Python (ms) | JS speedup vs. pure Python |
+| Samples | CodeLyre JS (ms) | NumPy (ms) | Python (ms) | Python / JS time |
 | ---: | ---: | ---: | ---: | --- |
-| 1024 | 0.095 | 0.145 | 0.457 | 4.8× |
-| 4096 | 0.374 | 0.300 | 1.484 | 4.0× |
-| 16384 | 1.139 | 0.809 | 6.260 | 5.5× |
-| 65536 | 5.889 | 3.499 | 28.196 | 4.8× |
+| 1024 | 0.053 | 0.054 | 0.486 | 9.2× |
+| 4096 | 0.214 | 0.174 | 2.879 | 13.5× |
+| 16384 | 0.918 | 0.870 | 9.341 | 10.2× |
+| 65536 | 5.208 | 4.296 | 35.604 | 6.8× |
 
-## Sandbox boundary guards
+## Rejected imports and source files
 
-Native bundlers such as `esbuild` accept cyclic imports, dynamic `import()`, external packages, and multi-megabyte bundles by default. These four targeted checks verify the browser-sandbox invariants enforced exclusively by CodeLyre before worker bootstrap.
+Each test supplies an invalid module and checks the error that CodeLyre returns before it starts a worker.
 
 | Boundary check | Outcome |
 | --- | --- |
@@ -62,12 +62,12 @@ Native bundlers such as `esbuild` accept cyclic imports, dynamic `import()`, ext
 
 ## Environment and reproduction
 
-Each benchmark executes 3 warm-up passes followed by 19 measured runs on the workstation below. Run `npm run docs:benchmarks -- --report=execution` from the repository root after `npm run compile` to regenerate this page.
+Run `npm run compile` in CodeLyre, then `npm run docs:benchmarks -- --report=execution`. Install NumPy for `python3` to include the Python measurements. Each timing uses the median of 19 runs after 3 warm-up runs.
 
 | Component | Version or value |
 | --- | --- |
 | Node.js V8 runtime | v24.13.1 |
-| Native bundler | esbuild 0.25.12 (Go native binary) |
-| Native Python + NumPy | Python 3.14.4 / NumPy 2.3.5 |
+| Native bundler | esbuild 0.28.2 |
+| Python and NumPy | Python 3.7.6 / NumPy 1.18.1 |
 | Operating system | linux x64 |
 | Processor | 11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz |

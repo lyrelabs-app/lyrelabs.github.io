@@ -2,12 +2,12 @@
 
 <div className="benchmark-stats">
   <div className="benchmark-stat"><strong>4.59 mV</strong><span>RC peak error at 2.5 µs step (1st-order)</span></div>
-  <div className="benchmark-stat"><strong>1.17%</strong><span>Best wet-steam tap XVI MAPE (dryout)</span></div>
+  <div className="benchmark-stat"><strong>1.17%</strong><span>Mean absolute pressure error at tap XVI (dryout)</span></div>
   <div className="benchmark-stat"><strong>9.62 ms</strong><span>Local Flow median execution time</span></div>
   <div className="benchmark-stat"><strong>4.50 ms</strong><span>Chromium worker median execution time</span></div>
 </div>
 
-These benchmarks compare the physical solver against an analytical RC circuit response and experimental wet-steam shock pressure measurements, followed by execution latency across local, browser worker, and Chelys loopback routes. Across the wet-steam shock cases, boundary-layer displacement, sidewall blockage, momentum deficit, and wet-wall dryout lower Tap XVI mean absolute percentage error from 17.27% in the baseline 1D nozzle to 1.17%. On the 601-sample RC circuit, local Flow execution completes in 9.62 ms at the median, while Chelys loopback completes in 19.34 ms.
+The RC circuit test measures the difference between the simulated capacitor voltage and the analytical solution. The nozzle test compares simulated pressure with measurements at tap XVI in five wet steam experiments. The mean absolute percentage error is 17.27% for the full nozzle area and 1.17% for the wet wall model at dryout. The two estimates use different inlet assumptions.
 
 <PlotlyChart
   title="Wet-steam shock accuracy across wall-pressure models"
@@ -21,17 +21,17 @@ See [Import compatibility](./import-compatibility.mdx) for public circuit, numer
 
 ## RC charging circuit
 
-Open <UIPath path="Flows > Browse workflows > RC charging circuit" /> to inspect the 10 V supply charging a 1 µF capacitor through a 1000 Ω resistor (time constant 1 ms). Each run halves the backward Euler step while keeping the total duration fixed, and both peak and RMS error drop by a factor of two at every refinement step.
+Open <UIPath path="Flows > Browse workflows > RC charging circuit" /> to inspect the 10 V supply charging a 1 µF capacitor through a 1000 Ω resistor (time constant 1 ms). Each run halves the backward Euler step and keeps the total charging time fixed.
 
 <PlotlyChart
   title="RC charging circuit error under step refinement"
-  caption="Halving the backward Euler time step halves both peak and RMS voltage error, confirming first-order convergence."
+  caption="Peak and root mean square (RMS) voltage errors fall by about half when the time step halves."
   height={320}
   data={[{"type":"scatter","mode":"lines+markers","name":"Max absolute error (mV)","x":[10,5,2.5],"y":[18.318,9.178,4.594],"line":{"color":"#087d72","width":2.5}},{"type":"scatter","mode":"lines+markers","name":"RMS error (mV)","x":[10,5,2.5],"y":[10.165,5.092,2.548],"line":{"color":"#3b82f6","width":2.5}}]}
   layout={{"xaxis":{"title":"Time step (µs)","type":"log"},"yaxis":{"title":"Voltage error (mV)","type":"log"}}}
 />
 
-The analytical solution is `V(t) = Vs + (V₀ − Vs) exp(−t / RC)`, where `Vs` is the supply voltage and `V₀` is the initial voltage. The table below records the exact error against this closed-form reference at every sensor sample.
+The analytical solution is `V(t) = Vs + (V₀ − Vs) exp(−t / RC)`, where `Vs` is the supply voltage and `V₀` is the initial voltage. The peak and RMS errors use all sensor samples in each run.
 
 | Step (µs) | Samples | Maximum absolute error (mV) | RMS error (mV) |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Figure 15 gives paired measurements for case I. The table compares them with the
 
 <PlotlyChart
   title="Case I wall pressure ratio along the Laval nozzle"
-  caption="Measured left and right wall tap pressures compared against the baseline 1D nozzle cross-section prediction."
+  caption="The two sets of wall measurements share a single prediction for pressure across the nozzle."
   height={340}
   data={[{"type":"scatter","mode":"lines+markers","name":"Right wall (measured)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[1.02,1.1,1.43,1.64,1.72,1.76,1.74,1.86,2.08,2.08,2.15,2.25,2.25,2.21],"line":{"color":"#087d72","width":2}},{"type":"scatter","mode":"lines+markers","name":"Left wall (measured)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[0.99,1.13,1.53,1.7,1.81,1.73,1.76,1.73,1.75,1.92,2.04,2.21,2.23,2.24],"line":{"color":"#3b82f6","width":2}},{"type":"scatter","mode":"lines+markers","name":"1D Nozzle (simulated)","x":[360,373,383,393,403,413,423,443,453,463,473,487,497,507],"y":[1.003,0.989,0.979,0.968,0.958,0.948,0.939,1.986,1.997,2.006,2.012,2.021,2.026,2.032],"line":{"color":"#f59e0b","width":2.5,"dash":"dash"}}]}
   layout={{"xaxis":{"title":"Axial position (mm)"},"yaxis":{"title":"Pressure ratio (p / p_II)"}}}
@@ -317,10 +317,10 @@ The shortest relaxation times can be smaller than a solver step. Pressure measur
 
 ## Execution time
 
-All routes solve the same 601-sample RC circuit at a 10 µs step, and the generator confirms identical output channels and solver statistics across LyreLabs routes before recording timings. Local Node.js and Chromium worker runs complete in a few milliseconds, Chelys loopback adds WebSocket serialization overhead, and native Python SciPy (`solve_ivp` BDF, peak error 0.0011 mV) establishes a local scientific-Python baseline on the same machine.
+The Flow records 601 voltage samples at 10 µs intervals. The local and Chelys runs produce identical output channels and solver statistics. SciPy evaluates the voltage at the same times with the adaptive BDF solver in `solve_ivp`. Its peak error is 0.0011 mV.
 
 <PlotlyChart
-  title="RC circuit execution latency: LyreLabs routes vs. native SciPy"
+  title="Time to solve the RC circuit"
   caption="Median and 95th percentile execution times over 31 measured runs after 6 warm-up iterations on the 601-sample RC charging circuit."
   height={330}
   data={[{"type":"bar","name":"Median (ms)","x":["Local Flow","Chelys loopback","Chrome/159.0.8154.58 worker","Native SciPy 1.16.3 (BDF)"],"y":[9.62,19.34,4.5,34.41],"marker":{"color":"#087d72"}},{"type":"bar","name":"95th percentile (ms)","x":["Local Flow","Chelys loopback","Chrome/159.0.8154.58 worker","Native SciPy 1.16.3 (BDF)"],"y":[13.51,25.71,7.1,51.86],"marker":{"color":"#64748b"}}]}
@@ -338,7 +338,7 @@ The local route runs the Flow directly in Node.js. The Chelys route uses the sam
 
 The browser route times the worker through the application runtime in headless Chromium. The generator checks every output against the local Flow before publishing the table.
 
-Each route runs 6 warm-up iterations followed by 31 measured executions. The local and Chelys runs alternate order between iterations. Percentiles use the nearest rank. The clock covers one complete `executeFlow` call. Machine load can affect these times.
+Each route runs 6 warm-up iterations followed by 31 measured executions. The local and Chelys runs alternate order between iterations. Percentiles use the nearest rank. Each Flow timing covers one complete `executeFlow` call. The SciPy timing covers the solver call.
 
 | Runtime | Operating system | Processor |
 | --- | --- | --- |

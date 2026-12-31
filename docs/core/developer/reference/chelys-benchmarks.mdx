@@ -1,260 +1,110 @@
 # Chelys benchmarks
 
 <div className="benchmark-stats">
-  <div className="benchmark-stat"><strong>300</strong><span>Concurrent service sessions on one host</span></div>
-  <div className="benchmark-stat"><strong>15</strong><span>Projects with identical text on every client</span></div>
-  <div className="benchmark-stat"><strong>2.7 ms</strong><span>Editor dispatch time at p95 with 20 collaborators</span></div>
-  <div className="benchmark-stat"><strong>309.3 MiB</strong><span>Peak daemon memory during the 300 requests</span></div>
+  <div className="benchmark-stat"><strong>300 / 300</strong><span>Requests completed</span></div>
+  <div className="benchmark-stat"><strong>16.26 s</strong><span>Time to finish the batch</span></div>
+  <div className="benchmark-stat"><strong>15 / 15</strong><span>Projects with matching copies</span></div>
+  <div className="benchmark-stat"><strong>309 MiB</strong><span>Peak Chelys memory</span></div>
 </div>
 
-Three LyreLabs clients share one Chelys account. Each publishes five projects to the same 20 collaborators. Each collaborator opens one WebRTC service session per project, then sends all 15 requests together. The 300 sessions use 23 browser contexts for the owners and collaborators, plus a separate Chelys dashboard.
-
-The request mix includes 46 TexLab symbol queries, 26 pdfLaTeX jobs, 27 XeLaTeX jobs, 99 storage round trips and 102 SHA-256 requests. All 300 finish in 16.26 seconds. Storage takes the longest. Each storage client writes and reads 256 KiB, so those requests alone move 49.5 MiB across the shared link.
+Three project owners share one Chelys account. Each owner publishes five projects to the same 20 collaborators. Each collaborator sends one request per project over WebRTC. The last request finishes after 16.26 seconds on a simulated wide area network (WAN). Storage accounts for 99 requests and carries 49.5 MiB of file data in that batch.
 
 <PlotlyChart
-  title="Time to finish a request at p95"
-  caption="Each group shows the 95th percentile for one operation. Timing starts after the WebRTC channels open. A storage request includes the write, read and checksum check."
-  height={360}
+  title="Request time by service"
+  caption="The 95th percentile measures the time by which 95% of requests to that service finish. The clock starts after the WebRTC channels open."
+  height={380}
   data={[
-    {"type":"bar","name":"Local 150","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.286,0.291,2.076,1.65,2.193]},
-    {"type":"bar","name":"WAN 150","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[1.124,0.26,2.192,1.81,7.502]},
-    {"type":"bar","name":"WAN 300","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.858,1.3,4.156,4.176,16.257]}
+    {"type":"bar","name":"10 collaborators, local","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.286,0.291,2.076,1.65,2.193]},
+    {"type":"bar","name":"10 collaborators, WAN","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[1.124,0.26,2.192,1.81,7.502]},
+    {"type":"bar","name":"20 collaborators, WAN","x":["SHA-256","TexLab","pdfLaTeX","XeLaTeX","Storage"],"y":[0.858,1.3,4.156,4.176,16.257]}
   ]}
-  layout={{"barmode":"group","xaxis":{"title":"Service"},"yaxis":{"title":"Request time (s)"}}}
+  layout={{"barmode":"group","xaxis":{"title":"Service"},"yaxis":{"title":"Request time at p95 (s)"}}}
 />
 
-## Shared projects and typing
+## Shared projects
 
-With ten collaborators, the storage round trip at p95 takes 2.19 seconds locally and 7.50 seconds over the simulated wide area network (WAN). Both runs use the same service assignments. Linux netem applies a 100 Mbit/s limit, 30 ms of delay per direction, 4 ms of jitter and 0.1% random packet loss. Signalling, project updates and WebRTC traffic share that link. The connections between Chelys and its local tools stay on the host.
+The two runs with ten collaborators send the same 150 requests. A storage request writes 256 KiB, reads it back and checks its SHA-256 digest. Its 95th percentile rises from 2.19 seconds locally to 7.50 seconds over the WAN. Linux netem limits the shared link to 100 Mbit/s and applies 30 ms of delay in each direction, 4 ms of jitter and 0.1% packet loss.
 
-Each collaborator inserts 12 characters in each project at 120 ms intervals. The three owners type in separate 14,500-line documents at the same time. CodeMirror applies the local edits to the same Yjs text that receives remote changes. The runner checks the contribution of each writer and compares the final SHA-256 digest of each document across all its replicas.
+The 300 requests include 46 TexLab symbol queries, 26 pdfLaTeX builds, 27 XeLaTeX builds and 102 checksum calculations alongside the storage requests. While the tools run, each collaborator inserts 12 characters per project at 120 ms intervals. The owners edit separate 14,500-line documents in CodeMirror. The runner checks every contribution and compares the final document hashes across the copies of each project.
+
+| Collaborators | Link | Peak Chelys memory | Peak memory across processes | Mean CPU cores in use |
+| ---: | --- | ---: | ---: | ---: |
+| 10 | Local | 165 MiB | 2,689 MiB | 4.7 |
+| 10 | WAN | 203 MiB | 3,449 MiB | 4.8 |
+| 20 | WAN | 309 MiB | 6,219 MiB | 6.4 |
+
+Chelys reports its resident memory once per second. The process group includes the browsers, local tools and benchmark runner. Linux proportional set size divides shared pages among the processes. When sizing a host for TexLab, also check `/proc/sys/fs/inotify/max_user_instances`. Each language server needs a file watcher and shares this allowance with other processes under the same account.
+
+## Typing during a PDF build
+
+Six editors share an Org manuscript with 811,888 characters. The LyreLabs and TeXlyre runs use the same document, with word wrap off and **Track changes** on. Each editor opens the review panel with 800 proposed changes and 1,600 comments, each with a reply. One writer holds a key through the first PDF preview while the other five edit ten paragraphs each.
 
 <PlotlyChart
-  title="Editor and browser delays at p95"
-  caption="The owner series uses the highest p95 of the three owner tabs. In the split run, ten logical processors are available to collaborators and external tools."
-  height={360}
+  title="Keyboard response during a 301-page Org build"
+  caption="Both measurements start at the Chrome keyboard event timestamp. The animation callback runs before the browser paints the frame."
+  height={320}
   data={[
-    {"type":"bar","name":"Editor dispatch","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[1.8,2.3,2.7,2.1]},
-    {"type":"bar","name":"Owner timer","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[2.1,2,4.2,2.1]},
-    {"type":"bar","name":"Dashboard timer","x":["Local 150","WAN 150","WAN 300","WAN 300 split"],"y":[0.1,0.2,0.2,0.3]}
+    {"type":"bar","name":"Key delivery","x":["LyreLabs","TeXlyre"],"y":[8.5,10.8]},
+    {"type":"bar","name":"Next animation callback","x":["LyreLabs","TeXlyre"],"y":[30.3,27.1]}
   ]}
-  layout={{"barmode":"group","xaxis":{"title":"Network and session count"},"yaxis":{"title":"Time (ms)"}}}
+  layout={{"barmode":"group","xaxis":{"title":"Application"},"yaxis":{"title":"Time at p95 (ms)"}}}
 />
 
-The editor measurement covers synchronous dispatch. A separate 16 ms timer measures scheduling delay in each browser context. At 300 sessions, 1718 owner edits reach the shared documents. The slowest dispatch takes 45.4 ms. The owner tabs record 25 timer delays above 50 ms, with a maximum of 286.3 ms. A short dispatch time can coincide with a long wait before the browser handles input.
+The editors receive all 468 keystrokes in LyreLabs and all 499 in TeXlyre. The writer holds the key at 30 repeats per second, so the count varies with the build duration. All six copies agree on the text and the 51 new proposals in each run. The runner checks each quote against its source and inspects the first, middle and last pages of the PDF.
 
-| Run | Edits | Longest dispatch (ms) | Owner timer max (ms) | Dashboard timer max (ms) |
-| --- | ---: | ---: | ---: | ---: |
-| Local 150 | 881 | 42.8 | 130.3 | 34 |
-| WAN 150 | 878 | 14.2 | 115.9 | 10 |
-| WAN 300 | 1718 | 45.4 | 286.3 | 4.2 |
-| WAN 300 split | 1733 | 17.7 | 82.6 | 11.5 |
+| Application | Keys waiting over 50 ms for a frame callback | Longest wait for a frame callback | Longest timer delay |
+| --- | ---: | ---: | ---: |
+| LyreLabs | 4 | 84 ms | 129.6 ms |
+| TeXlyre | 10 | 109.7 ms | 175.8 ms |
 
-## Host and tool processes
+The timer records the extra wait beyond a 16 ms interval in the writer’s tab. A browser can deliver keystrokes while that timer waits. The shared project uses WebSocket for Yjs updates and WebRTC for Chelys services. During the build, all six editors query TexLab, four run additional TeX Live builds and two write and read files through shared storage.
 
-| Run | Daemon RSS (MiB) | Daemon CPU (%) | Loop delay (ms) | Group PSS (MiB) | Mean cores |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Local 150 | 165.1 | 66.0 | 53.6 | 2688.8 | 4.7 |
-| WAN 150 | 203.2 | 46.2 | 54.6 | 3449.2 | 4.8 |
-| WAN 300 | 309.3 | 84.7 | 101.9 | 6218.9 | 6.4 |
-| WAN 300 split | 302.4 | 54.4 | 57.9 | 7702.2 | 6.9 |
+## File transfer
 
-The daemon samples its resident memory and CPU once per second. CPU percentages use one logical processor as 100%. The loop column gives the maximum event loop delay with a 10 ms sampling interval. Group memory and average CPU usage include the browsers, compilers, language servers, local services and the runner. Linux proportional set size (PSS) divides shared pages among processes. The sampling window starts at dispatch and ends after the last job and at least eight seconds of editing. Shorter peaks can fall between samples.
-
-The split run limits the collaborator browser and external tools to five physical cores. The operating system can schedule the owners, dashboard and Chelys on all eight. The maximum owner timer delay changes from 286.3 to 82.6 ms and the requests finish in 15.50 seconds. The shared machine still contributes to the observed delays.
-
-### File watcher limit
-
-A second assignment (seed 719) opens 74 TexLab sessions. In two trials, 68 language servers answer and six exit during file watcher initialization. TexLab reports `Too many open files`. Linux allows 128 inotify instances per user on this machine, and other processes use about 60 before the test. The daemon stays available, the other 226 requests finish and all 15 projects converge.
-
-The TexLab 5.26.0 recipe switches to polling project directories every five seconds if a native watcher cannot start. Two repeats with seed 719 reserve four physical cores for the browser and Chelys. In each repeat, eight processes use polling and all 74 symbol requests finish. The response times at p95 are 1.99 and 1.65 seconds. All 300 requests complete and all 15 projects converge in both runs. Open documents continue to receive edits through LSP.
-
-When sizing a host, count language server processes separately from open channels. Check `/proc/sys/fs/inotify/max_user_instances` and the other processes running under the same account. A workload with more language servers can reach the watcher limit before it reaches the memory limit.
-
-## Single file transfers
-
-The input is the TeXlyre `texlive-extra.data` archive (341,568,560 bytes). Both routes use the same storage bridge and a temporary filesystem backend. The direct route connects to its WebSocket. The second route uses the service that a project owner shares through Chelys. Each upload writes one object in 256 KiB frames. The reader checks its length and SHA-256 digest after the download.
+The storage test uploads one 325.7 MiB file from the TeXlyre installation, `texlive-extra.data`, then downloads it and verifies its SHA-256 digest. Both routes use the same storage bridge and temporary filesystem on the same host. One client connects directly to the bridge over WebSocket. The other opens the service through a project owner’s Chelys connection.
 
 <PlotlyChart
-  title="Transfer time for one 325.7 MiB file"
-  caption="The three local runs use the same input and backend. Each bar shows the median for one direction."
+  title="Transfer time for a 325.7 MiB file"
+  caption="Each bar shows the median of three local transfers. Download time includes hashing the incoming data. The runner compares the digests after the transfer."
   height={320}
   data={[
     {"type":"bar","name":"Direct WebSocket","x":["Upload","Download"],"y":[2.91,4.194]},
-    {"type":"bar","name":"Chelys WebRTC","x":["Upload","Download"],"y":[9.091,5.821]}
+    {"type":"bar","name":"Shared WebRTC","x":["Upload","Download"],"y":[9.091,5.821]}
   ]}
-  layout={{"barmode":"group","xaxis":{"title":"Transfer direction"},"yaxis":{"title":"Time (s)"}}}
+  layout={{"barmode":"group","xaxis":{"title":"Transfer direction"},"yaxis":{"title":"Median time (s)"}}}
 />
-
-The median round trip takes 7.105 seconds on the direct connection and 15.463 seconds through Chelys. The initial hash pass precedes timing. Download time includes verification. The benchmark streams the storage protocol directly, so the result applies to the bridge and transport. The buffered Core storage client and portable project format have separate limits.
-
-One additional WebRTC transfer uses the simulated WAN. Upload takes 507.7 seconds (5.38 Mbit/s of payload) and download takes 489.0 seconds (5.59 Mbit/s). The digest matches and the daemon peaks at 165.9 MiB of resident memory. The 100 Mbit/s setting caps the link rate. Packet loss, jitter and retransmissions affect the payload rate. The documentation build shares the machine during this single integrity check, so use the three local runs for the direct comparison.
-
-## Large source document
-
-The project archive test exports and imports the 325.7 MiB data file above in 38.1 seconds. Its SHA-256 digest matches the original. A single file can use the full [project budget](./resource-limits.md).
-
-A second test uses one 208 MiB LaTeX source with 212,992 comment lines and a final section. Native pdfLaTeX builds one page in 1.303 seconds. For each remote build the runner disconnects after the first acknowledged chunk and opens a fresh connection. The complete retry takes 7.995 seconds over direct WebSocket and 12.643 seconds over shared WebRTC. Both PDFs contain the same text as the native build. The timings exclude the earlier archive check and the interrupted upload. Type checking and package tests shared the host during this run, so the figures describe one recovery test.
-
-The TexLab test sends the same source as incremental edits to one open document. Each edit waits for a symbol response before the next begins. TexLab returns the final section after 22.323 seconds. This test measures transfer and parsing with little page layout work. The illustrated builds below exercise the preview.
-
-## Typing during a build
-
-The collaborator opens the IDE without signing in to Chelys. An owner shares the typesetters through the project. The collaborator starts a PDF build over WebRTC and holds one key in the source editor for at least 12 seconds. Chrome receives keyboard events from X11 at 30 repeats per second. The first two batches cover seven engines before the scrolling change described below. All 2,735 key presses appear in the editor. Of the 74 that take more than 50 ms to reach the next animation frame, 69 occur in the Org source.
-
-<PlotlyChart
-  title="Keyboard input during PDF compilation before the scrolling change"
-  caption="Each pair shows the 95th percentile in one LyreLabs build. Both measurements start at the keyboard event timestamp. The second ends at the next animation frame callback, before the browser presents the frame."
-  height={360}
-  data={[
-    {"type":"bar","name":"Editor receives key","x":["SILE","LilyPond","Quarto","Slidev","PreTeXt","Sphinx","Org"],"y":[3.4,2.8,3.4,3.4,6,3.3,31.1]},
-    {"type":"bar","name":"Next frame","x":["SILE","LilyPond","Quarto","Slidev","PreTeXt","Sphinx","Org"],"y":[19.4,18.7,19,21.4,28.2,19.3,69.8]}
-  ]}
-  layout={{"barmode":"group","xaxis":{"title":"Typesetter"},"yaxis":{"title":"Time from key press (ms)"}}}
-/>
-
-The sources in the first two batches contain 300 numbered trials and an image of a damped wave. Slidev uses 30 slides and a title slide. LilyPond pairs each trial with four bars of rest. Quarto runs Python to display the image and plot a second series. The first preview measures the time from the IDE’s file transfer prompt to the first full-size PDF canvas. The second build uses the original snapshot on the same service. Changes made during the first build leave its preview marked as stale.
-
-| Typesetter | PDF pages | First preview (s) | Second PDF build (s) | Other outputs checked |
-| --- | ---: | ---: | ---: | --- |
-| SILE | 16 | 7.05 | 5.69 | |
-| LilyPond | 24 | 11.39 | 10.50 | 24 SVG pages |
-| Quarto | 33 | 17.17 | 15.29 | HTML, DOCX, EPUB, PDF via Typst |
-| Slidev | 31 | 10.24 | 5.93 | Site archive |
-| PreTeXt | 23 | 4.37 | 3.41 | Site archive and EPUB |
-| Sphinx | 25 | 3.43 | 0.81 | Site archive and EPUB |
-| Org | 39 | 8.01 | 3.74 | HTML |
-
-The second build ends when the browser receives the file. Compiler caches, connection setup and preview work all affect the difference between columns. The runner opens individual documents in their viewers and checks the HTML entries in site archives. Org’s HTML fixture embeds its image because an ordinary file link points outside the exported document. The LilyPond SVG export takes 35.27 seconds.
-
-In **Tools** → **Run file** → **Compiler settings**, the test turns **Execute code cells** on for the first Quarto run and off for the next. The adapter records both settings and both builds succeed. LyreLabs opens the DOCX in Documents from the Puter Everything extension. The EPUB reader and both notebook viewers display the supplied image and the Python plot. Notebook and JupyterLite read the executed notebook retained by Quarto on the host. No browser kernel runs Python in this test.
-
-### Editing the same line
-
-A TeXlyre run with the simulated WAN spends much of each keystroke scanning unchanged PreTeXt lines. Core now reuses tokens when the line and its incoming grammar state match. The time to deliver a key at p95 falls from 22.5 to 4.3 ms in the repeat. The next frame takes 72.4 ms at p95 before the change and 25.8 ms afterwards. Four of the 357 events in the repeat still wait more than 50 ms for the next frame.
-
-The Org file embeds an image on a line about 38,000 characters long. Typing in the paragraph below it used to make the editor rebuild part of that line on every keystroke. With word wrap off, 69 of 357 keys waited over 50 ms for the next frame. Core now checks whether the caret needs to scroll before moving the visible range. Editing a partially displayed line still uses CodeMirror’s own scrolling. On the same 39-page file, the next frame now takes 19.5 ms at p95, down from 69.8 ms. Two of 357 keys wait over 50 ms.
-
-The larger Org file contains 1,200 trials and the same image. Both editors keep word wrap off. The runner checks the inserted text, caret position and PDF canvas and text layer on the last, middle and first pages.
-
-| Editor | Link | Pages | Keys | Key delivery p95 | Next frame p95 | Frames over 50 ms |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| LyreLabs | Local | 151 | 357 | 3.3 ms | 19.5 ms | 2 |
-| TeXlyre | Simulated WAN | 151 | 357 | 4.2 ms | 23.0 ms | 4 |
-
-### Shared reviews during a build
-
-Six editors open the same 811,888-character Org file in each application. A separate run uses seven editors and a 774,248-character LaTeX file in TeXlyre. Everyone opens the review panel and enables **Track changes**. One writer holds a key through the first PDF preview. Each other editor changes ten separate paragraphs. Yjs carries the text and reviews over WebSocket. The owner shares Chelys services over WebRTC.
-
-Each file starts with 800 proposed changes and 1,600 comments, each with a reply. The runner compares the text, proposals, anchors and replies across editors and checks each quote against its source. All editors agree on the 51 new proposals in each Org run and 61 in the LaTeX run. The runner also scrolls to the last discussion and checks the end, middle and beginning of the PDF.
-
-<PlotlyChart
-  title="Typing with the review panel open"
-  caption="Time from the keyboard event to its handler and the next animation frame at p95. Labels give the application, source format and number of editors. All three runs use the simulated WAN with word wrap off."
-  height={390}
-  data={[
-    {"type":"bar","name":"Editor receives key","x":["LyreLabs · Org · 6","TeXlyre · Org · 6","TeXlyre · LaTeX · 7"],"y":[8.5,10.8,19.1]},
-    {"type":"bar","name":"Next frame","x":["LyreLabs · Org · 6","TeXlyre · Org · 6","TeXlyre · LaTeX · 7"],"y":[30.3,27.1,53.7]}
-  ]}
-  layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Time from key press (ms)"}}}
-/>
-
-| App and source | Pages | Keys | Slowest key delivery | Frames over 50 ms | Slowest frame | Writer timer peak | TexLab p95 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LyreLabs · Org · 6 | 301 | 468 | 38.5 ms | 4 | 84 ms | 129.6 ms | 923 ms |
-| TeXlyre · Org · 6 | 301 | 499 | 55.9 ms | 10 | 109.7 ms | 175.8 ms | 859 ms |
-| TeXlyre · LaTeX · 7 | 209 | 422 | 49.1 ms | 25 | 127.9 ms | 580.1 ms | 908 ms |
-
-The editors recorded all 1,389 characters. One key took longer than 50 ms to reach the editor. The next animation callback took longer than 50 ms on 39 occasions. This measures when Chrome can start the next frame. Display latency adds to that time.
-
-Each tab also runs a 16 ms timer. The table shows the longest delay beyond that interval in the writer’s tab. The dashboard recorded up to 24.1 ms of extra delay. Chrome can keep handling keyboard input while a timer waits.
-
-Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 304 symbol replies contain the new section title. The first round trip includes opening that manuscript. In each run four editors also build three PDFs each, two using pdfLaTeX and two using XeLaTeX. The remaining editors each write and read eight 256 KiB objects and verify their hashes.
-
-### Larger review sessions
-
-Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the editor changes. All four comparisons use Core `b9527a6` as the baseline. The writer holds a key through the first PDF preview. Longer builds produce more key events. The timer continues until the last service finishes.
-
-The browser and the WebSocket test server now use Yjs 13.6.33. The editor maps existing undo entries through changes received from Yjs. This keeps edits from other authors and replays of shared undo out of the local undo stack.
-
-<PlotlyChart
-  title="Keyboard and timer delays during a PDF build"
-  caption="A and B each use 12 TeXlyre editors. The next pair uses 13 TeXlyre editors. The last pair uses 12 LyreLabs editors and Org. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
-  height={420}
-  data={[
-    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[16.7,28,21,27.1,28.4,28.7,24.5,23.7]},
-    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[65.2,86.5,90,89.5,87.6,99.2,68.8,73.5]},
-    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[86.7,122.1,87.8,148.5,133.4,111.6,81.5,76.6]}
-  ]}
-  layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Delay (ms)"}}}
-/>
-
-| Run | Pages | Keys | Delivery over 50 ms | Keys waiting over 50 ms for a frame | Writer peak (ms) | Reviewer peak (ms) | Chelys peak (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Before A | 418 | 883 | 2 | 100 | 782.8 | 373.4 | 27.3 |
-| After A | 418 | 705 | 4 | 129 | 706.8 | 418.6 | 23.9 |
-| Before B | 418 | 615 | 3 | 111 | 774.3 | 319.5 | 14.5 |
-| After B | 418 | 640 | 6 | 128 | 980.8 | 335.2 | 64 |
-| Before 13 | 453 | 853 | 8 | 152 | 622.5 | 345.2 | 8.7 |
-| After 13 | 453 | 763 | 8 | 155 | 646.2 | 326.5 | 24.9 |
-| Before Org | 601 | 789 | 10 | 79 | 811.6 | 460.3 | 51.5 |
-| After Org | 601 | 771 | 7 | 81 | 657.2 | 385.2 | 20.3 |
-
-Peak key delivery and frame delays fell in all four comparisons. For example, the longest wait for a frame in the 13-editor run fell from 240.7 to 226.7 ms. The p95 frame delay rose in three. Both 12-editor LaTeX runs had higher p95 timer delays. The 13-editor LaTeX run and the Org run had lower ones. In the second 12-editor run, one timer callback arrived 981 ms late.
-
-Two additional 12-editor runs kept the new Yjs dependencies and restored the previous undo handling. They bracketed the runs with the new editor. The writer’s p95 timer delays were 125.8 and 161.2 ms, compared with 122.1 and 148.5 ms with the new editor. Key delivery took longer in both new runs. The measurements do not establish a consistent speedup.
-
-The reviewer peak is the longest timer delay across all other editors. The frame measurement ends at the next animation callback. Several keys can share a frame. All browsers and compilers share one machine, so the measurements include competition for CPU time.
-
-The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 6,019 keys across the eight runs reached the shared files.
-
-With 13 editors, the busiest ten sampling intervals averaged 13.4 logical CPUs. Peak proportional set size across the processes reached 8.28 GiB. The Chelys daemon used up to 181 MiB of resident memory.
-
-Four editors used the same 418-page document. All 432 keys reached the editor within 17 ms. One waited over 50 ms for a frame. Fewer editors also start fewer compiler and language server jobs, so the comparison includes both changes in load.
 
 ## Reproduce the measurements
 
-The reference machine runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The runs use Node.js 24.13.1, Chrome 159, TexLab 5.25.1 (5.26.0 for the watcher repeats), lsp-ws-proxy 0.8.0 and TeX Live 2025. The browser harness loads the generated LyreLabs account, project and service modules. The dashboard uses the production Chelys frontend with a local RPC adapter. The shared project runs use a standalone CodeMirror editor. The keyboard runs load the complete IDE workspace in a virtual X11 display. Neither includes physical keyboard latency. The IDE tests use SILE 0.15.13, LilyPond 2.26.0, Quarto 1.10.18, Slidev 52.18.0, PreTeXt 2.57.0 and Sphinx 9.1.0. Emacs 30.2 supplies Org 9.7.11 for the Org 9.8.12 adapter.
+The reference host runs Linux on an Intel Core i9-11900 with 16 logical processors and 32 GiB of memory. The tests use Node.js 24.13.1, Chrome 159, TexLab 5.25.1, lsp-ws-proxy 0.8.0 and TeX Live 2025. All browser contexts and service processes share the host. The keyboard test runs the full IDE under X11.
 
-Install `pdftotext` for the large source comparison. Follow the [Chelys build instructions](https://github.com/lyrelabs-app/chelys#benchmarks) and run these commands in the Chelys checkout. Seed 576 fixes the service assignments. The background setting starts the external tools with a Linux nice value of 10.
+Follow the [Chelys benchmark setup](https://github.com/lyrelabs-app/chelys#benchmarks) and run each group from the Chelys directory. The runner saves measurements in `benchmark-results/`. The seed fixes the service assignments and the background option starts external tools with a Linux nice value of 10.
+
+### Shared service requests
 
 ```sh
 export BENCHMARK_SEED=576 BENCHMARK_BACKGROUND=1
 npm run benchmarks -- --clients=10
 npm run benchmarks -- --clients=10 --wan
 npm run benchmarks -- --clients=20 --wan
-BENCHMARK_WORKER_CPUS=3-7,11-15 npm run benchmarks -- --clients=20 --wan
-BENCHMARK_ENGINE=pretext,sile,sphinx,org,slidev,lilypond,quarto npm run benchmarks -- --ide
-BENCHMARK_APP=texlyre BENCHMARK_ENGINE=pretext,org npm run benchmarks -- --ide --wan
-BENCHMARK_ENGINE=org BENCHMARK_SIZE=300 BENCHMARK_OUTPUT=benchmark-results/org-300 npm run benchmarks -- --ide
-BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 npm run benchmarks -- --ide
-BENCHMARK_ENGINE=org BENCHMARK_SIZE=1200 BENCHMARK_APP=texlyre npm run benchmarks -- --ide --wan
+```
+
+### Shared Org manuscript
+
+```sh
 for app in lyrelabs texlyre; do
-  BENCHMARK_APP="$app" BENCHMARK_ENGINE=org BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=6 \
-    BENCHMARK_OUTPUT="benchmark-results/$app-org-2400" npm run benchmarks -- --reviews --wan
+  BENCHMARK_APP="$app" BENCHMARK_ENGINE=org BENCHMARK_SIZE=2400 \
+    BENCHMARK_EDITORS=6 BENCHMARK_BACKGROUND=1 \
+    BENCHMARK_OUTPUT="benchmark-results/$app-org-2400" \
+    npm run benchmarks -- --reviews --wan
 done
-BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=2400 BENCHMARK_EDITORS=7 \
-  BENCHMARK_OUTPUT=benchmark-results/texlyre-texlive-2400 npm run benchmarks -- --reviews --wan
-BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=4800 BENCHMARK_EDITORS=4 \
-  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT="benchmark-results/texlyre-four-${RUN_ID:-1}" \
-  npm run benchmarks -- --reviews --wan
-# Change RUN_ID for each repeat to keep the previous measurements.
-for size in 4800 5200; do
-  BENCHMARK_APP=texlyre BENCHMARK_ENGINE=texlive BENCHMARK_SIZE=$size \
-    BENCHMARK_EDITORS=$((size / 400)) BENCHMARK_BACKGROUND=1 \
-    BENCHMARK_OUTPUT="benchmark-results/texlyre-texlive-$size-${RUN_ID:-1}" npm run benchmarks -- --reviews --wan
-done
-BENCHMARK_APP=lyrelabs BENCHMARK_ENGINE=org BENCHMARK_SIZE=4800 BENCHMARK_EDITORS=12 \
-  BENCHMARK_BACKGROUND=1 BENCHMARK_OUTPUT=benchmark-results/lyrelabs-org-4800 \
-  npm run benchmarks -- --reviews --wan
+```
+
+### Local file transfers
+
+```sh
 unset BENCHMARK_SEED BENCHMARK_BACKGROUND
-npm run benchmarks -- --document
-npm run benchmarks -- --file --wan
 for run in 1 2 3; do
   BENCHMARK_OUTPUT="benchmark-results/file-$run" npm run benchmarks -- --file
 done
 ```
-
-Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. For `--reviews`, `BENCHMARK_WORKER_CPUS` places the reviewers in a separate browser on the selected CPUs alongside the service processes. The writer keeps access to all CPUs. The larger review sessions above use the default scheduling.
-
-To repeat the watcher test, run `BENCHMARK_SEED=719 BENCHMARK_BACKGROUND=1 BENCHMARK_WORKER_CPUS=4-7,12-15 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.

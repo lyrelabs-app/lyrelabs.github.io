@@ -4,7 +4,7 @@
   <div className="benchmark-stat"><strong>39</strong><span>Entries in the combined bibliography</span></div>
   <div className="benchmark-stat"><strong>2.91 ms</strong><span>Median Lezer parse time for all five bibliographies</span></div>
   <div className="benchmark-stat"><strong>275.7 ms</strong><span>Median WebAssembly conversion time for the Springer Nature article</span></div>
-  <div className="benchmark-stat"><strong>120 ms</strong><span>Native TeX Live pdflatex baseline (ArXiv)</span></div>
+  <div className="benchmark-stat"><strong>120 ms</strong><span>Median pdfLaTeX time for the arXiv project</span></div>
 </div>
 
 The benchmark converts the AsciiDoc and Djot starters, a Quarto report and five LaTeX documents to HTML. Node.js runs the same Pandoc WebAssembly package as the browser. The Springer Nature article takes 275.7 ms at the median after warm-up. Native Pandoc takes 86.0 ms for the same file. See [PDF documents](./viewer-results/documents.mdx) for the separate Chromium viewer tests.
@@ -32,7 +32,7 @@ Each input comes from the main source file in a bundled project. The benchmark r
 | IEEE Conference | latex | 16374 | 157.1 | 216.6 | 75.1 | 2.09× |
 | Springer Nature | latex | 34065 | 275.7 | 324.0 | 86.0 | 3.20× |
 
-## Native TeX Live compilation baseline
+## PDF compilation with TeX Live
 
 The native PDF test extracts each LaTeX project into a temporary directory. It runs `pdflatex` once to prepare the project files and then times individual passes in non-interactive mode. Each pass includes process startup and file access. The source size refers to the main file in the archive.
 

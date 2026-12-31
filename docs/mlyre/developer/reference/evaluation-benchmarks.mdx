@@ -1,57 +1,59 @@
 # Evaluation metrics benchmarks
 
 <div className="benchmark-stats">
-  <div className="benchmark-stat"><strong>6 / 6</strong><span>Real benchmark suites matching native Python (< 1e-12)</span></div>
-  <div className="benchmark-stat"><strong>0.280 ms</strong><span>UCI Digits 1,797-sample score (scikit-learn: 6.514 ms)</span></div>
-  <div className="benchmark-stat"><strong>9.04 ms</strong><span>64-sentence WER/CER (native Python: 131.43 ms)</span></div>
-  <div className="benchmark-stat"><strong>1.63 ms</strong><span>64-image COCO mAP50:95 (native Python: 14.71 ms)</span></div>
+  <div className="benchmark-stat"><strong>6 / 6</strong><span>Tests within tolerance</span></div>
+  <div className="benchmark-stat"><strong>0.245 ms</strong><span>Score 1,797 digit predictions</span></div>
+  <div className="benchmark-stat"><strong>7.46 ms</strong><span>Score 64 transcriptions</span></div>
+  <div className="benchmark-stat"><strong>1.26 ms</strong><span>Score 64 detection frames</span></div>
 </div>
 
-These benchmarks verify numerical agreement and measure evaluation speed across MLyre's built-in scorers against native local Python (`scikit-learn 0.22.1` and standard Python reference implementations) on four real public UCI datasets plus structured text and object-detection corpora. Every metric matches native Python within `2.1e-14` floating-point error. On 1,797 held-out UCI Optical Digits predictions, MLyre completes JSON parsing and classification scoring in 0.280 ms compared to 6.514 ms in native `scikit-learn`.
+MLyre takes 0.245 ms to score 1,797 handwritten digit predictions. Scikit-learn takes 4.113 ms for the same predictions. The largest absolute difference between MLyre and the Python scores across all six tests is `2.1e-14`. The runner checks each difference against a tolerance of `1e-12`.
 
 <PlotlyChart
-  title="Real UCI benchmark datasets: LyreLabs JS vs. native Python scikit-learn"
-  caption="Median scoring latency on 5-fold cross-validated predictions from four public UCI datasets. Every metric matches scikit-learn within 1e-12."
+  title="Scoring time by dataset"
+  caption="Both scorers use the same predictions. The number in parentheses gives the size of each dataset."
   height={350}
-  data={[{"type":"bar","name":"LyreLabs JS evaluator (ms)","x":["UCI Diabetes (442)","UCI Wine (178)","UCI Breast Cancer (569)","UCI Digits (1,797)"],"y":[0.139,0.06,0.117,0.28],"marker":{"color":"#087d72"}},{"type":"bar","name":"Native scikit-learn 0.22.1 (ms)","x":["UCI Diabetes (442)","UCI Wine (178)","UCI Breast Cancer (569)","UCI Digits (1,797)"],"y":[0.317,2.27,4.196,6.514],"marker":{"color":"#3b82f6"}}]}
-  layout={{"barmode":"group","xaxis":{"title":"UCI benchmark dataset","tickangle":-15},"yaxis":{"title":"Median evaluation time (ms)"}}}
+  data={[{"type":"bar","name":"MLyre","x":["Diabetes (442)","UCI Wine (178)","UCI Breast Cancer (569)","UCI Digits (1,797)"],"y":[0.084,0.065,0.081,0.245],"marker":{"color":"#087d72"}},{"type":"bar","name":"scikit-learn 0.22.1","x":["Diabetes (442)","UCI Wine (178)","UCI Breast Cancer (569)","UCI Digits (1,797)"],"y":[0.423,0.993,2.075,4.113],"marker":{"color":"#3b82f6"}}]}
+  layout={{"barmode":"group","xaxis":{"title":"Dataset","tickangle":-15},"yaxis":{"title":"Median evaluation time (ms)"}}}
 />
 
-## Real UCI datasets: LyreLabs vs. native scikit-learn
+## Predictions from five-fold cross-validation
 
-Each benchmark trains a real 5-fold cross-validated `scikit-learn` estimator (Ridge regression on UCI Diabetes, standardized Logistic Regression on UCI Wine, UCI Breast Cancer Wisconsin, and UCI Optical Digits), exports the exact ground-truth targets and out-of-fold predictions, and times both MLyre and native `scikit-learn` on the identical prediction vectors. MLyre timings include JSON parsing and strict schema validation.
+Scikit-learn fits a ridge regression model for Diabetes and logistic regression models for Wine, Breast Cancer and Digits. Each sample receives a prediction from a model trained on the other four folds. Timing starts after prediction. MLyre parses and validates JSON, while scikit-learn takes Python lists.
 
-| UCI dataset | Task | MLyre score | scikit-learn score | Max drift | MLyre (ms) | scikit-learn (ms) | Speedup |
+The Breast Cancer test treats the binary labels as a mask to check the segmentation scorer. It compares intersection over union with the Jaccard score and the Dice coefficient with the binary F1 score.
+
+| Dataset | Task | MLyre score | scikit-learn score | Max. absolute error | MLyre (ms) | scikit-learn (ms) | Time ratio (Python / MLyre) |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| UCI Diabetes (442) | numeric | MAE 48.9324 / RMSE 58.4838 | MAE 48.9324 / RMSE 58.4838 | 2.1e-14 | 0.139 | 0.317 | 2.3× |
-| UCI Wine (178) | classification | Acc 0.9831 / F1 0.9833 | Acc 0.9831 / F1 0.9833 | 1.1e-16 | 0.060 | 2.270 | 38.0× |
-| UCI Breast Cancer (569) | segmentation | IoU 0.9699 / Dice 0.9847 | IoU 0.9699 / Dice 0.9847 | 0.0e+0 | 0.117 | 4.196 | 35.9× |
-| UCI Digits (1,797) | classification | Acc 0.9199 / F1 0.9205 | Acc 0.9199 / F1 0.9205 | 0.0e+0 | 0.280 | 6.514 | 23.3× |
+| Diabetes (442) | numeric | MAE 48.9324 / RMSE 58.4838 | MAE 48.9324 / RMSE 58.4838 | 2.1e-14 | 0.084 | 0.423 | 5.0× |
+| UCI Wine (178) | classification | Acc 0.9831 / F1 0.9833 | Acc 0.9831 / F1 0.9833 | 1.1e-16 | 0.065 | 0.993 | 15.2× |
+| UCI Breast Cancer (569) | segmentation | IoU 0.9699 / Dice 0.9847 | IoU 0.9699 / Dice 0.9847 | 0.0e+0 | 0.081 | 2.075 | 25.7× |
+| UCI Digits (1,797) | classification | Acc 0.9199 / F1 0.9205 | Acc 0.9199 / F1 0.9205 | 0.0e+0 | 0.245 | 4.113 | 16.8× |
 
-## Transcription WER/CER and COCO mAP50:95 vs. native Python
+## Transcription and detection scores
 
-Transcription scoring runs on 64 real English prose sentences extracted from the LyreLabs user guide with controlled word substitutions and deletions. Object detection runs 101-point interpolated COCO mAP across all 10 IoU thresholds from 0.50 to 0.95 on 64 multi-class frames. Both tasks match their native Python reference implementations within `1e-12`.
+The transcription test replaces or removes words in sentences from the LyreLabs user guide, then measures word and character error rates (WER and CER). The detection test uses synthetic bounding boxes in 64 frames. It averages precision over 101 recall points and ten overlap thresholds from 0.50 to 0.95, following the COCO convention.
 
 <PlotlyChart
-  title="Structured evaluation workloads: LyreLabs JS vs. native Python"
-  caption="Median scoring latency for 64 real documentation sentences (WER/CER edit distance) and 64 multi-class detection frames (101-point COCO mAP50:95)."
+  title="Transcription and object detection"
+  caption="Each bar gives the median time to score all 64 examples for one task."
   height={330}
-  data={[{"type":"bar","name":"LyreLabs JS (ms)","x":["64-sentence WER/CER","64-image COCO mAP50:95"],"y":[9.038,1.633],"marker":{"color":"#087d72"}},{"type":"bar","name":"Native Python reference (ms)","x":["64-sentence WER/CER","64-image COCO mAP50:95"],"y":[131.427,14.714],"marker":{"color":"#3b82f6"}}]}
+  data={[{"type":"bar","name":"MLyre","x":["Transcription","Detection"],"y":[7.46,1.264],"marker":{"color":"#087d72"}},{"type":"bar","name":"Python","x":["Transcription","Detection"],"y":[251.575,17.895],"marker":{"color":"#3b82f6"}}]}
   layout={{"barmode":"group","xaxis":{"title":"Evaluation workload"},"yaxis":{"title":"Median latency (ms)"}}}
 />
 
-| Workload | Verified score | Max drift | MLyre JS (ms) | Native Python (ms) | Speedup |
+| Workload | Verified score | Max. absolute error | MLyre (ms) | Python (ms) | Time ratio (Python / MLyre) |
 | --- | --- | ---: | ---: | ---: | --- |
-| Real English prose WER/CER (64 sentences) | WER 0.0425 / CER 0.0482 | 0.0e+0 | 9.038 | 131.427 | 14.5× |
-| COCO 101-point mAP50:95 (64 images) | mAP50:95 0.7436 | 4.4e-16 | 1.633 | 14.714 | 9.0× |
+| Transcription (64 sentences) | WER 0.0451 / CER 0.0537 | 0.0e+0 | 7.460 | 251.575 | 33.7× |
+| Detection (64 frames) | mAP50:95 0.7436 | 2.2e-16 | 1.264 | 17.895 | 14.2× |
 
 ## Environment and reproduction
 
-Each measurement executes 3 warm-up passes followed by timed iterations on the host workstation below. Run `npm run docs:benchmarks -- --report=evaluation` from the repository root after `npm run compile` to regenerate this page.
+Install NumPy and scikit-learn for `python3`. Run `npm run compile` in MLyre, then `npm run docs:benchmarks -- --report=evaluation`. After 3 warm-up runs, the runner records 17 samples per dataset and 13 each for transcription and detection. The tables give median times.
 
 | Component | Version or value |
 | --- | --- |
 | Node.js runtime | v24.13.1 |
-| Native scikit-learn | Python 3.7.6 / scikit-learn 0.22.1 / NumPy 1.18.1 |
+| Python environment | Python 3.7.6 / scikit-learn 0.22.1 / NumPy 1.18.1 |
 | Operating system | linux x64 |
 | Processor | 11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz |
