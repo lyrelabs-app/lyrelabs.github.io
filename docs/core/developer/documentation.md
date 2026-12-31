@@ -336,6 +336,16 @@ The default tag is the app version prefixed with `v`. To update media without ch
 
 To publish a new set, create a draft release for the application version in `lyrelabs-app/lyrelabs`. Run `npm run publish:release -- --dry-run` to check the file list and sizes. Run `npm run publish:release` to upload the archives and verify their digests. You can resume an interrupted upload with the same command. Review the draft and publish it when all apps are present.
 
+For a correction to an existing release, list the changed captures after `--patch`. Run the command from the LyreLabs repository with the media tag used by the site.
+
+```sh
+export LYRELABS_MEDIA_TAG=v1.0.0-media.1
+npm run publish:release -- --patch \
+    ../lyrelabs.github.io/static/media/apps/simlyre/screenshots/variants/ocean-dark/en/simulation-running.png
+```
+
+Add `--dry-run` before `--patch` to check the selection first. Include any changed capture profiles. For project walkthroughs, select the project zip or its publication record. The command includes both. Each affected app gets a numbered patch for its guides or projects. Restore reads the newest version of each file first and reports a conflict if a local copy differs. A patch cannot remove files. Use a new base release for deletions.
+
 ### Site and media URLs
 
 The download page links to the release for the documentation version. Restored media uses the same paths as a local capture. By default, the browser loads the guide images and videos from the site. GitHub release downloads are attachments and cannot reliably serve the embedded players or cross-origin project requests.

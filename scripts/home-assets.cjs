@@ -2,6 +2,7 @@
 const { copyFile, mkdir, readFile, writeFile } = require('node:fs/promises');
 const { join, resolve } = require('node:path');
 const { build } = require('esbuild');
+const disulfides = require('./crambin.cjs');
 const { unzipSync } = require('fflate');
 
 // Publish the same curated files as the scientific projects, including source credits.
@@ -39,6 +40,11 @@ module.exports = ({ siteDir }) => ({
         for (const file of ['1crn-complete-atoms.pdb', 'hubble_deep_field.jpg']) {
             await copyFile(join(sources, file), join(target, file));
         }
+        const marks = disulfides(
+            await readFile(join(root, 'projects/molecular-structure-starter/1.0.0/molecular-structure-starter.zip')),
+            await readFile(join(sources, '1crn-complete-atoms.pdb')),
+        );
+        await writeFile(join(target, 'crambin.json'), JSON.stringify(marks));
         const credits = await Promise.all([
             'hubble_deep_field.jpg.md', 'molecular-provenance.md',
             'les-miserables-network.md', 'karate-networkx-LICENSE.txt',

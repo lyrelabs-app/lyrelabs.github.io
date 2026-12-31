@@ -89,7 +89,7 @@ export default function Home() {
                         <h1>
                             A research lab
                             <br />
-                            <span>in your browser.</span>
+                            <span>in your browser</span>
                         </h1>
                         <p>
                             Analyse recordings, run simulations and write papers in one project.

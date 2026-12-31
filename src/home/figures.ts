@@ -10,13 +10,13 @@ export function figure(id: 'waves' | 'lorenz', dark: boolean, wavelength: number
         showlegend: false,
     };
     const content = id === 'waves'
-        ? { data: [waves(wavelength, dark)], layout: { ...layout, xaxis: axis, yaxis: axis } }
+        ? { data: [waves(wavelength, dark)], layout: { ...layout, xaxis: axis, yaxis: { ...axis, scaleanchor: 'x' } } }
         : {
             data: lorenz(dark),
             layout: {
                 ...layout,
-                xaxis: { ...axis, range: [-24, 24] },
-                yaxis: { ...axis, range: [-6, 54] },
+                xaxis: { ...axis, range: [-22, 22] },
+                yaxis: { ...axis, range: [0, 50], scaleanchor: 'x', scaleratio: 1 },
             },
         };
     return { name: id + '.plotly.json', content: JSON.stringify(content) };
@@ -52,20 +52,26 @@ function lorenz(dark: boolean) {
     let point = [1, 1, 1];
     const step = (k: number[], dt: number) => point.map((v, i) => v + dt * k[i]);
     const dt = 0.005;
-    return Array.from({ length: 30 }, (_, band) => {
+    function advance() {
+        const a = rate(point);
+        const b = rate(step(a, dt / 2));
+        const c = rate(step(b, dt / 2));
+        const d = rate(step(c, dt));
+        point = step(a.map((v, j) => v + 2 * (b[j] + c[j]) + d[j]), dt / 6);
+    }
+    // Omit the approach from the initial state. Join consecutive time
+    // intervals at a shared endpoint so the colour changes leave no gaps.
+    for (let i = 0; i < 20 / dt; i++) advance();
+    return Array.from({ length: 40 }, (_, band) => {
         const x = [point[0]], z = [point[2]];
         for (let i = 0; i < 300; i++) {
-            const a = rate(point);
-            const b = rate(step(a, dt / 2));
-            const c = rate(step(b, dt / 2));
-            const d = rate(step(c, dt));
-            point = step(a.map((v, j) => v + 2 * (b[j] + c[j]) + d[j]), dt / 6);
-            x.push(+point[0].toFixed(4));
-            z.push(+point[2].toFixed(4));
+            advance();
+            x.push(point[0]);
+            z.push(point[2]);
         }
         return {
             type: 'scatter', mode: 'lines', x, y: z, name: '', opacity: 0.88,
-            line: { width: 1.5, color: `hsl(${269 - 3.5 * band},87%,${dark ? 64 : 38}%)` },
+            line: { width: 1.25, color: `hsl(${269 - 2.6 * band},87%,${dark ? 64 : 38}%)` },
             hovertemplate: 'x = %{x:.2f} · z = %{y:.2f}',
         };
     });

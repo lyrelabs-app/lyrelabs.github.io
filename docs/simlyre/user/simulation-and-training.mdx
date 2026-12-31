@@ -54,7 +54,13 @@ Begin every capture from a known initial state, display the active controller or
 
 ## Train and evaluate a policy
 
-Open a reinforcement learning example such as Grid-world reinforcement learning or CartPole, inspect the environment and training parameters, and start training while watching reward progress.
+Open **CartPole reinforcement learning** in Explore. Rotate the view towards one end of the rail. The pole turns on an axle on the front of the cart. Watch it swing below the rail as the controller changes direction to bring it upright.
+
+In **Train**, choose **Train from scratch** and select CPU or GPU. With the demonstration warm start enabled, the first plot shows how closely the policy follows the reference controller. During PPO training, compare the recovery trials with the training return. Check whether the cart can bring the pole back to vertical after a disturbance and hold it near the centre of the rail.
+
+To compare policies, open **Explore trained policy** and replay the same trial from different checkpoints. To continue a run, choose **Train from selected checkpoint**.
+
+The grid-world example shows the same training controls on a smaller task.
 
 <Screenshot id="training" />
 <Screenshot id="grid-training-run" />

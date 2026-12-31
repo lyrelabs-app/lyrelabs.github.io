@@ -5,58 +5,117 @@
   <material name="ice"><color rgba="0.86 0.935 1 1"/></material>
   <material name="teal"><color rgba="0.035 0.81 0.84 1"/></material>
   <link name="base">
-    <visual><origin xyz="0 0 0.024" rpy="0 0 0"/><geometry><cylinder radius="0.208" length="0.048"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="0 0 0.072" rpy="0 0 0"/><geometry><cylinder radius="0.185" length="0.052"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0.104" rpy="0 0 0"/><geometry><cylinder radius="0.17" length="0.012"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.122" rpy="0 0 0"/><geometry><cylinder radius="0.16" length="0.025"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="0 0 0.17" rpy="0 0 0"/><geometry><cylinder radius="0.146" length="0.075"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 0 0.022" rpy="0 0 0"/><geometry><cylinder radius="0.202" length="0.044"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.07" rpy="0 0 0"/><geometry><cylinder radius="0.182" length="0.052"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0 0.102" rpy="0 0 0"/><geometry><cylinder radius="0.172" length="0.012"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0 0.12" rpy="0 0 0"/><geometry><cylinder radius="0.16" length="0.024"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.162" rpy="0 0 0"/><geometry><cylinder radius="0.148" length="0.06"/></geometry><material name="ice"/></visual>
   </link>
   <link name="turntable">
-    <visual><origin xyz="0 0 0.03" rpy="0 0 0"/><geometry><cylinder radius="0.15" length="0.06"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0.1" rpy="0 0 0"/><geometry><box size="0.178 0.18 0.14"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.028" rpy="0 0 0"/><geometry><cylinder radius="0.149" length="0.056"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0.059 0.125" rpy="0 0 0"/><geometry><box size="0.136 0.102 0.138"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0.059 0.194" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.077" length="0.11"/></geometry><material name="slate"/></visual>
   </link>
-  <joint name="yaw" type="revolute"><parent link="base"/><child link="turntable"/><origin xyz="0 0 .205" rpy="0 0 0.52"/><axis xyz="0 0 1"/><limit lower="-1.57" upper="1.57" effort="40" velocity="2"/></joint>
+  <joint name="yaw" type="revolute">
+    <parent link="base"/><child link="turntable"/>
+    <origin xyz="0 0 0.192" rpy="0 0 0.52"/><axis xyz="0 0 1"/>
+    <limit lower="-1.05" upper="1.05" effort="40" velocity="2"/>
+  </joint>
+  <!-- Successive hinge cheeks occupy opposite sides of the rotation plane. -->
   <link name="upper">
-    <visual><origin xyz="0 0 0.2425" rpy="0 0 0"/><geometry><box size="0.154 0.131 0.485"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0 0 0.2425" rpy="0 0 0"/><geometry><box size="0.1 0.136 0.361"/></geometry><material name="silver"/></visual>
-    <visual><origin xyz="0 0 0.2425" rpy="0 0 0"/><geometry><box size="0.061 0.14 0.3"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0.2425" rpy="0 0 0"/><geometry><box size="0.042 0.142 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.2645" rpy="0 0 0"/><geometry><box size="0.042 0.142 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.2865" rpy="0 0 0"/><geometry><box size="0.042 0.142 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.1" length="0.205"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.085" length="0.219"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.06" length="0.224"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.046" length="0.229"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.033" length="0.233"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.2425" rpy="0 0 0"/><geometry><box size="0.13 0.092 0.485"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 -0.048 0.2425" rpy="0 0 0"/><geometry><box size="0.0884 0.004 0.25"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 -0.052 0.2425" rpy="0 0 0"/><geometry><box size="0.0572 0.004 0.205"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 -0.055 0.2205" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.055 0.2425" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.055 0.2645" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.048 0.2425" rpy="0 0 0"/><geometry><box size="0.0884 0.004 0.25"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0.052 0.2425" rpy="0 0 0"/><geometry><box size="0.0572 0.004 0.205"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0.055 0.2205" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.055 0.2425" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.055 0.2645" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.059 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.038" length="0.008"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.091" length="0.11"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 -0.061 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.07462" length="0.012"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 -0.071 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.0546" length="0.008"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 -0.078 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.04095" length="0.006"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.083 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.02821" length="0.004"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.485" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.079" length="0.11"/></geometry><material name="blue"/></visual>
   </link>
-  <joint name="shoulder" type="revolute"><parent link="turntable"/><child link="upper"/><origin xyz="0 0 .16" rpy="0 -0.36 0"/><axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="40" velocity="2"/></joint>
-  <link name="lower">
-    <visual><origin xyz="0 0 0.2225" rpy="0 0 0"/><geometry><box size="0.1294 0.11 0.445"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0 0 0.2225" rpy="0 0 0"/><geometry><box size="0.084 0.1142 0.321"/></geometry><material name="silver"/></visual>
-    <visual><origin xyz="0 0 0.2225" rpy="0 0 0"/><geometry><box size="0.0512 0.1176 0.26"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0.2225" rpy="0 0 0"/><geometry><box size="0.0353 0.1193 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.2445" rpy="0 0 0"/><geometry><box size="0.0353 0.1193 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.2665" rpy="0 0 0"/><geometry><box size="0.0353 0.1193 0.008"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.084" length="0.1722"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0714" length="0.18396"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0504" length="0.18816"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.03864" length="0.19236"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.02772" length="0.19572"/></geometry><material name="slate"/></visual>
+  <joint name="shoulder" type="revolute">
+    <parent link="turntable"/><child link="upper"/>
+    <origin xyz="0 -0.059 0.194" rpy="0 -0.42 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.21" upper="0.21" effort="40" velocity="2"/>
+  </joint>
+  <link name="forearm">
+    <!-- Outboard cap rides on the elbow shaft, beyond the upper arm. -->
+    <visual><origin xyz="0 -0.177 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.058" length="0.008"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 -0.184 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.044" length="0.006"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.189 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.03" length="0.004"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.2225" rpy="0 0 0"/><geometry><box size="0.112 0.092 0.445"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 -0.048 0.2225" rpy="0 0 0"/><geometry><box size="0.0762 0.004 0.25"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 -0.052 0.2225" rpy="0 0 0"/><geometry><box size="0.0493 0.004 0.205"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 -0.055 0.2005" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.055 0.2225" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.055 0.2445" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.048 0.2225" rpy="0 0 0"/><geometry><box size="0.0762 0.004 0.25"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0.052 0.2225" rpy="0 0 0"/><geometry><box size="0.0493 0.004 0.205"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0.055 0.2005" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.055 0.2225" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.055 0.2445" rpy="0 0 0"/><geometry><box size="0.034 0.002 0.009"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.059 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.038" length="0.008"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.078" length="0.11"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0.061 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.06396" length="0.012"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0.071 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.0468" length="0.008"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 0.078 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.0351" length="0.006"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 0.083 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.02418" length="0.004"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.445" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.063" length="0.11"/></geometry><material name="blue"/></visual>
   </link>
-  <joint name="elbow" type="revolute"><parent link="upper"/><child link="lower"/><origin xyz="0 0 .485" rpy="0 1.77 0"/><axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="40" velocity="2"/></joint>
-  <link name="gripper">
-    <visual><origin xyz="0 0 0.088" rpy="0 0 0"/><geometry><cylinder radius="0.06" length="0.07"/></geometry><material name="silver"/></visual>
-    <visual><origin xyz="0 0 0.126" rpy="0 0 0"/><geometry><cylinder radius="0.061" length="0.012"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0.153" rpy="0 0 0"/><geometry><box size="0.19 0.11 0.045"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="-0.078 0 0.222" rpy="0 0 0"/><geometry><box size="0.034 0.087 0.097"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="-0.061 0 0.266" rpy="0 0 0"/><geometry><box size="0.052 0.072 0.025"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0.078 0 0.222" rpy="0 0 0"/><geometry><box size="0.034 0.087 0.097"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0.061 0 0.266" rpy="0 0 0"/><geometry><box size="0.052 0.072 0.025"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.064" length="0.1312"/></geometry><material name="slate"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0544" length="0.14016"/></geometry><material name="blue"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0384" length="0.14336"/></geometry><material name="ice"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.02944" length="0.14656"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz="0 0 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.02112" length="0.14912"/></geometry><material name="slate"/></visual>
+  <joint name="elbow" type="revolute">
+    <parent link="upper"/><child link="forearm"/>
+    <origin xyz="0 0.118 0.485" rpy="0 1.71 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.35" upper="0.35" effort="40" velocity="2"/>
+  </joint>
+  <link name="wrist">
+    <visual><origin xyz="0 0.059 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.038" length="0.008"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.066" length="0.11"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 -0.061 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.05412" length="0.012"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 -0.071 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.0396" length="0.008"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0 -0.078 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.0297" length="0.006"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz="0 -0.083 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.02046" length="0.004"/></geometry><material name="slate"/></visual>
+    <visual><origin xyz="0 0 0.079" rpy="0 0 0"/><geometry><cylinder radius="0.045" length="0.076"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0.123" rpy="0 0 0"/><geometry><cylinder radius="0.049" length="0.012"/></geometry><material name="teal"/></visual>
   </link>
-  <joint name="wrist" type="revolute"><parent link="lower"/><child link="gripper"/><origin xyz="0 0 .445" rpy="0 1.78 0"/><axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="40" velocity="2"/></joint>
+  <joint name="wrist" type="revolute">
+    <parent link="forearm"/><child link="wrist"/>
+    <origin xyz="0 -0.118 0.445" rpy="0 1.62 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.44" upper="0.44" effort="40" velocity="2"/>
+  </joint>
+  <link name="palm">
+    <visual><origin xyz="0 0 0.022" rpy="0 0 0"/><geometry><box size="0.194 0.097 0.044"/></geometry><material name="slate"/></visual>
+  </link>
+  <joint name="mount" type="fixed">
+    <parent link="wrist"/><child link="palm"/>
+    <origin xyz="0 0 0.129" rpy="0 0 0"/>
+  </joint>
+  <!-- The drive and its mirror each travel half the jaw opening. -->
+  <link name="jaw-right">
+    <visual><origin xyz="0.021 0 0.045" rpy="0 0 0"/><geometry><box size="0.032 0.074 0.09"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="0.0185 0 0.102" rpy="0 0 0"/><geometry><box size="0.037 0.061 0.024"/></geometry><material name="blue"/></visual>
+  </link>
+  <joint name="grip" type="prismatic">
+    <parent link="palm"/><child link="jaw-right"/>
+    <origin xyz="0 0 0.044" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="0" upper="0.04" effort="40" velocity="0.08"/>
+  </joint>
+  <link name="jaw-left">
+    <visual><origin xyz="-0.021 0 0.045" rpy="0 0 0"/><geometry><box size="0.032 0.074 0.09"/></geometry><material name="ice"/></visual>
+    <visual><origin xyz="-0.0185 0 0.102" rpy="0 0 0"/><geometry><box size="0.037 0.061 0.024"/></geometry><material name="blue"/></visual>
+  </link>
+  <joint name="follower" type="prismatic">
+    <parent link="palm"/><child link="jaw-left"/>
+    <origin xyz="0 0 0.044" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.04" upper="0" effort="40" velocity="0.08"/>
+    <mimic joint="grip" multiplier="-1" offset="0"/>
+  </joint>
 </robot>

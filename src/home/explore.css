@@ -35,7 +35,10 @@
     display: none;
 }
 .lab-demo-stage .deep-zoom-surface {transform: scale(1.62)}
-.lab-demo-stage [data-example=arm] .spatial-scene-surface {transform: scale(1.16)}
+.lab-demo-stage [data-example=arm], .lab-demo-stage [data-example=lorenz],
+.lab-demo-stage [data-example=protein] {mask-image:none}
+.lab-demo-stage [data-example=protein] {--panel:var(--lyre-panel)}
+.lab-demo-stage [data-example=arm] .spatial-scene-surface {transform: scale(1.1)}
 .lab-demo-stage [data-example=novel] {
     --bg: var(--lyre-bg);
     mask-image: linear-gradient(transparent, black 6px, black calc(100% - 6px), transparent),
@@ -60,7 +63,7 @@
 .lab-demo .carousel-caption {font-weight:700;font-size:1.06rem;color:var(--lyre-text)}
 .lab-demo .carousel-dots {padding:0}
 .lab-demo .carousel-dots button {height:30px;padding-block:13px}
-.lab-demo .lab-demo-action, .lab-demo-action label, .lab-demo-action [role=group] {
+.lab-demo .lab-demo-action, .lab-demo-action .lab-joint, .lab-demo-action [role=group] {
     display:flex;
     align-items:center;
     justify-content:center;
@@ -75,9 +78,18 @@
     line-height:1.45;
     min-height:38px;
 }
-.lab-demo-action label {color:var(--lyre-text);font-weight:500}
+.lab-demo-action .lab-joint {color:var(--lyre-text);font-weight:500}
+.lab-demo-action select {
+    color:var(--lyre-text);
+    background:var(--lyre-accent-bg);
+    border:1px solid transparent;
+    border-radius:6px;
+    font:inherit;
+    padding:4px;
+}
+.lab-demo-action option {background:var(--lyre-bg)}
 .lab-demo-action input {accent-color:var(--lyre-accent);cursor:pointer;width:128px;height:30px;margin:0}
-.lab-demo-action output {min-width:4ch;font-variant-numeric:tabular-nums}
+.lab-demo-action output {min-width:6ch;font-variant-numeric:tabular-nums}
 .lab-demo-action [role=group] {gap:3px}
 .lab-demo-action button,.lab-demo-error button {
     border:1px solid transparent;background:transparent;color:var(--lyre-text);

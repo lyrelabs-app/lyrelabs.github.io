@@ -9,17 +9,18 @@ import {
     loadViewerRuntime,
 } from '../generated/plugins/core/plugins/lyrelabs-runtime/runtime';
 import { figure } from './figures';
+import { ArmControls, type Measurement, ProteinControls, useArmPose } from './SceneControls';
 import './explore.css';
 
 const examples = [
     { id: 'arm', caption: 'Robot arm', viewerId: 'robot.urdf', file: 'arm.urdf',
-        hint: 'Drag to orbit the arm.' },
+        hint: 'Select a part or drag to orbit.' },
     { id: 'waves', caption: 'Wave interference', viewerId: 'graph.plotly',
         hint: 'Change the wavelength of both sources.' },
     { id: 'protein', caption: 'Crambin · PDB 1CRN', viewerId: 'molecule.structure',
-        file: '1crn-complete-atoms.pdb', hint: 'Rotate the protein to find three gold disulfide bridges.' },
+        file: '1crn-complete-atoms.pdb', hint: 'Select a bridge to measure the sulfur separation.' },
     { id: 'lorenz', caption: 'Lorenz attractor', viewerId: 'graph.plotly',
-        hint: 'Drag a box to zoom in. Double-click to reset.' },
+        hint: 'x–z projection · σ = 10, ρ = 28, β = 8/3' },
     { id: 'novel', caption: 'Les Misérables', viewerId: 'network.relationships',
         file: 'novel.network.json', hint: 'Tap a character or a line. Numbers count coappearances.' },
     { id: 'sky', caption: 'Hubble eXtreme Deep Field', viewerId: 'image.deep-zoom',
@@ -27,16 +28,16 @@ const examples = [
 ] as const;
 
 type Layer = { host: HTMLElement; viewer: LyreLabsMountedViewer; dispose(): void };
-const pose = (degrees: number) => {
-    const offset = degrees * Math.PI / 180;
-    return { previewParameters: { 'joint:elbow': offset, 'joint:wrist': -offset } };
-};
-
 export default function ExploreCarousel() {
     const { siteConfig: { customFields } } = useDocusaurusContext();
     const { colorMode } = useColorMode();
     const [index, select] = useState(0);
-    const [angle, setAngle] = useState(0);
+    const arm = useArmPose();
+    const [scene, setScene] = useState<{
+        id: string;
+        viewer: LyreLabsMountedViewer;
+        marks: Measurement[];
+    }>();
     const [wavelength, setWavelength] = useState(41);
     const [attempt, retry] = useState(0);
     const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -76,7 +77,16 @@ export default function ExploreCarousel() {
             const input = 'file' in example
                 ? { src: '/assets/explore/' + example.file }
                 : figure(example.id, colorMode === 'dark', wavelength, host.clientHeight);
-            viewer = await runtime.viewers.mount({ host, signal, viewerId: example.viewerId, ...input });
+            let annotations: Measurement[] = [];
+            if (example.id === 'protein') {
+                const response = await fetch('/assets/explore/crambin.json', { signal });
+                if (!response.ok) throw Error('Missing crambin measurements');
+                annotations = await response.json();
+            }
+            signal.throwIfAborted();
+            viewer = await runtime.viewers.mount({
+                host, signal, viewerId: example.viewerId, ...input, state: { annotations },
+            });
             if (signal.aborted) {
                 viewer.dispose();
                 return;
@@ -97,6 +107,7 @@ export default function ExploreCarousel() {
             }
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
                 splash.current?.querySelector<SVGAnimationElement>('[data-ready]')?.beginElement?.();
+            setScene({ id: example.id, viewer, marks: annotations });
             setStatus('ready');
         }
         void open().catch(() => {
@@ -109,9 +120,7 @@ export default function ExploreCarousel() {
         };
     }, [api, assets, entry, example, attempt, colorMode, wavelength]);
 
-    useEffect(() => {
-        if (status === 'ready' && example.id === 'arm') active.current?.viewer.update(pose(angle));
-    }, [angle, status, example]);
+    const viewer = status === 'ready' && scene?.id === example.id ? scene.viewer : undefined;
 
     return (
         <figure className="lab-demo" aria-label="Interactive Explore examples" data-status={status}>
@@ -132,12 +141,9 @@ export default function ExploreCarousel() {
                 <CarouselControls items={examples} index={index} select={select} />
                 <div className="lab-demo-action">
                     {example.id === 'arm' ? (
-                        <label>Elbow
-                            <input type="range" min="-32" max="32" value={angle}
-                                aria-valuetext={angle + ' degrees'}
-                                onChange={(e) => setAngle(e.currentTarget.valueAsNumber)} />
-                            <output>{angle}°</output>
-                        </label>
+                        <ArmControls viewer={viewer} pose={arm} />
+                    ) : example.id === 'protein' ? (
+                        <ProteinControls viewer={viewer} marks={scene?.marks ?? []} />
                     ) : example.id === 'waves' ? (
                         <div role="group" aria-label="Wavelength">
                             {[28, 41, 65].map((cm) => (
