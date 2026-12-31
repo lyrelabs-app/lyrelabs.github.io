@@ -102,7 +102,7 @@ export const tools: Tool[] = [
         summary: 'Run Julia in the browser',
         description: 'Evaluate Julia expressions and scripts in a WebAssembly worker.',
         repository: 'lyrelabs-app/julia-wasm',
-        documentation: '/docs/developer/execution/',
+        documentation: 'docs/developer/execution/',
         experimental: true,
     },
     {
@@ -129,6 +129,6 @@ export const tools: Tool[] = [
         summary: 'Connect desktop tools',
         description: 'Install language servers, typesetters and other tools on a Chelys host.',
         repository: 'lyrelabs-app/chelys-recipes',
-        documentation: '/docs/user/chelys-services/',
+        documentation: 'docs/user/chelys-services/',
     },
 ];

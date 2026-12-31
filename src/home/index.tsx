@@ -134,7 +134,7 @@ export default function Home() {
                 </section>
                 <section id="apps">
                     <p className="home-kicker">Apps</p>
-                    <AppDirectory apps={apps} />
+                    <AppDirectory apps={apps} guideBase={base} />
                 </section>
                 <section className="lab-offline">
                     <div>

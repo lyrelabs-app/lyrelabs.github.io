@@ -6,7 +6,7 @@ import { type Tool, tools } from './tools';
 export type App = { id: string; title: string; tagline: string };
 const shared = { id: 'shared', title: 'Shared tools' };
 
-function ToolList({ title, items }: { title: string; items: Tool[] }) {
+function ToolList({ title, items, guideBase }: { title: string; items: Tool[]; guideBase: string }) {
     return (
         <div className="lab-tool-group">
             <h3>{title}</h3>
@@ -37,7 +37,7 @@ function ToolList({ title, items }: { title: string; items: Tool[] }) {
                             <div>
                                 <p>{description}</p>
                                 {documentation ? (
-                                    <a href={documentation}>Documentation →</a>
+                                    <a href={guideBase + documentation}>Documentation →</a>
                                 ) : (
                                     <a href={'https://github.com/' + repository}>GitHub ↗</a>
                                 )}
@@ -54,7 +54,7 @@ function ToolList({ title, items }: { title: string; items: Tool[] }) {
     );
 }
 
-export default function AppDirectory({ apps }: { apps: App[] }) {
+export default function AppDirectory({ apps, guideBase }: { apps: App[]; guideBase: string }) {
     const [directory, setDirectory] = useState(false);
     const [active, setActive] = useState('');
     const [filter, setFilter] = useState('');
@@ -142,7 +142,7 @@ export default function AppDirectory({ apps }: { apps: App[] }) {
                         <p role="status">No matching tools. Try a different name or app.</p>
                     )}
                     {matches.map((group) => (
-                        <ToolList key={group.id} {...group} />
+                        <ToolList guideBase={guideBase} key={group.id} {...group} />
                     ))}
                 </>
             ) : (
@@ -180,7 +180,9 @@ export default function AppDirectory({ apps }: { apps: App[] }) {
                                 {active === id &&
                                     groups
                                         .filter((group) => group.id === id)
-                                        .map((group) => <ToolList key={id} {...group} />)}
+                                        .map((group) => (
+                                            <ToolList guideBase={guideBase} key={id} {...group} />
+                                        ))}
                             </React.Fragment>
                         ))}
                     </div>
@@ -191,7 +193,7 @@ export default function AppDirectory({ apps }: { apps: App[] }) {
                     {active === shared.id &&
                         groups
                             .filter((group) => group.id === shared.id)
-                            .map((group) => <ToolList key={shared.id} {...group} />)}
+                            .map((group) => <ToolList guideBase={guideBase} key={shared.id} {...group} />)}
                 </>
             )}
         </>
