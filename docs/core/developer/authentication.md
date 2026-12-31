@@ -4,7 +4,9 @@ title: Accounts and guest sessions
 
 # Accounts and guest sessions
 
-Configure `auth` inside the host application's `lyrelabs.app.ts`. The composing application's settings apply to all installed packs. Leave `auth.privacyPolicy.source` unset to use the notice from Core. To publish a deployment-specific notice, put a Markdown or HTML file in the application's assets directory and set its path as shown below. Change the policy version when you revise the notice.
+Configure `auth` in the host application's `lyrelabs.app.ts`. By default the build combines Core's privacy notice with `assets/privacy-policy.md` from each installed pack. Give each section a level-two heading with the app name. Add the paragraphs to the pack's translations and put provider links on separate lines.
+
+For a deployment with its own policy, set `auth.privacyPolicy.source` to a Markdown or HTML file. This replaces the combined text. Change the version when you revise the policy so returning guests can review it.
 
 ```ts
 auth: {
@@ -41,9 +43,11 @@ Each application sets independent acknowledgement rules for sign-in, account cre
 
 ## Demo workspace
 
-Enabling `demo.enabled` adds an **Open demo workspace** button (customizable through `label`). Without extra options, `#local` opens the standard accountless workspace. Setting `seedTemplateId` to a project ID from the host's local example catalogue (for example `texlyre-typst` in TeXlyre, hosted on the same origin) imports an isolated working copy through the archive reader and opens the template's default page, displaying retry and exit actions if the archive is missing or invalid.
+Set `demo.enabled` to offer a demo on the sign-in screen. Without a template, `#local` opens an accountless workspace. To supply project files, set `seedTemplateId` to an entry in the same-origin catalogue, such as `solar-notebook` in TeXlyre. The demo opens the project's guide unless the visitor finished it or selected **Don’t show again**.
 
-Seeded demos isolate browser storage per application, template, and mode, reopening the same local working copy by default unless `resetOnReload: true` is configured to recreate a fresh copy on reload (close duplicate tabs showing the same demo first). Setting `readOnly: true` renders a browseable preview with active sidebar navigation and disabled editing controls, though bundled plugins still initialize, render, and manage their own caches, so only ship trusted plugins.
+The browser stores a separate working copy for each app, template and mode. Visitors can restore the original files under **Settings → General → Projects**. Set `resetOnReload: true` for a fresh copy on every reload. Close duplicate demo tabs before resetting.
+
+Use `initialViews` to select a starting file or request exploration on the first live connection. For example, the LyreLabs demo sets `live: { startExploration: true }`. The camera still requires permission. Only enable automatic runs for trusted templates. A read-only demo disables editing controls, but plugins still run and manage their caches.
 
 ## Session lifecycle
 

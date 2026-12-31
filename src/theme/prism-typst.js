@@ -1,5 +1,5 @@
 // src/theme/prism-typst.js
-// Adapted from Mc-Zen/prism-typst via the TeXlyre documentation.
+// Mc-Zen/prism-typst, with changes to register the grammar in Docusaurus.
 /*
 MIT License
 

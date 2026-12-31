@@ -35,21 +35,11 @@ async function stageModules(app, target, entries) {
     for (const entry of entries) await stage(join(app, entry));
 }
 
-function resolveAppRoot(siteDir) {
-    const candidates = [
-        process.env.LYRELABS_DOCS_RUNTIME_ROOT,
-        process.env.LYRELABS_APP_ROOT &&
-            join(process.env.LYRELABS_APP_ROOT, '.lyrelabs/generated/app'),
-        resolve(siteDir, '../lyrelabs/.lyrelabs/generated/app'),
-        resolve(siteDir, '../texlyre/.lyrelabs/generated/app'),
-    ].filter(Boolean);
-    return candidates.find((dir) => existsSync(join(dir, 'src/embed/docs-api.js')));
-}
-
 module.exports = function lyrelabsRuntime({ siteDir }) {
     return {
         name: 'lyrelabs-runtime',
         async loadContent() {
+            const resolveAppRoot = require(join(siteDir, 'scripts/runtime-root.cjs'));
             const app = resolveAppRoot(siteDir);
             const target = join(siteDir, 'static/runtime/lyrelabs');
             await rm(target, { recursive: true, force: true });

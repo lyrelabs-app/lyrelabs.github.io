@@ -4,6 +4,7 @@ import { dirname, join, relative } from 'node:path';
 import { strToU8, zipSync } from 'fflate';
 
 import { coreScript, siteDir } from './sources.mjs';
+import { documentationNotices } from './notices.mjs';
 import './sync-docs.mjs';
 
 const { missingRequiredMedia, publishMediaCatalogue } = await coreScript(
@@ -21,6 +22,8 @@ const media = await publishMediaCatalogue();
 const dest = join(siteDir, 'static/downloads');
 await rm(dest, { recursive: true, force: true });
 await mkdir(dest, { recursive: true });
+const notices = await documentationNotices();
+await writeFile(join(dest, 'third-party-notices.txt'), notices);
 const filenames = await readdir(join(siteDir, '.synced-docs'), {
     recursive: true,
     withFileTypes: true,
@@ -42,7 +45,7 @@ for (const [audience, archive] of [
     ['user', 'lyrelabs-user-guide'],
     ['developer', 'lyrelabs-developer-reference'],
 ]) {
-    const archiveFiles = {};
+    const archiveFiles = { 'third-party-notices.txt': strToU8(notices) };
     for (const entry of files) {
         const source = join(entry.parentPath, entry.name);
         const rel = relative(docsDir, source).replaceAll('\\', '/');
@@ -52,7 +55,12 @@ for (const [audience, archive] of [
             archiveFiles[name] = new Uint8Array(await readFile(source));
             continue;
         }
-        const original = (await readFile(source, 'utf8'))
+        // Docusaurus applies the page trailing slash to relative text downloads.
+        // Use the published URL on the web and a sibling file in each offline guide.
+        const raw = await readFile(source, 'utf8');
+        const pageSource = raw.replaceAll('](/downloads/third-party-notices.txt)', `](${absolute('downloads/third-party-notices.txt')})`);
+        if (pageSource !== raw) await writeFile(source, pageSource);
+        const original = pageSource
             .replace(/^---\n[\s\S]*?\n---\n+/, '')
             .replace(/\.mdx(?=[)#])/g, '.md');
         const used = new Set();
@@ -106,7 +114,7 @@ for (const [audience, archive] of [
                 .replace(/^```([a-z]+) (?:run|compile)$/gm, '```$1');
         };
         archiveFiles[name] = strToU8(
-            render(false).replace(
+            render(false).replaceAll(absolute('downloads/third-party-notices.txt'), 'third-party-notices.txt').replace(
                 /\]\((\.\.\/)+(user|developer)\/([^():#\s]+\.md)(#[^)]*)?\)/g,
                 (_, _parent, targetAudience, target, hash = '') =>
                     `](${absolute('docs/' + targetAudience + (target === 'index.md' ? '' : '/' + target.replace(/\.md$/, '')) + '/')}${hash})`,
