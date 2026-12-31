@@ -100,9 +100,8 @@ export const tools: Tool[] = [
         name: 'Julia Wasm',
         mark: '∴',
         summary: 'Run Julia in the browser',
-        description: 'Evaluate Julia expressions and scripts in a WebAssembly worker.',
+        description: 'Run Julia scripts with Keno or Whisk, or call precompiled functions with WasmGC.',
         repository: 'lyrelabs-app/julia-wasm',
-        documentation: 'docs/developer/execution/',
         experimental: true,
     },
     {

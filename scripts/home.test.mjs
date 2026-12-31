@@ -54,6 +54,10 @@ test('each tool has one source, an app and enough information for both directory
 test('the directory includes the numerical kernels and bibliography links', () => {
     const code = tools.filter(tool => tool.app === 'codelyre').map(tool => tool.name);
     assert.ok(code.includes('xOctave Wasm') && code.includes('Julia Wasm'));
+    for (const name of ['julia-wasm', 'xoctave-wasm']) {
+        const tool = tools.find(tool => tool.repository === 'lyrelabs-app/' + name);
+        assert.ok(tool && !tool.documentation);
+    }
     const bibliography = tools.find(tool => tool.npm === 'bib-editor');
     assert.equal(bibliography?.upstream, 'bibtex-tidy');
 });
