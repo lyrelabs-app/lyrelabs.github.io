@@ -18,7 +18,7 @@ The LyreLabs guides adapt the compilation examples from the [TeXlyre documentati
 
 ## Typesetting and document conversion
 
-The LaTeX examples use [TeX Live](https://tug.org/texlive/) through [TeXlyre-BusyTeX](https://www.npmjs.com/package/texlyre-busytex). The bibliography examples use [BibLaTeX](https://ctan.org/pkg/biblatex) and [Biber](https://ctan.org/pkg/biber). The font examples use [Latin Modern](https://ctan.org/pkg/lm), [Libertinus](https://github.com/alerque/libertinus) and [Fira](https://github.com/mozilla/Fira). Each TeX Live package and font carries its own licence.
+The LaTeX examples use [TeX Live](https://tug.org/texlive/) through [TeXlyre-BusyTeX](https://www.npmjs.com/package/texlyre-busytex). The bibliography examples use [BibLaTeX](https://ctan.org/pkg/biblatex) and [Biber](https://ctan.org/pkg/biber). The font examples use [Latin Modern](https://ctan.org/pkg/lm), [Libertinus](https://github.com/alerque/libertinus) and [Fira](https://github.com/mozilla/Fira). Check the licence for each TeX Live package and font you use.
 
 The Typst examples use [Typst](https://typst.app/) through [TeXlyre’s distribution of typst.ts](https://www.npmjs.com/package/@texlyre/typst.ts). The HTML compiler uses [Typbase](https://www.npmjs.com/package/@typbase/engine). The [publishing guide](publishing.mdx) also uses [Pandoc](https://pandoc.org/) and [Asciidoctor.js](https://docs.asciidoctor.org/asciidoctor.js/latest/) for document conversion.
 
@@ -49,6 +49,7 @@ The names and marks in workspace screenshots identify the corresponding tools. T
 
 | Integration | Credit |
 | --- | --- |
+| Windows downloads | Microsoft supplied the [Microsoft Store badge](https://apps.microsoft.com/badge). |
 | Git hosting | [GitHub](https://github.com/logos), [GitLab](https://about.gitlab.com/press/), [Gitea](https://github.com/go-gitea/gitea/blob/main/LICENSE) and [Forgejo](https://forgejo.org/docs/latest/license/). The Gitea artwork credits the Gitea and Gogs authors. Caesar Schinas created the Forgejo logo under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 | Reference libraries | [Zotero](https://www.zotero.org/support/brand) is a trademark of the Corporation for Digital Scholarship. [OpenAlex](https://openalex.org/) and the [JabRef authors](https://github.com/JabRef/jabref/blob/main/LICENSE) provide their respective artwork. |
 | Diagrams and text | [draw.io](https://www.drawio.com/trust/terms-of-use/) and diagrams.net are marks of draw.io Ltd. [Milkdown](https://github.com/Milkdown/milkdown/blob/main/LICENSE) and [TikZ Editor](https://github.com/DominikPeters/tikz-editor/blob/master/LICENSE) by Dominik Peters use the MIT licence. |

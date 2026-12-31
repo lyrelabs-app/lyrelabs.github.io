@@ -24,7 +24,7 @@ npm run download -- --group texlyre-busytex --verify-only
 
 Check `.lyrelabs/generated/downloads.json` for resolved asset IDs and groups (for example `--group typesetting` for all selected publishing assets or `--group grammars` for TextMate grammars). Standard builds fetch missing files and verify cached digests, `--verify-only` validates the local cache offline, and `--skip-download` restores previously staged files from `build-assets/vendor` while still preparing local setup assets such as symbol-pad fonts (leaving un-staged tools unavailable).
 
-Core owns the shared download, extraction, and verification logic, while each domain pack declares the assets required by its tools (TeXlyre owns BusyTeX, Typst, Pandoc, and diagram editors, while CircLyre owns ngspice). Disabling a plugin or excluding a compiler or recipe strips its entries from the resolved manifest automatically.
+Core downloads, extracts and verifies the assets declared by each domain pack. For example, TeXlyre lists BusyTeX, Typst, Pandoc and diagram editors, while CircLyre lists ngspice. If you disable a plugin or exclude a compiler or recipe, the build omits its assets from the resolved manifest.
 
 ## Deliver optional files on demand
 
@@ -67,7 +67,7 @@ The archive host must allow cross-origin GET requests from the application and s
 
 ### Distribution notices
 
-The web and extension outputs include the application licence, additional credits in `licenses/` and an inventory of bundled npm dependencies in `THIRD-PARTY-NOTICES.txt`. A pack can supply missing upstream text in `licenses/npm/<package>/LICENSE`. Recipe-specific notices travel with the runtime through `localFiles`. Check these files when changing a dependency or enabling another grammar.
+The web and extension outputs include the application licence, additional credits in `licenses/` and an inventory of bundled npm dependencies in `THIRD-PARTY-NOTICES.txt`. A pack can supply missing upstream text in `licenses/npm/<package>/LICENSE`. List the notices for each recipe in `localFiles` so the build includes them with the runtime. Check these files when changing a dependency or enabling another grammar.
 
 ## Adding a downloadable asset
 

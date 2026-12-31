@@ -41,7 +41,7 @@ Use **Undo** and **Redo** in the environment header to step through page edits, 
 
 To combine a question with a scene, open **Experiments · Perceived circle size**. In the Forms editor, choose <UIPath path="Arrange on scene" /> and inspect the panel below the two groups of circles. The 2D scene defines the circles. The form records which centre looks larger.
 
-Select <UIPath path="Apply pages" /> and save the environment. Run the protocol in Explore to check the order, required fields and each conditional path. The environment Flow owns the pages and conditions. In <UIPath path="Experiments" />, select an existing design or choose <UIPath path="Create experiment" /> and select the saved environment. Open <UIPath path="Participant view" /> to configure what participants see. For a PsychoPy import, choose an editable form routine in <UIPath path="Forms" />. This keeps the surrounding loops, timing and conditions in the imported Flow. Edit parameter bindings and custom sequences in <UIPath path="Flow timing" />.
+Select <UIPath path="Apply pages" /> and save the environment. Run the protocol in Explore to check the order, required fields and each conditional path. To change a page or its conditions, edit the environment Flow. In <UIPath path="Experiments" />, select an existing design or choose <UIPath path="Create experiment" /> and select the saved environment. Open <UIPath path="Participant view" /> to configure what participants see. For a PsychoPy import, choose an editable form routine in <UIPath path="Forms" />. This keeps the surrounding loops, timing and conditions in the imported Flow. Edit parameter bindings and custom sequences in <UIPath path="Flow timing" />.
 
 ### Arrange questions and format text
 
@@ -85,7 +85,7 @@ Choose <UIPath path="Source code" /> to supply a document, a browser compiler an
 
 ### Mark practice answers
 
-Set <UIPath path="Points" /> and enter accepted answers on separate lines. A multiple selection must match the entire set. Numeric answers compare by value. Text answers preserve case and ignore surrounding spaces. Leave the key empty to mark the answer manually. Browser practice keys travel with the experiment and participants can inspect them. Use manual assessment for confidential exams.
+Set <UIPath path="Points" /> and enter accepted answers on separate lines. A multiple selection must match the entire set. Numeric answers compare by value. Text answers preserve case and ignore surrounding spaces. Leave the key empty to mark the answer manually. Participants can inspect answer keys included in browser practice exercises. For confidential exams, mark responses manually.
 
 In **Robot stopping distance exam**, choose <UIPath path="Python (browser)" /> to edit the starting program. Enter the expected printed result and select <UIPath path="Run Python" /> in Explore. Changing the program clears the result until the next run. The browser runs the script in an isolated, temporary file project with a 30-second timeout. Participants submit their source and printed result for graded questions. Explore records the marks in `protocol-scores.csv`. Returned sessions include the marks in the form submission events.
 

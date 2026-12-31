@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Developer guide
 
-Start with [Architecture](architecture.md) to locate the core module, recipe, or plugin that owns a feature, then use the reference guides below to check its contracts and run targeted verification suites.
+Use [Architecture](architecture.md) to find the module, recipe or plugin that implements the feature you want to change. Once you know where to make the change, check the relevant interface and run its tests.
 
 ## Desktop infrastructure
 

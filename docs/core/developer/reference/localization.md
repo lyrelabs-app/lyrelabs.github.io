@@ -1,6 +1,6 @@
 # Interface localization
 
-## Put each message in the repository that owns it
+## Store translations alongside the code that uses them
 
 Each application and domain pack keeps its own `translations/` directory (or a custom directory declared via `translationsDir` in `lyrelabs.pack.ts`). English catalogues map complete English source strings as keys, with matching German translations maintained in the same repository while leaving filenames, user project content, protocol constants, and code identifiers untranslated.
 

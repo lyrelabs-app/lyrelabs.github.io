@@ -4,7 +4,7 @@ The development recipe (`chelys-recipes/recipes/codelyre/endpoint/lyrelabs-devel
 
 ## Execution and storage
 
-Enable this endpoint only for trusted projects and users. The supervisor owns job lifecycles and build state. It runs user tasks as UID 10001 and package provisioning separately as UID 10002. Provisioning accepts reviewed wheels only and keys every immutable environment by its content digest. Before launching a job, verify source revision, dependencies, and typed ports, hold the lease until terminal outputs commit, stream bytes and table rows through the shared artifact protocol, and release scratch files on completion.
+Enable this endpoint only for trusted projects and users. The supervisor manages jobs and records the build state. It runs user tasks as UID 10001 and package provisioning separately as UID 10002. Provisioning accepts reviewed wheels only and keys every immutable environment by its content digest. Before launching a job, verify source revision, dependencies, and typed ports, hold the lease until terminal outputs commit, stream bytes and table rows through the shared artifact protocol, and release scratch files on completion.
 
 ## Debugging
 

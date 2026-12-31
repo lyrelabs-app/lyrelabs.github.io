@@ -76,7 +76,7 @@ Walkthrough commands never grant screen, device, or account permissions or initi
 
 ## Capture publication media
 
-The web application owns event recording, compositing, still framing, fixed-clock WebCodecs encoding, and WebM muxing. The external capture runner provides only a disposable browser profile, semantic user gestures, timing hints, and raw high-density stills or compositor frames, importing the compiled app modules to submit real project commands against a disposable guide. Pre-login screens such as sign-in and gallery views lack a project scope and invoke the identical application publication service directly.
+The web application records events, composes and frames each image, encodes video with WebCodecs on a fixed clock and combines the streams into WebM. The external capture runner provides only a disposable browser profile, semantic user gestures, timing hints, and raw high-density stills or compositor frames, importing the compiled app modules to submit real project commands against a disposable guide. Pre-login screens such as sign-in and gallery views lack a project scope and invoke the identical application publication service directly.
 
 Frame-source attachments use `application/x-lyrelabs-presentation-frames`: a little-endian 32-bit JSON manifest length, a version 1 manifest (`fps`, `track`, `sizes`), and sequential encoded frames (PNG by default, or WebP/JPEG via `encoding`), where zero-length frames repeat the prior frame. This transient interchange format respects standard source budgets and is never persisted inside projects. The browser writes WebM directly, while FFmpeg verifies decode integrity and extracts posters.
 

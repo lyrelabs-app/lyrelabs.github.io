@@ -59,7 +59,7 @@ The reducer extracts safe polynomial roots (`(x*y)^3 = 8*z^3 -> x*y = 2*z`, whil
 
 ### Events and changes of index
 
-Each discrete mode owns its own index reduction (in `latch.mo`, free motion is index 1 while latching turns the position lock into an index 3 system exposing the reaction force). At mode crossings, states transfer by name, constraints re-project, and failed transitions roll back to the previous step. `when` clauses support `reinit`, held discrete Real/Integer/Boolean assignments, `initial()`, `edge(b)`, `change(x)`, `pre(x)`, vector conditions, `elsewhen` priority, and independent `sample(start, interval)` clocks. Simultaneous coupled Real equations solve via damped Newton, Boolean/bounded-Integer feedback exhaustively checks up to 4,096 assignments (stopping on ambiguity or inconsistency), and models support up to 12 independent switching relations.
+The solver performs index reduction separately for each discrete mode (in `latch.mo`, free motion is index 1 while latching turns the position lock into an index 3 system exposing the reaction force). At mode crossings, states transfer by name, constraints re-project, and failed transitions roll back to the previous step. `when` clauses support `reinit`, held discrete Real/Integer/Boolean assignments, `initial()`, `edge(b)`, `change(x)`, `pre(x)`, vector conditions, `elsewhen` priority, and independent `sample(start, interval)` clocks. Simultaneous coupled Real equations solve via damped Newton, Boolean/bounded-Integer feedback exhaustively checks up to 4,096 assignments (stopping on ambiguity or inconsistency), and models support up to 12 independent switching relations.
 
 ## Physical networks
 

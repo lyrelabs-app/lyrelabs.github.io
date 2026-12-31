@@ -7,6 +7,8 @@ import InstallCommands from '../components/InstallCommands';
 import Layout from '@theme/Layout';
 import React from 'react';
 
+import ChelysLogo from '../home/chelys.svg';
+import StoreBadge from '../components/microsoft-store-badge.svg';
 import BrandMark from '../components/BrandMark';
 
 export default function Download() {
@@ -52,10 +54,20 @@ export default function Download() {
                     </section>
                 </div>
                 <section className="guide-card" id="chelys">
-                    <h2>Chelys desktop</h2>
+                    <h2 className="download-title"><ChelysLogo width="32" height="32" aria-hidden="true" />Chelys desktop</h2>
                     <p>
-                        <a href="https://github.com/lyrelabs-app/chelys/releases">Download Chelys</a> on the computer that will run the tools. Follow the <Link to="/docs/user/chelys">setup guide</Link> to pair the host with {title} and check its services.
+                        Install Chelys on the computer that runs your tools. Once you have installed it,
+                        <Link to="/docs/user/chelys"> pair that computer with {title}</Link> so you can use
+                        its services from the browser.
                     </p>
+                    <div className="download-channels">
+                        <a className="button button--secondary" href="https://github.com/lyrelabs-app/chelys/releases">
+                            Download Chelys ↗
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9P96Z1WPB4WK" aria-label="Get Chelys from the Microsoft Store">
+                            <StoreBadge width="161" height="44" aria-hidden="true" />
+                        </a>
+                    </div>
                     <details>
                         <summary>Build Chelys from source</summary>
                         <p>Use a new directory with access to both repositories. Install Node.js 24, Rust 1.90 or later and the <a href="https://v2.tauri.app/start/prerequisites/">Tauri prerequisites</a> for your system.</p>

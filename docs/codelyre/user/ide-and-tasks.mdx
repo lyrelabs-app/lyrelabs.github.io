@@ -220,7 +220,7 @@ Save a `.R` or `.r` file and choose **R (webR)** to execute from the project roo
 
 ## Edit diagrams, references, and Markdown
 
-Open a supported file in <UIPath path="IDE" /> and switch between raw source and its visual editor from <UIPath path="Editor options > Open with" /> (setting <UIPath path="Default viewer" /> to persist the choice per file, reflected by the file icon):
+When you open a file in <UIPath path="IDE" />, the application selects a viewer from the installed plugins. For example, a project with the publication tools can display a TikZ drawing or an SVG image immediately. To edit the source instead, choose <UIPath path="Editor options > Open with" />. Select <UIPath path="Default viewer" /> to use that choice the next time you open this file. The file icon reflects your selection.
 
 | Extensions | Editor | Capabilities |
 | --- | --- | --- |
@@ -235,7 +235,7 @@ In shared documents, collaborator cursors appear on the active Draw.io page or t
 
 ### Open a file in an Everything editor
 
-When the <UIPath path="Everything editors" /> plugin is enabled, <UIPath path="Editor options > Open with" /> also lists compatible local editors. Your default viewer stays the same until you change it.
+When the <UIPath path="Everything editors" /> plugin is enabled, <UIPath path="Editor options > Open with" /> also lists compatible local editors. Opening another editor for a single session preserves your saved preference.
 
 Create an empty `.whiteboard` file and open it in <UIPath path="Whiteboard" />. You can also open a board saved as `.whiteboard.json`. The drawing updates the JSON draft, and participants who [join live editing](#edit-shared-files) can see each other’s pointers on the canvas.
 

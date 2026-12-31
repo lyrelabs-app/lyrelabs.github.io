@@ -7,7 +7,7 @@
   <div className="benchmark-stat"><strong>309 MiB</strong><span>Peak Chelys memory</span></div>
 </div>
 
-Three project owners share one Chelys account. Each owner publishes five projects to the same 20 collaborators. Each collaborator sends one request per project over WebRTC. The last request finishes after 16.26 seconds on a simulated wide area network (WAN). Storage accounts for 99 requests and carries 49.5 MiB of file data in that batch.
+Three owners used one Chelys account to share 15 projects, five per owner, with the same 20 collaborators. Each collaborator sent one WebRTC request per project, for a total of 300 requests. Of these, 99 transferred a combined 49.5 MiB through the storage service. On the simulated wide area network (WAN), all 300 requests completed in 16.26 seconds.
 
 <PlotlyChart
   title="Request time by service"

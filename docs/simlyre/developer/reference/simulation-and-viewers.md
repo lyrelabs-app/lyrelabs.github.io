@@ -1,6 +1,6 @@
 # Simulation and scientific viewer contracts
 
-Use the shared provider interfaces for dynamic simulations and the viewport contracts for scientific data. Every simulation provider owns physics state and stepping logic, while viewers present live observations and route user interactions back through typed actions.
+Use the shared provider interfaces for dynamic simulations and the viewport contracts for scientific data. The simulation provider advances the physics state at each step. Viewers display the resulting observations and send user input back to the provider as typed actions.
 
 ## Simulation providers
 

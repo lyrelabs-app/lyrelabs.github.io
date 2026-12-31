@@ -19,7 +19,9 @@ Use Node.js 24 or later. Run `npm run build:local` inside `lyrelabs/` for the fu
 
 ## Test naming and runner
 
-Keep every test beside the code that owns its contract: shared platform suites and test utilities belong in `core`, plugin tests belong inside `packages/plugins/<name>/`, application tests are in each app's `tests/`, and multi-pack integration suites are in `lyrelabs/tests/`. For instance, `circlyre` owns Modelica solver tests, while `lyrelabs` verifies the handoff between CircLyre and CodeLyre's Octave runtime. During composition, the CLI mirrors tests into `.lyrelabs/generated/tests/`, logs ownership in `.lyrelabs/generated/composition.json`, and aborts on duplicate paths. Always edit test files in their owning repository using imports relative to the composed tree.
+Place each test beside the implementation it checks. Use `core` for shared suites and utilities, `packages/plugins/<name>/` for plugin tests and the application’s `tests/` directory for app features. For example, test the Modelica solver in `circlyre`. If a test also requires CodeLyre’s Octave runtime, add it to `lyrelabs/tests/` with the other integration tests.
+
+During composition, the CLI mirrors tests into `.lyrelabs/generated/tests/`, logs ownership in `.lyrelabs/generated/composition.json`, and aborts on duplicate paths. Always edit test files in their owning repository using imports relative to the composed tree.
 
 In a standalone app, `npm test` runs local unit, integration, and contract tests together with shared checks for profiles, plugin registration, navigation, and Flow execution (`npm test -- --list` prints the active selection, and `npm test -- --match modelica-events` filters by name). In `lyrelabs`, `npm test` aggregates suites from every installed pack alongside cross-pack tests. From `core`, run `npm run test:install -- ../texlyre` to verify clean installation and tests from packed tarballs.
 

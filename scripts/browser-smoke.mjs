@@ -587,7 +587,14 @@ try {
         await go('/docs/user/chelys/', '.theme-doc-markdown');
         await go('/docs/developer/chelys/', '.theme-doc-markdown');
         await go('/download/', '.download-page');
-        await page.evaluate("document.querySelector('#chelys details').open = true");
+        assert.ok(await page.evaluate(`Boolean(document.querySelector('#chelys a[href*="apps.microsoft.com/detail/9P96Z1WPB4WK"] svg'))`));
+        assert.ok(await page.evaluate(`(() => {
+            const control = document.querySelector('#chelys summary');
+            const closed = getComputedStyle(control, '::before').transform;
+            control.click();
+            return control.parentElement.open && getComputedStyle(control).cursor === 'pointer'
+                && closed !== 'none' && closed !== getComputedStyle(control, '::before').transform;
+        })()`));
         for (const manager of ['pnpm', 'yarn', 'bun', 'npm']) {
             await page.evaluate(`Array.from(document.querySelectorAll('#chelys [role=tab]')).find(t => t.textContent === '${manager}').click()`);
             await wait(`document.querySelector('#chelys').innerText.includes('${manager} run dev') && document.querySelectorAll('.download-page [role=tab][aria-selected=true]').length === 2`);

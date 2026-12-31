@@ -112,6 +112,22 @@ html[data-theme='dark'] .button--secondary:hover {background:var(--lyre-panel)}
 .carousel-dots [aria-current=true] {background-color:var(--ifm-color-primary)}
 .home-sections {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .two-columns {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+details > summary {cursor:pointer;list-style:none}
+details > summary::-webkit-details-marker {display:none}
+html body details > summary::before {
+  content:"";display:inline-block;position:static;vertical-align:middle;
+  width:.5em;height:.5em;margin:0 .8em .2em .12em;padding:0;
+  border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:rotate(-45deg);transform-origin:center
+}
+html[dir=rtl] body details:not([open]) > summary::before {transform:rotate(135deg)}
+html body details[open] > summary::before {transform:rotate(45deg)}
+details > summary:hover {color:var(--lyre-accent)}
+.download-page h2.download-title,.download-channels {display:flex;align-items:center;gap:12px}
+.download-title svg {color:var(--lyre-accent)}
+.download-channels {flex-wrap:wrap;margin-bottom:16px}
+.download-channels svg {display:block}
+.download-page .guide-card .download-channels .button {display:flex;align-items:center;min-height:44px;margin:0}
 .download-page {max-width:960px}.download-page > .guide-card {margin:18px 0}.download-page .button {margin-bottom:12px}
 @media(max-width:996px){.home-hero{grid-template-columns:1fr;min-height:0}.home-sections{grid-template-columns:1fr}.navbar-download,.navbar-workspace{margin:4px 0}.home-copy h1{font-size:clamp(2.4rem,7vw,3.5rem)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

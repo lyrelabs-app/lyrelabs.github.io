@@ -29,7 +29,7 @@ A project can hold a binary file too large to open as editable text. A lower loc
 
 ## Current allocation contracts
 
-A file project can contain 2 GiB of unique content. One file can use the whole budget. Revisions count identical objects once within each tree. Large typesetter inputs travel in acknowledged chunks of up to 1 MiB. The receiving bridge validates each file against its SHA-256 digest.
+Each project tree can contain up to 2 GiB of unique content, including a single file of that size. Identical objects count once per tree. When you compile a large input, the client splits it into chunks of up to 1 MiB. The bridge acknowledges each chunk and verifies the SHA-256 digest of the assembled file.
 
 Walkthrough clips retain a separate 128 MiB media budget per file. The publisher validates referenced media directly, prunes unused editor-owned attachments before committing snapshots, and leaves manually managed files, other guides, and prior revisions intact. Walkthrough manifests stay bounded to 24 guides, 24 steps per guide, and 4 MiB per JSON manifest so focus and callout timelines fit within the limit.
 

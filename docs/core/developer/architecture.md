@@ -1,10 +1,10 @@
 # Architecture and ownership
 
-LyreLabs pairs a shared platform with domain capability recipes, optional workspace plugins, and pluggable execution providers. The platform owns project identity, durable resource stores, and shared UI contracts. Recipes and plugins extend those interfaces directly without building parallel subsystems.
+LyreLabs pairs a shared platform with domain capability recipes, optional workspace plugins, and pluggable execution providers. Core assigns project identifiers, stores resources and defines the UI interfaces that recipes and plugins extend.
 
 ## Compose a workspace
 
-The full `lyrelabs` workbench combines `@lyrelabs/core`, nine domain packs, and the centralized example catalogue in `examples/apps/<app>/`. Every standalone application defines its own `lyrelabs.app.ts` to select enabled pages, account modes, branding, locales, and theme defaults, while exporting reusable contributions from `lyrelabs.pack.ts`. The composing application owns final product identity and deployment policy.
+The full `lyrelabs` workbench combines `@lyrelabs/core`, nine domain packs, and the centralized example catalogue in `examples/apps/<app>/`. Every standalone application defines its own `lyrelabs.app.ts` to select enabled pages, account modes, branding, locales, and theme defaults, while exporting reusable contributions from `lyrelabs.pack.ts`. When you combine packs, the application configuration determines the branding and deployment policy.
 
 Keep sibling checkouts side by side and build the workbench with `npm run build:local`. Inside `lyrelabs.packs.json`, pack sources accept npm semver ranges, tagged GitHub references, or local `file:` paths, with `--local` activating declared `localOverride` directories. Before staging files, the CLI validates each pack's package name, version, and compatible core range.
 
@@ -69,7 +69,7 @@ Use `publishMedia` and `mediaSubscriber` in `src/streaming/broadcast/session.ts`
 
 The experiment adapter captures only the participant’s task surface. It paints the visible layout and media layers locally and sends the resulting video track. Text input values, file pickers, embedded frames and editable code are excluded from this capture. Shared code follows its own collaboration policy.
 
-WebRTC carries media on a separate peer connection. The invitation room exchanges signaling and transfer references. Participant activity and multiplayer state use a separate data channel. Each peer receives the latest state when its channel opens. The optional WebSocket adapter uses an encrypted topic on the configured signaling service. The receiver acknowledges progress and discards incomplete video sequences before requesting a fresh stream. Keep recording and final session delivery independent of the monitor.
+Peers exchange signaling messages and transfer references in the invitation room before opening a separate WebRTC connection for media. Participant activity and multiplayer state use a separate data channel. Each peer receives the latest state when its channel opens. The optional WebSocket adapter uses an encrypted topic on the configured signaling service. The receiver acknowledges progress and discards incomplete video sequences before requesting a fresh stream. Keep recording and final session delivery independent of the monitor.
 
 Chat attachments and saved Flow collections use content hashes and chunked file transfer. Experiment versions and session returns also use the storage protocol. A WebSocket project can use authorized project storage or request verified ranges over the encrypted relay. Keep revision checks and live data subscriptions separate.
 
