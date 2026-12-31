@@ -1,0 +1,23 @@
+---
+title: Choose and share a service
+---
+
+# Choose and share a service
+
+After you [pair a host](chelys.mdx), open a project that contains a file you can run. A manuscript with a figure and a bibliography makes a useful first check. You can see whether the compiler received the supporting files and whether your collaborator can reproduce the same page.
+
+## Choose the computer that runs a tool
+
+Open the main document and select **Compile options**. The compiler list shows the browser engines and the Chelys services that accept this file. Check the name and version before you compile. The **Chelys** label beside **Compile** means the workspace sends the build to a host. Save the source before asking a coauthor to compare results.
+
+For a script, select an execution runtime and check the machine and service if you choose Chelys. A file extension alone can match several tools. For example, an Octave script may use functions that another interpreter for the same extension does not support. Check a small calculation before running a longer analysis.
+
+## Share a tool with a coauthor
+
+Follow [Use a collaborator’s tools](chelys.mdx#use-a-collaborators-tools) to offer the compiler to the project. Ask your coauthor to check the owner and accept that service. Each author chooses a main document and compiler in their own workspace. Compare the same revision, engine and output format before investigating a difference in page layout.
+
+The compiler receives the files needed for a build. A language server also receives changes as you type, and a storage service can retain files after a session ends. Check [project sharing and storage](projects-and-chelys.mdx#share-workspace-files) before granting access to a folder or including private data in the project.
+
+## Check a failed build
+
+Open the compiler log and find the first error. If the compiler reports a missing image, check the filename, its case and its path relative to the main document. If the connection fails before the compiler starts, [inspect the service](chelys.mdx#verify-a-service-from-the-workspace) and check which machine provides it. A successful connection to the host alone cannot confirm that a compiler has started.

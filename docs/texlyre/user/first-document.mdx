@@ -1,0 +1,130 @@
+---
+title: Try a browser compiler
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Try a browser compiler
+
+Choose a tab to set the same field note in a different format. Change the depth of the second sample and compile the example. In a project, use the filename shown in the example and open **Compile options** to select the matching compiler. The first build may ask to download the engine or a package.
+
+<Tabs lazy groupId="texlyre-compiler">
+<TabItem value="typst" label="Typst" default>
+
+```typst compile title="survey.typ" format=pdf,svg
+#set page(width: 14cm, height: 8cm, margin: 12mm)
+#show heading: set text(fill: rgb("#126464"))
+= Coastal survey
+Depth at low tide, measured from the pier.
+
+#table(columns: 2, inset: 6pt,
+  [*Station*], [*Depth*],
+  [North], [2.4 m],
+  [South], [3.1 m],
+)
+```
+
+</TabItem>
+<TabItem value="latex" label="LaTeX">
+
+```latex compile title="survey.tex" engine=pdflatex,xelatex,lualatex
+\documentclass{article}
+\begin{document}
+\section*{Coastal survey}
+Depth at low tide, measured from the pier.
+\begin{center}
+\begin{tabular}{lr}
+Station & Depth \\ \hline
+North & 2.4 m \\
+South & 3.1 m
+\end{tabular}
+\end{center}
+\end{document}
+```
+
+</TabItem>
+<TabItem value="quarto" label="Quarto">
+
+```quarto compile compiler=browser.quarto format=html title="survey.qmd"
+---
+title: Coastal survey
+---
+
+Depth at low tide, measured from the pier.
+
+| Station | Depth |
+|:--------|------:|
+| North   | 2.4 m |
+| South   | 3.1 m |
+```
+
+</TabItem>
+<TabItem value="markdown" label="Markdown (Pandoc)">
+
+```markdown compile compiler=browser.pandoc format=html title="survey.md"
+# Coastal survey
+
+Depth at low tide, measured from the pier.
+
+| Station | Depth |
+|:--------|------:|
+| North   | 2.4 m |
+| South   | 3.1 m |
+```
+
+</TabItem>
+<TabItem value="asciidoc" label="AsciiDoc (Pandoc)">
+
+```asciidoc compile compiler=browser.asciidoc format=html title="survey.adoc"
+= Coastal survey
+
+Depth at low tide, measured from the pier.
+
+[cols="1,1",options="header"]
+|===
+|Station |Depth
+|North |2.4 m
+|South |3.1 m
+|===
+```
+
+</TabItem>
+<TabItem value="asciidoctor" label="Asciidoctor.js">
+
+```asciidoc compile compiler=browser.asciidoctor format=html title="survey.adoc"
+= Coastal survey
+:unit: m
+
+Depth at low tide, measured from the pier.
+
+North:: 2.4 {unit}
+South:: 3.1 {unit}
+```
+
+</TabItem>
+<TabItem value="djot" label="Djot">
+
+```djot compile compiler=browser.djot format=html title="survey.dj"
+# Coastal survey
+
+Depth at low tide, measured from the pier.
+
+| Station | Depth |
+|:--------|------:|
+| North   | 2.4 m |
+| South   | 3.1 m |
+```
+
+</TabItem>
+</Tabs>
+
+## Keep a working copy
+
+[Create a local account](getting-started.mdx#create-a-local-account) before starting a longer manuscript. Put the main source and bibliography together, keep figures in a subfolder and refer to them by relative paths. [Back up the project](projects-and-chelys.mdx#back-up-or-transfer-a-project) before moving to another browser. Open the archive in a separate project and compile it once to check that the images and references travelled with it.
+
+For a paper with several authors, [share the workspace files](projects-and-chelys.mdx#share-workspace-files) and agree on the main document. If you also keep a [Git repository](references-and-editors.mdx#connect-a-repository), review incoming changes before publishing a revision. The [reference library](references-and-editors.mdx#reference-library-with-openalex-and-zotero) can import entries from Zotero. Keep the citation keys stable when updating the bibliography.
+
+Use the [LaTeX guide](latex.mdx) for fonts, bibliographies and tagged PDFs, or the [Typst guide](typst.mdx) for packages, offline builds and PDF profiles. For executable reports, see [Quarto and notebooks](quarto-and-notebooks.mdx). To run a compiler on a workstation, [choose a Chelys service](shared-builds.mdx#choose-the-computer-that-runs-a-tool) and check the version before you submit the document.
+
+See [Workspace and compilation](publishing.mdx) for the project gallery, preview controls and keyboard shortcuts.

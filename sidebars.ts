@@ -4,6 +4,7 @@ import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 import navigation from './src/generated/navigation.json';
 
 const appCategories = [
+    'Chelys',
     'TeXlyre',
     'CodeLyre',
     'DataLyre',

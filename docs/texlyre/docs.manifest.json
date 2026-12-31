@@ -2,6 +2,7 @@
     "id": "texlyre",
     "title": "TeXlyre",
     "sections": [
+        "user/first-document.mdx",
         "user/publishing.mdx",
         "user/latex.mdx",
         "user/biblatex.mdx",
@@ -13,6 +14,10 @@
         "developer/testing-publication.md"
     ],
     "navigation": {
+        "user/first-document.mdx": {
+            "category": "TeXlyre",
+            "order": 5
+        },
         "user/publishing.mdx": {
             "category": "TeXlyre",
             "order": 10

@@ -175,3 +175,9 @@ html[data-theme='dark'] .button--secondary:hover {background:var(--lyre-panel)}
 .download-title h1 {margin:0;letter-spacing:-.045em;font-size:clamp(2rem,4vw,3.2rem)}
 .download-page .home-sections .guide-card {display:flex;align-items:flex-start;flex-direction:column}
 .download-page .guide-card .button {margin-top:auto}
+
+.desktop-guide {display:flex;align-items:center;gap:20px;margin-top:34px}
+.desktop-guide > svg {flex:none;color:var(--lyre-accent)}
+.desktop-guide p {margin:0 0 10px}
+.desktop-links {display:flex;flex-wrap:wrap;gap:6px 20px}
+@media(max-width:520px){.desktop-guide{align-items:flex-start;gap:12px}.desktop-guide > svg{width:32px;height:32px}}

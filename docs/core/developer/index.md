@@ -8,6 +8,10 @@ sidebar_position: 1
 
 Start with [Architecture](architecture.md) to locate the core module, recipe, or plugin that owns a feature, then use the reference guides below to check its contracts and run targeted verification suites.
 
+## Desktop infrastructure
+
+Use [Chelys hosts and recipes](chelys.md) to start a host and describe a runtime for the workspace. The [Chelys benchmarks](reference/chelys-benchmarks.mdx) show how to measure shared builds, typing and file transfers.
+
 ## Work on the application
 
 1. Install dependencies in the target application directory with `npm ci` using Node.js 24 or later.

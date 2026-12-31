@@ -17,6 +17,7 @@
     "pretypecheck": "node scripts/prepare.mjs",
     "typecheck": "tsc --noEmit",
     "test:browser": "node scripts/browser-smoke.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "sync-docs": "node scripts/sync-docs.mjs",
     "docs:build": "npm run build",
     "build:release": "node scripts/prepare.mjs --require-media && docusaurus build",

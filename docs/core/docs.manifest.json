@@ -9,6 +9,7 @@
         "developer/index.md",
         "developer/reference/asset-downloads.md",
         "developer/reference/behaviour-defaults.md",
+        "developer/chelys.md",
         "developer/reference/chelys-benchmarks.mdx",
         "developer/reference/flow-coverage.md",
         "developer/reference/import-compatibility.mdx",
@@ -24,6 +25,7 @@
         "user/flows-and-environments.mdx",
         "user/getting-started.mdx",
         "user/index.mdx",
+        "user/shared-builds.mdx",
         "user/chelys.mdx",
         "user/projects-and-chelys.mdx",
         "user/settings-and-plugins.mdx",
@@ -62,8 +64,8 @@
             "order": 20
         },
         "developer/reference/chelys-benchmarks.mdx": {
-            "category": "Platform",
-            "order": 65
+            "category": "Chelys",
+            "order": 20
         },
         "developer/reference/flow-coverage.md": {
             "category": "Contracts and resources",
@@ -101,8 +103,8 @@
             "order": 10
         },
         "user/chelys.mdx": {
-            "category": "Workspace",
-            "order": 25
+            "category": "Chelys",
+            "order": 10
         },
         "user/projects-and-chelys.mdx": {
             "category": "Workspace",
@@ -142,6 +144,14 @@
             "category": "Workspace",
             "order": 30,
             "requiresPlugin": "explore"
+        },
+        "user/shared-builds.mdx": {
+            "category": "Chelys",
+            "order": 20
+        },
+        "developer/chelys.md": {
+            "category": "Chelys",
+            "order": 10
         }
     },
     "plugins": [

@@ -3,7 +3,7 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import CodeBlock from '@theme/CodeBlock';
+import InstallCommands from '../components/InstallCommands';
 import Layout from '@theme/Layout';
 import React from 'react';
 
@@ -51,17 +51,24 @@ export default function Download() {
                         </a>
                     </section>
                 </div>
+                <section className="guide-card" id="chelys">
+                    <h2>Chelys desktop</h2>
+                    <p>
+                        <a href="https://github.com/lyrelabs-app/chelys/releases">Download Chelys</a> on the computer that will run the tools. Follow the <Link to="/docs/user/chelys">setup guide</Link> to pair the host with {title} and check its services.
+                    </p>
+                    <details>
+                        <summary>Build Chelys from source</summary>
+                        <p>Use a new directory with access to both repositories. Install Node.js 24, Rust 1.90 or later and the <a href="https://v2.tauri.app/start/prerequisites/">Tauri prerequisites</a> for your system.</p>
+                        <InstallCommands repository="chelys" />
+                    </details>
+                </section>
                 <section className="guide-card">
                     <h2>Local build</h2>
                     <p>
                         With Node.js 24 or later and access to the source repositories, run these
                         commands from the parent directory.
                     </p>
-                    <CodeBlock language="bash">
-                        {repository === 'lyrelabs'
-                            ? 'git clone https://github.com/lyrelabs-app/lyrelabs.git\ncd lyrelabs\nnpm run install:apps\nnpm run build:full:apps\nnpm run preview:apps'
-                            : `cd ${repository}\nnpm ci\nnpm run build\nnpm run preview`}
-                    </CodeBlock>
+                    <InstallCommands repository={repository} />
                     {repository !== 'lyrelabs' && (
                         <p>
                             To use local changes in the sibling repositories, replace{' '}

@@ -41,9 +41,10 @@ jobs:
       - run: npm run docs:build
       - run: npm run test:browser
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: build
+          include-hidden-files: true
   deploy:
     if: github.repository_owner != 'lyrelabs-app'
     needs: build

@@ -39,6 +39,16 @@ The suite links identical files across the site, extension packages and built gu
 
 The apps share the signed-in account and project store on one origin. To join a project from another browser, use the same project link in the other app. For a saved file project, offer the files in **Share project** and accept the transfer on the other device. Use **Share for live editing** in the IDE file menu for simultaneous changes. Both apps need the relevant editor or plugin.
 
+## Publish the site root
+
+The standalone documentation build and the LyreLabs homepage both publish the files in `public/`. Keep the site icon, the IndexNow verification file and `.well-known/security.txt` there. Review the contact address and renew the expiry date before publishing. The Pages workflow includes hidden files. On a separate web server, allow requests to `.well-known/` and configure missing paths to return `404.html` with HTTP status 404.
+
+Write dated posts in `blog/` and put `<!-- truncate -->` after the introduction. The homepage publishes the blog at `/blog/`. Individual app guides link to that shared archive. After deployment, run the following command in the documentation repository with the URLs of the pages you changed. The script checks the published [IndexNow key](https://www.indexnow.org/documentation) before it sends the URLs.
+
+```sh
+npm run indexnow -- https://lyrelabs.app/blog/shared-compilers/
+```
+
 ## Build one app or the complete site
 
 Keep `lyrelabs.github.io/` beside your application checkouts. After running `npm ci` in an application directory, build and inspect its documentation locally:

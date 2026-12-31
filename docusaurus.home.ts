@@ -12,7 +12,8 @@ const config: Config = {
     baseUrl: '/',
     tagline: 'A research lab in your browser',
     trailingSlash: true,
-    staticDirectories: [],
+    staticDirectories: ['public'],
+    favicon: 'favicon.ico',
     plugins: [require.resolve('./scripts/home-assets.cjs')],
     customFields: {
         ...guides.customFields,
@@ -26,7 +27,7 @@ const config: Config = {
             'classic',
             {
                 docs: false,
-                blog: false,
+                blog: { showReadingTime: true },
                 pages: { path: 'src/home', include: ['index.tsx'] },
                 theme: { customCss: ['./src/css/custom.css', './src/generated/theme.css'] },
             } satisfies Options,
@@ -41,6 +42,8 @@ const config: Config = {
                 { href: '/#workspace', label: 'Workspace', position: 'left' },
                 { href: '/#apps', label: 'Apps', position: 'left' },
                 { ...external('Documentation', guide()), position: 'left' },
+                { ...external('Chelys', '/#chelys'), position: 'left' },
+                { to: '/blog', label: 'Blog', position: 'left' },
                 {
                     ...external('Download', guide('download/')),
                     position: 'right',

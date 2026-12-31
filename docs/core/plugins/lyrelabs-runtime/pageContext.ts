@@ -4,7 +4,7 @@
 // available to every compiler and viewer block on the same documentation page.
 
 const PAGE_EVENT = 'lyrelabs-page-files-changed';
-const registry = new Map<string, Map<string, string>>();
+const registry = new Map<string, Set<{ path: string; content: string }>>();
 
 function normalizePath(path: string): string {
     return String(path || '')
@@ -18,28 +18,31 @@ function pageKey(): string | null {
     return window.location.pathname;
 }
 
-export function registerPageFile(path: string, content: string): void {
+export function registerPageFile(path: string, content: string): (() => void) | undefined {
     const scope = pageKey();
     const clean = normalizePath(path);
     if (!scope || !clean || typeof content !== 'string') return;
-    let map = registry.get(scope);
-    if (!map) {
-        map = new Map();
-        registry.set(scope, map);
-    }
-    if (map.get(clean) === content) return;
-    map.set(clean, content);
-    window.dispatchEvent(new CustomEvent(PAGE_EVENT, { detail: scope }));
+    const files = registry.get(scope) ?? new Set();
+    const entry = { path: clean, content };
+    const notify = () => window.dispatchEvent(new CustomEvent(PAGE_EVENT, { detail: scope }));
+    files.add(entry);
+    registry.set(scope, files);
+    notify();
+    return () => {
+        files.delete(entry);
+        if (!files.size) registry.delete(scope);
+        notify();
+    };
 }
 
 export function getPageFiles(excludePath?: string): Map<string, string> {
     const scope = pageKey();
     const out = new Map<string, string>();
     if (!scope) return out;
-    const map = registry.get(scope);
-    if (!map) return out;
+    const files = registry.get(scope);
+    if (!files) return out;
     const excluded = excludePath ? normalizePath(excludePath) : '';
-    for (const [path, content] of map) {
+    for (const { path, content } of files) {
         if (path !== excluded) out.set(path, content);
     }
     return out;

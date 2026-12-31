@@ -369,6 +369,19 @@ try {
         await checkPlotlyCharts();
         await save('bench-chelys');
         if (enabled('texlyre')) {
+            await go('/docs/user/first-document/', '[role=tablist]');
+            const tabs = '[role=tablist] [role=tab]';
+            const sources = ['typ', 'tex', 'qmd', 'md', 'adoc', 'adoc', 'dj'];
+            assert.equal(await page.evaluate(`document.querySelectorAll('${tabs}').length`), sources.length);
+            for (const [i, ext] of sources.entries()) {
+                await page.evaluate(`document.querySelectorAll('${tabs}')[${i}].click()`);
+                await wait(`document.querySelector('[role=tabpanel]:not([hidden])')?.innerText.includes('Coastal survey')`);
+                if (ext !== 'tex') {
+                    await wait(`document.querySelector('.code-run-toolbar')?.innerText.includes('survey.${ext}')`);
+                }
+            }
+            assert.equal(await page.evaluate(`document.querySelectorAll('.lyre-toolbar-meta [title="Included automatically from page context"]').length`), 0);
+            await save('first-document');
             await go('/docs/user/latex/', '.runnable-code');
             assert.ok(
                 await page.evaluate(
@@ -571,7 +584,15 @@ try {
         }
         const href = await page.evaluate('document.querySelector(".doc-download a").href');
         assert.ok((await fetch(href)).ok);
+        await go('/docs/user/chelys/', '.theme-doc-markdown');
+        await go('/docs/developer/chelys/', '.theme-doc-markdown');
         await go('/download/', '.download-page');
+        await page.evaluate("document.querySelector('#chelys details').open = true");
+        for (const manager of ['pnpm', 'yarn', 'bun', 'npm']) {
+            await page.evaluate(`Array.from(document.querySelectorAll('#chelys [role=tab]')).find(t => t.textContent === '${manager}').click()`);
+            await wait(`document.querySelector('#chelys').innerText.includes('${manager} run dev') && document.querySelectorAll('.download-page [role=tab][aria-selected=true]').length === 2`);
+        }
+        await page.evaluate("document.querySelector('#chelys details').open = false");
         for (const href of await page.evaluate(
             'Array.from(document.querySelectorAll("a[download]"), a=>a.href)',
         )) {

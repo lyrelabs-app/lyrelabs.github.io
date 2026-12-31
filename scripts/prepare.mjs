@@ -72,6 +72,13 @@ for (const [audience, archive] of [
                 return `![${item.title}](${location(item.poster)})\n\n[${item.title}](${absolute(item.src)})\n\n${item.description}`;
             };
             return original
+                .replace(/^import (?:Tabs|TabItem|ThemedImage) from '@theme\/\w+';\n/gm, '')
+                .replace(/^<TabItem [^>]*label="([^"]+)"[^>]*>$/gm, '### $1')
+                .replace(/^<\/?Tabs[^>]*>$|^<\/TabItem>$/gm, '')
+                .replace(/<ThemedImage\s+alt="([^"]+)"[\s\S]*?light: require\('@site\/static\/([^']+)'\)[\s\S]*?\/>/g, (_, alt, path) => {
+                    used.add(path);
+                    return `![${alt}](${location(path)})`;
+                })
                 .replace(/<PlotlyChart[\s\S]*?\/>/g, (tag) => {
                     const titleMatch = tag.match(/title="([^"]+)"/);
                     const captionMatch = tag.match(/caption="([^"]+)"/);

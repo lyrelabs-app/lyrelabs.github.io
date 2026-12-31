@@ -712,7 +712,7 @@ export default function Block(props: React.ComponentProps<typeof Original>) {
     const registeredPath = parseAttr(meta, 'file') || parseAttr(meta, 'title');
     useEffect(() => {
         if (source && registeredPath) {
-            registerPageFile(registeredPath, source);
+            return registerPageFile(registeredPath, source);
         }
     }, [source, registeredPath]);
 

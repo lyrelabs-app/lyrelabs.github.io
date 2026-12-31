@@ -7,6 +7,7 @@ import React from 'react';
 
 import { WorkspaceCarousel } from '../components/GuideMedia';
 import navigation from '../generated/navigation.json';
+import ChelysLogo from '../home/chelys.svg';
 
 export default function Home() {
     const {
@@ -44,6 +45,18 @@ export default function Home() {
                     </div>
                     <WorkspaceCarousel />
                 </div>
+                <section className="guide-card desktop-guide">
+                    <ChelysLogo width="48" height="48" aria-hidden="true" />
+                    <div>
+                        <h2>Chelys desktop</h2>
+                        <p>Connect {title} to a workstation and share its tools with a project.</p>
+                        <div className="desktop-links">
+                            <Link to="/docs/user/chelys">Set up a host</Link>
+                            <Link to="/docs/developer/chelys">Develop a recipe</Link>
+                            <Link to="/docs/developer/reference/chelys-benchmarks">Benchmarks</Link>
+                        </div>
+                    </div>
+                </section>
                 <div className="home-sections">
                     <article className="guide-card">
                         <h2>User guide</h2>
@@ -112,7 +125,7 @@ export default function Home() {
                             </li>
                             <li>
                                 <Link to="/docs/user/projects-and-chelys">
-                                    Connect storage and Chelys
+                                    Projects and storage
                                 </Link>
                             </li>
                         </ul>

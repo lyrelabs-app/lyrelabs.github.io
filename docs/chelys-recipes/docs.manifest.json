@@ -8,16 +8,16 @@
     ],
     "navigation": {
         "user/chelys-services.md": {
-            "category": "Workspace",
-            "order": 80
+            "category": "Chelys",
+            "order": 15
         },
         "developer/chelys-registry.md": {
-            "category": "Platform",
-            "order": 90
+            "category": "Chelys",
+            "order": 12
         },
         "developer/development-endpoint.md": {
-            "category": "Platform",
-            "order": 95
+            "category": "Chelys",
+            "order": 14
         }
     }
 }

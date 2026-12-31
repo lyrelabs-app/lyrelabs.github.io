@@ -120,6 +120,18 @@ export default function Home() {
                         Watch the video guides →
                     </a>
                 </section>
+                <section id="chelys">
+                    <p className="home-kicker">Desktop infrastructure</p>
+                    <h2 className="lab-host"><ChelysLogo width="44" height="44" aria-hidden="true" />Chelys</h2>
+                    <p>
+                        Run tools on a computer you control. Connect a workspace to use its language
+                        servers, compile a document or share a service with collaborators.
+                    </p>
+                    <div className="home-actions">
+                        <a className="button button--primary" href={base + 'download/#chelys'}>Download Chelys</a>
+                        <a className="button button--secondary" href={base + 'docs/user/chelys/'}>Connect a workspace</a>
+                    </div>
+                </section>
                 <section id="apps">
                     <p className="home-kicker">Apps</p>
                     <h2>Choose a workspace for one task</h2>
@@ -152,17 +164,6 @@ export default function Home() {
                             </article>
                         ))}
                     </div>
-                </section>
-                <section id="chelys">
-                    <p className="home-kicker">Desktop infrastructure</p>
-                    <h2 className="lab-host"><ChelysLogo width="44" height="44" aria-hidden="true" />Chelys</h2>
-                    <p>
-                        Run tools on a computer you control. Connect a workspace to use its language
-                        servers, compile a document or share a service with collaborators.
-                    </p>
-                    <a className="lab-more" href={base + 'docs/user/chelys/'}>
-                        Set up Chelys →
-                    </a>
                 </section>
                 <section className="lab-offline">
                     <div>
