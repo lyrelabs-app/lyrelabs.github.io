@@ -173,44 +173,44 @@ Each editor sends 16 incremental edits to TexLab on a separate manuscript. All 3
 
 ### Larger review sessions
 
-Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the editor changes. All four comparisons use Core `4d64360` as the baseline. The writer holds a key through the first PDF preview. Longer builds produce more key events. The timer continues until the last service finishes.
+Twelve editors share 1,549,448 characters of LaTeX with 4,800 discussions. Runs A and B repeat the same TeXlyre test before and after the editor changes. All four comparisons use Core `b9527a6` as the baseline. The writer holds a key through the first PDF preview. Longer builds produce more key events. The timer continues until the last service finishes.
 
-When a writer extends a tracked edit on one line, the review panel updates the affected card. The order of the discussions stays the same. A text search still checks the latest version of each excerpt.
-
-Chelys initiates connections in service rooms. Browsers can join before the host and share its existing connection across channels. The project uses its own collaboration connection.
+The browser and the WebSocket test server now use Yjs 13.6.33. The editor maps existing undo entries through changes received from Yjs. This keeps edits from other authors and replays of shared undo out of the local undo stack.
 
 <PlotlyChart
   title="Keyboard and timer delays during a PDF build"
   caption="A and B each use 12 TeXlyre editors. The next pair uses 13 TeXlyre editors. The last pair uses 12 LyreLabs editors and Org. The timer measures extra time beyond its 16 ms interval. All values show the 95th percentile."
   height={420}
   data={[
-    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[19.8,16.7,22.4,21,23.7,28.4,32.2,24.5]},
-    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[79.5,65.2,90.4,90,94.5,87.6,79.8,68.8]},
-    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[103.4,86.7,123.4,87.8,91,133.4,50,81.5]}
+    {"type":"bar","name":"Key delivery","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[16.7,28,21,27.1,28.4,28.7,24.5,23.7]},
+    {"type":"bar","name":"Next frame","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[65.2,86.5,90,89.5,87.6,99.2,68.8,73.5]},
+    {"type":"bar","name":"Writer timer","x":["Before A","After A","Before B","After B","Before 13","After 13","Before Org","After Org"],"y":[86.7,122.1,87.8,148.5,133.4,111.6,81.5,76.6]}
   ]}
   layout={{"barmode":"group","xaxis":{"automargin":true},"yaxis":{"title":"Delay (ms)"}}}
 />
 
 | Run | Pages | Keys | Delivery over 50 ms | Keys waiting over 50 ms for a frame | Writer peak (ms) | Reviewer peak (ms) | Chelys peak (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Before A | 418 | 736 | 3 | 109 | 564.4 | 286 | 18.7 |
-| After A | 418 | 883 | 2 | 100 | 782.8 | 373.4 | 27.3 |
-| Before B | 418 | 645 | 2 | 130 | 752.4 | 207.5 | 16.1 |
-| After B | 418 | 615 | 3 | 111 | 774.3 | 319.5 | 14.5 |
-| Before 13 | 453 | 859 | 1 | 153 | 1050.5 | 421.2 | 20.4 |
-| After 13 | 453 | 853 | 8 | 152 | 622.5 | 345.2 | 8.7 |
-| Before Org | 601 | 833 | 19 | 109 | 1011.4 | 724.1 | 43.3 |
-| After Org | 601 | 789 | 10 | 79 | 811.6 | 460.3 | 51.5 |
+| Before A | 418 | 883 | 2 | 100 | 782.8 | 373.4 | 27.3 |
+| After A | 418 | 705 | 4 | 129 | 706.8 | 418.6 | 23.9 |
+| Before B | 418 | 615 | 3 | 111 | 774.3 | 319.5 | 14.5 |
+| After B | 418 | 640 | 6 | 128 | 980.8 | 335.2 | 64 |
+| Before 13 | 453 | 853 | 8 | 152 | 622.5 | 345.2 | 8.7 |
+| After 13 | 453 | 763 | 8 | 155 | 646.2 | 326.5 | 24.9 |
+| Before Org | 601 | 789 | 10 | 79 | 811.6 | 460.3 | 51.5 |
+| After Org | 601 | 771 | 7 | 81 | 657.2 | 385.2 | 20.3 |
 
-Both 12-editor LaTeX runs recorded lower p95 delays for key delivery, frames and the writer’s timer. The second run changed by only 0.4 ms for frames. The longest timer delays increased in both runs. With 13 editors, the writer’s peak fell from 1,050.5 to 622.5 ms, while the p95 rose from 91 to 133.4 ms. The Org run also recorded a lower peak and a higher p95.
+Peak key delivery and frame delays fell in all four comparisons. For example, the longest wait for a frame in the 13-editor run fell from 240.7 to 226.7 ms. The p95 frame delay rose in three. Both 12-editor LaTeX runs had higher p95 timer delays. The 13-editor LaTeX run and the Org run had lower ones. In the second 12-editor run, one timer callback arrived 981 ms late.
+
+Two additional 12-editor runs kept the new Yjs dependencies and restored the previous undo handling. They bracketed the runs with the new editor. The writer’s p95 timer delays were 125.8 and 161.2 ms, compared with 122.1 and 148.5 ms with the new editor. Key delivery took longer in both new runs. The measurements do not establish a consistent speedup.
 
 The reviewer peak is the longest timer delay across all other editors. The frame measurement ends at the next animation callback. Several keys can share a frame. All browsers and compilers share one machine, so the measurements include competition for CPU time.
 
-The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 6,213 keys across the eight runs reached the shared files.
+The 13-editor test uses 1,678,648 characters and 5,200 discussions. All copies agree on 1,855 tracked changes, 3,466 comments and their replies. The Org file contains 1,587,088 characters and 4,800 discussions. All 6,019 keys across the eight runs reached the shared files.
 
-With 13 editors, the busiest ten consecutive sampling intervals averaged 13.5 logical CPUs. Peak proportional set size across all processes reached 7.98 GiB. The Chelys daemon used up to 183 MiB of resident memory.
+With 13 editors, the busiest ten sampling intervals averaged 13.4 logical CPUs. Peak proportional set size across the processes reached 8.28 GiB. The Chelys daemon used up to 181 MiB of resident memory.
 
-With four editors on the same 418-page document, the writer’s p95 timer delay fell from 16.2 to 13.8 ms. The next frame took 19.6 ms at p95, down from 20.2 ms. All 368 keys reached the editor within 31.3 ms. Fewer editors also start fewer compiler and language server jobs, so the comparison includes both changes in load.
+Four editors used the same 418-page document. All 432 keys reached the editor within 17 ms. One waited over 50 ms for a frame. Fewer editors also start fewer compiler and language server jobs, so the comparison includes both changes in load.
 
 ## Reproduce the measurements
 
@@ -255,4 +255,6 @@ for run in 1 2 3; do
 done
 ```
 
-Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. To repeat the watcher test, run `BENCHMARK_SEED=719 BENCHMARK_BACKGROUND=1 BENCHMARK_WORKER_CPUS=4-7,12-15 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.
+Choose a CPU list for the partitioned run with `lscpu -e=CPU,CORE`. For `--reviews`, `BENCHMARK_WORKER_CPUS` places the reviewers in a separate browser on the selected CPUs alongside the service processes. The writer keeps access to all CPUs. The larger review sessions above use the default scheduling.
+
+To repeat the watcher test, run `BENCHMARK_SEED=719 BENCHMARK_BACKGROUND=1 BENCHMARK_WORKER_CPUS=4-7,12-15 npm run benchmarks -- --clients=20 --wan`. The runner returns a failure status for an unavailable session and saves the measurements under `benchmark-results/`. Each service percentile describes a single burst. The runner sorts successful durations and selects the first rank at or above 95%. The single file chart uses three repetitions per route.
