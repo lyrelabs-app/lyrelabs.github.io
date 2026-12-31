@@ -78,6 +78,7 @@ export default function Home() {
     } = useDocusaurusContext();
     const brokenLinks = useBrokenLinks();
     brokenLinks.collectAnchor('workspace');
+    brokenLinks.collectAnchor('chelys');
     brokenLinks.collectAnchor('apps');
     const base = String(customFields?.guideBase);
     const apps = customFields?.applications as App[];
