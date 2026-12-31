@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 
 import { figure } from '../src/home/figures.ts';
+import { tools } from '../src/home/tools.ts';
 import disulfides from './crambin.cjs';
 
 test('the Lorenz projection follows the reference solution and keeps both lobes in view', () => {
@@ -39,4 +40,20 @@ test('the three annotated distances match the deposited 1CRN sulfur pairs', asyn
     assert.deepEqual(marks.map((a) => a.label), [
         'Cys3–Cys40 · S–S 2.004 Å', 'Cys4–Cys32 · S–S 2.035 Å', 'Cys16–Cys26 · S–S 2.051 Å',
     ]);
+});
+
+test('each tool has one source, an app and enough information for both directory views', () => {
+    assert.equal(new Set(tools.map(tool => tool.repository.toLowerCase())).size, tools.length);
+    for (const { app, name, repository, mark, summary, description } of tools) {
+        assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
+        assert.ok([app, name, mark, summary, description].every(value => value.trim()));
+        assert.doesNotMatch(repository, /filepizza|swiftlatex/i);
+    }
+});
+
+test('the directory includes the numerical kernels and bibliography links', () => {
+    const code = tools.filter(tool => tool.app === 'codelyre').map(tool => tool.name);
+    assert.ok(code.includes('xOctave Wasm') && code.includes('Julia Wasm'));
+    const bibliography = tools.find(tool => tool.npm === 'bib-editor');
+    assert.equal(bibliography?.upstream, 'bibtex-tidy');
 });

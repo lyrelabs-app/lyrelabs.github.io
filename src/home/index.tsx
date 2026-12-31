@@ -6,11 +6,11 @@ import React, { useState } from 'react';
 
 import { WorkspacePreview } from '../components/GuideMedia';
 import catalogue from '../generated/media.json';
+import AppDirectory, { type App } from './AppDirectory';
 import ExploreCarousel from './ExploreCarousel';
 import ChelysLogo from './chelys.svg';
 import './home.css';
 
-type App = { id: string; title: string; tagline: string };
 const examples = [
     {
         id: 'robot-replay-motion',
@@ -134,36 +134,7 @@ export default function Home() {
                 </section>
                 <section id="apps">
                     <p className="home-kicker">Apps</p>
-                    <h2>Choose a workspace for one task</h2>
-                    <p>
-                        {apps.length
-                            ? 'Each app opens independently. You can also use its tools in the full LyreLabs workspace.'
-                            : 'Choose the tools for your project in the workspace settings.'}
-                    </p>
-                    <div className="lab-apps">
-                        {apps.map(({ id, title, tagline }) => (
-                            <article key={id}>
-                                <img
-                                    loading="lazy"
-                                    src={`/${id}/assets/favicon.svg`}
-                                    width="40"
-                                    height="40"
-                                    alt=""
-                                />
-                                <div>
-                                    <h3>
-                                        <a href={`/${id}/`}>
-                                            {title} <span>↗</span>
-                                        </a>
-                                    </h3>
-                                    <p>{tagline}</p>
-                                    <a aria-label={title + ' documentation'} href={`/docs/${id}/`}>
-                                        Documentation →
-                                    </a>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+                    <AppDirectory apps={apps} />
                 </section>
                 <section className="lab-offline">
                     <div>
