@@ -659,7 +659,8 @@ try {
         await go('/contact/', 'footer a[href$="/privacy/"]');
         await go('/privacy/', 'article #contact-form');
         assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
-        assert.ok(await page.evaluate(`document.querySelector('article').innerText.includes('Cloudflare')`));
+        assert.ok(await page.evaluate(`document.querySelector('#contact-form + p + p + p a')?.href === 'https://www.cloudflare.com/privacypolicy/'`));
+        assert.ok(await page.evaluate(`document.querySelector('article').innerText.trim().endsWith('Version 1')`));
         await go('/docs/user/settings-and-plugins/', '.settings-path');
         assert.ok(await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
         assert.ok(

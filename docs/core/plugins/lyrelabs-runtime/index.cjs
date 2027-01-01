@@ -102,6 +102,7 @@ module.exports = function lyrelabsRuntime({ siteDir }) {
             for (const asset of [
                 'vendor/leaflet',
                 'vendor/plotly-strict.min.js',
+                'vendor/raster-worker.js',
                 'vendor/mesh-asset-scene.mjs',
                 'vendor/simulation-scene.mjs',
                 'vendor/urdf-scene.mjs',

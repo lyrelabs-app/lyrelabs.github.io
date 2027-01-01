@@ -228,7 +228,9 @@ try {
     await mkdir(metadata, { recursive: true });
     const { assemblePrivacyNotice } = await coreScript('build/privacy.mjs');
     const base = sourceRoot(sources.find(({ id }) => id === 'core'));
-    await writeFile(join(metadata, 'privacy.md'), assemblePrivacyNotice(base, sources.map(sourceRoot)));
+    const config = (await import(pathToFileURL(join(base, 'lyrelabs.app.ts')).href)).default;
+    const notice = assemblePrivacyNotice(base, sources.map(sourceRoot));
+    await writeFile(join(metadata, 'privacy.md'), notice.trimEnd() + '\n\nVersion ' + config.auth.privacyPolicy.version + '\n');
     const renderers = [...new Set(codeBlocks.values())];
     await writeFile(
         join(metadata, 'code-blocks.ts'),
@@ -249,7 +251,7 @@ try {
     const themes = await palettes(sources.map(sourceRoot));
     const pair = process.env.LYRELABS_DOCS_THEMES
         ? JSON.parse(process.env.LYRELABS_DOCS_THEMES)
-        : (await import(pathToFileURL(join(base, 'lyrelabs.app.ts')).href)).default.defaultTheme.system;
+        : config.defaultTheme.system;
     await writeFile(join(metadata, 'theme.css'), guideColours(themes, pair));
     for (const [name, values] of [
         ['branding', await guideBranding(themes, pair)],

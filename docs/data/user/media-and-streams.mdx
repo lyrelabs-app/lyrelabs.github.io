@@ -7,6 +7,10 @@ sidebar_position: 7
 
 Media viewers handle local audio and video files, synchronized multi-source collections, and live capture streams. Non-destructive presentation edits crop, grade, and compose reviews while keeping original source files intact.
 
+## Inspect a scan
+
+Open a TIFF (`.tif` or `.tiff`) or Targa (`.tga`) file in <UIPath path="Explore" />. Choose **Deep zoom** to inspect a detail or **Reference image** to compare the scan with another source. The preview uses the first image in a TIFF file and displays eight bits per colour channel. Keep the original file for measurements that require higher precision or additional pages.
+
 ## Process a batch of images
 
 In <UIPath path="Flows" />, connect a sample to **Process images with OpenCV**. Choose **Operation** in the inspector. Use a single image to check the settings before supplying a ZIP archive. The block reads PNG, JPEG, WebP, BMP and AVIF images and returns a ZIP of PNG images or JSON measurements with the same folder structure. It skips other files.
