@@ -147,7 +147,7 @@ Compare display dimensions after orientation and open the zoomable image. For th
 
 ## Audio
 
-Decode the track with Web Audio, compare channels and duration and open the spectrogram. Audio and video duration checks allow 50 ms for codec padding and timing differences.
+Decode the track with Web Audio, compare channels and duration and open the spectrogram. For MP3 files, the reference duration comes from the number of samples FFprobe decodes at the recorded sample rate. Audio and video duration checks allow 50 ms for codec padding and timing differences.
 
 | Source | Format | Bytes | Checked data | Reference | Verified in |
 | --- | --- | ---: | --- | --- | --- |
@@ -188,18 +188,18 @@ Decode the track with Web Audio, compare channels and duration and open the spec
 | [multi_value.m4a](https://raw.githubusercontent.com/tinytag/tinytag/4935b480892dcc8c2b734e2e590fcfd4955107a7/tinytag/tests/samples/multi_value.m4a) | M4A | 1,995 | 1 ch · 523 ms | FFprobe | Chromium |
 | [test2.m4a](https://raw.githubusercontent.com/tinytag/tinytag/4935b480892dcc8c2b734e2e590fcfd4955107a7/tinytag/tests/samples/test2.m4a) | M4A | 6,260 | 1 ch · 1,294 ms | FFprobe | Chromium |
 | [xmp_data.m4a](https://raw.githubusercontent.com/tinytag/tinytag/4935b480892dcc8c2b734e2e590fcfd4955107a7/tinytag/tests/samples/xmp_data.m4a) | M4A | 4,826 | 1 ch · 523 ms | FFprobe | Chromium |
-| [drum-fx-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-fx-01.mp3) | MP3 | 4,465 | 2 ch · 157 ms | FFprobe | Chromium |
-| [drum-hh-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-hh-01.mp3) | MP3 | 5,249 | 2 ch · 157 ms | FFprobe | Chromium |
-| [drum-kd-02.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-kd-02.mp3) | MP3 | 4,987 | 2 ch · 157 ms | FFprobe | Chromium |
-| [drum-oh-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-oh-01.mp3) | MP3 | 14,070 | 2 ch · 366 ms | FFprobe | Chromium |
-| [ir-hall.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/ir-hall.mp3) | MP3 | 85,158 | 2 ch · 3,239 ms | FFprobe | Chromium |
+| [drum-fx-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-fx-01.mp3) | MP3 | 4,465 | 2 ch · 125 ms | FFprobe | Chromium |
+| [drum-hh-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-hh-01.mp3) | MP3 | 5,249 | 2 ch · 125 ms | FFprobe | Chromium |
+| [drum-kd-02.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-kd-02.mp3) | MP3 | 4,987 | 2 ch · 125 ms | FFprobe | Chromium |
+| [drum-oh-01.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/drum-oh-01.mp3) | MP3 | 14,070 | 2 ch · 335 ms | FFprobe | Chromium |
+| [ir-hall.mp3](https://raw.githubusercontent.com/GoogleChromeLabs/web-audio-samples/e549c0371ea765c43ad5448fe8ee7076a5d36dab/src/demos/mld-drum-sampler/samples/ir-hall.mp3) | MP3 | 85,158 | 2 ch · 3,203 ms | FFprobe | Chromium |
 | [358232_j_s_song.mp3](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/sounds/358232_j_s_song.mp3) | MP3 | 2,196,292 | 2 ch · 109,610 ms | FFprobe | Chromium |
-| [webgpu-audio-processing.mp3](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/sounds/webgpu-audio-processing.mp3) | MP3 | 27,245 | 1 ch · 3,222 ms | FFprobe | Chromium |
-| [test_mono_audio.mp3](https://raw.githubusercontent.com/opencv/opencv_extra/10e19c33c276d7a5f551120ff3e27e158eb22bea/testdata/highgui/audio/test_mono_audio.mp3) | MP3 | 24,025 | 1 ch · 3,030 ms | FFprobe | Chromium |
-| [test_stereo_audio.mp3](https://raw.githubusercontent.com/opencv/opencv_extra/10e19c33c276d7a5f551120ff3e27e158eb22bea/testdata/highgui/audio/test_stereo_audio.mp3) | MP3 | 17,217 | 2 ch · 3,030 ms | FFprobe | Chromium |
-| [default.mp3](https://raw.githubusercontent.com/psychopy/psychopy/ec3fefaddcc63777dd976028a2c99693e438a108/psychopy/assets/default.mp3) | MP3 | 127,223 | 2 ch · 7,445 ms | FFprobe | Chromium |
-| [emoji.mp3](https://raw.githubusercontent.com/webspace-sdk/webspace-engine/e9ca4b206b86362b7f6f454aa7d596d625fb278a/src/assets/sfx/emoji.mp3) | MP3 | 16,430 | 1 ch · 2,299 ms | FFprobe | Chromium |
-| [quick-turn.mp3](https://raw.githubusercontent.com/webspace-sdk/webspace-engine/e9ca4b206b86362b7f6f454aa7d596d625fb278a/src/assets/sfx/quick-turn.mp3) | MP3 | 2,005 | 1 ch · 235 ms | FFprobe | Chromium |
+| [webgpu-audio-processing.mp3](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/sounds/webgpu-audio-processing.mp3) | MP3 | 27,245 | 1 ch · 3,318 ms | FFprobe | Chromium |
+| [test_mono_audio.mp3](https://raw.githubusercontent.com/opencv/opencv_extra/10e19c33c276d7a5f551120ff3e27e158eb22bea/testdata/highgui/audio/test_mono_audio.mp3) | MP3 | 24,025 | 1 ch · 3,000 ms | FFprobe | Chromium |
+| [test_stereo_audio.mp3](https://raw.githubusercontent.com/opencv/opencv_extra/10e19c33c276d7a5f551120ff3e27e158eb22bea/testdata/highgui/audio/test_stereo_audio.mp3) | MP3 | 17,217 | 2 ch · 3,000 ms | FFprobe | Chromium |
+| [default.mp3](https://raw.githubusercontent.com/psychopy/psychopy/ec3fefaddcc63777dd976028a2c99693e438a108/psychopy/assets/default.mp3) | MP3 | 127,223 | 2 ch · 7,419 ms | FFprobe | Chromium |
+| [emoji.mp3](https://raw.githubusercontent.com/webspace-sdk/webspace-engine/e9ca4b206b86362b7f6f454aa7d596d625fb278a/src/assets/sfx/emoji.mp3) | MP3 | 16,430 | 1 ch · 2,264 ms | FFprobe | Chromium |
+| [quick-turn.mp3](https://raw.githubusercontent.com/webspace-sdk/webspace-engine/e9ca4b206b86362b7f6f454aa7d596d625fb278a/src/assets/sfx/quick-turn.mp3) | MP3 | 2,005 | 1 ch · 186 ms | FFprobe | Chromium |
 | [concert-crowd.ogg](https://raw.githubusercontent.com/mdn/webaudio-examples/5582dbc39f241117c27c516b21243b041dc69fcb/voice-change-o-matic/audio/concert-crowd.ogg) | OGG | 240,574 | 2 ch · 15,624 ms | FFprobe | Chromium |
 | [358232_j_s_song.ogg](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/sounds/358232_j_s_song.ogg) | OGG | 1,826,954 | 2 ch · 109,584 ms | FFprobe | Chromium |
 | [Project_Utopia.ogg](https://raw.githubusercontent.com/mrdoob/three.js/3927a1ffcee160651548290b611850d55962bc1b/examples/sounds/Project_Utopia.ogg) | OGG | 236,267 | 2 ch · 18,320 ms | FFprobe | Chromium |
