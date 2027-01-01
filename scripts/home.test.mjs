@@ -47,7 +47,7 @@ test('each tool has one source, an app and enough information for both directory
     for (const { app, name, repository, mark, summary, description } of tools) {
         assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
         assert.ok([app, name, mark, summary, description].every(value => value.trim()));
-        assert.doesNotMatch(repository, /filepizza|swiftlatex/i);
+        assert.doesNotMatch(repository, /filepizza|swiftlatex|webr-wasm|texlyre-templates/i);
     }
 });
 

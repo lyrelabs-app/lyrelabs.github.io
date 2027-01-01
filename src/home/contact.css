@@ -1,0 +1,9 @@
+.lab-contact {width:min(38rem,90%);margin:clamp(2rem,6vw,5rem) auto}
+.lab-contact form,.lab-contact label {display:grid;gap:.5rem}
+.lab-contact form {gap:1.15rem;margin-top:1.8rem}
+.lab-contact label {font-weight:600}
+.lab-contact input,.lab-contact textarea {color:var(--lyre-text);background:var(--lyre-panel);border:1px solid var(--lyre-line);border-radius:var(--ifm-global-radius);font:400 1rem/1.5 var(--ifm-font-family-base);padding:.65rem .8rem;width:100%}
+.lab-contact textarea {resize:vertical}
+.lab-contact small {color:var(--lyre-muted);line-height:1.6}
+.lab-contact button {justify-self:start}
+.lab-contact :is(input,textarea):focus {outline:2px solid var(--lyre-accent);outline-offset:2px}

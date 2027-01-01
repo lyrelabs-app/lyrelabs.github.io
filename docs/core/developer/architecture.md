@@ -1,10 +1,14 @@
-# Architecture and ownership
+# Workspace architecture
 
-LyreLabs pairs a shared platform with domain capability recipes, optional workspace plugins, and pluggable execution providers. Core assigns project identifiers, stores resources and defines the UI interfaces that recipes and plugins extend.
+An IDE script and a Flow block can run the same file. Both submit the saved project revision to the Core task runner. The runner checks the requested toolchain against the registry and starts the selected browser worker or contacts a paired Chelys host. Results return to the project that started the run.
+
+[![IDE and Flow requests use one task runner, which selects a browser worker or a Chelys service.](/img/architecture/workspace.png)](/img/architecture/workspace.png)
+
+[Edit the execution diagram in draw.io](/img/architecture/workspace.drawio)
 
 ## Compose a workspace
 
-The full `lyrelabs` workbench combines `@lyrelabs/core`, nine domain packs, and the centralized example catalogue in `examples/apps/<app>/`. Every standalone application defines its own `lyrelabs.app.ts` to select enabled pages, account modes, branding, locales, and theme defaults, while exporting reusable contributions from `lyrelabs.pack.ts`. When you combine packs, the application configuration determines the branding and deployment policy.
+The `lyrelabs` workspace combines Core, nine application packs and the examples in `examples/apps/<app>/`. Each application selects its pages, account modes, languages and theme in `lyrelabs.app.ts`. It exports reusable features in `lyrelabs.pack.ts`. When you combine packs, the host application sets the branding and deployment policy.
 
 Keep sibling checkouts side by side and build the workbench with `npm run build:local`. Inside `lyrelabs.packs.json`, pack sources accept npm semver ranges, tagged GitHub references, or local `file:` paths, with `--local` activating declared `localOverride` directories. Before staging files, the CLI validates each pack's package name, version, and compatible core range.
 
@@ -27,7 +31,15 @@ Keep sibling checkouts side by side and build the workbench with `npm run build:
 
 For deployment profiles and UI theming, read [Accounts and guest sessions](authentication.md) and [Layouts and palettes](themes.mdx).
 
-## Locate the owning layer
+## Network services
+
+Two collaborators can edit a document and request a build through different connections. WebRTC peers use signaling to find one another, then exchange project changes directly. If the project uses WebSocket, the Yjs relay distributes those changes. The repository proxy handles archive imports, and BusyTeX requests missing packages from the configured TeX server.
+
+[![Browser connections for collaboration, repository imports, remote execution and TeX packages.](/img/architecture/infrastructure.png)](/img/architecture/infrastructure.png)
+
+[Edit the network diagram in draw.io](/img/architecture/infrastructure.drawio) · [Service configuration](https://github.com/lyrelabs-app/infrastructure#start-a-local-installation) · [Chelys service connections](chelys.md)
+
+## Find the implementation
 
 | Directory | Responsibility |
 | --- | --- |
@@ -37,21 +49,21 @@ For deployment profiles and UI theming, read [Accounts and guest sessions](authe
 | `packages/plugin-host/` | Plugin registration, page mounting, and generated host bindings |
 | `packages/plugins/` | Optional workspace pages, editor extensions, and domain tools |
 
-Place every change in the narrowest owning layer: shared data or rendering contracts belong in `core`, whereas domain-specific implementations belong inside the declaring recipe or pack. Plugins may import only from `@lyrelabs/core/sdk/...` and their own files, enforced by `npm run lint:plugin-boundaries`. Private core internals and sibling plugin directories are prohibited.
+Define shared data and rendering interfaces in `core`. Implement domain features in the pack or recipe that declares them. Plugins can import their own files and the public `@lyrelabs/core/sdk/...` modules. Run `npm run lint:plugin-boundaries` to check these imports.
 
 ## Register capabilities at build time
 
-Recipes declare capabilities in `recipe.json`, and plugins declare pages, commands, actions, settings, and capabilities in `plugin.json`. After modifying any manifest, run `npm run generate` so the CLI rebuilds typed registries and SDK host bindings inside `.lyrelabs/generated/`. Always edit source manifests in the owning repository and regenerate rather than patching generated files.
+Recipes declare capabilities in `recipe.json`, and plugins declare pages, commands, actions, settings, and capabilities in `plugin.json`. After modifying any manifest, run `npm run generate` so the CLI rebuilds typed registries and SDK host bindings inside `.lyrelabs/generated/`. The next build replaces this directory, so edit the original manifests in the pack repository.
 
 ## Preserve project scope
 
-Workspace pages share project-scoped selection, view state, and run status. Turning off the Flows plugin hides the graph canvas while keeping the Flow executor and saved graphs active for other pages. Thread the active project ID through every store lookup and asynchronous task, cancelling in-flight work and rejecting stale writes whenever project scope switches.
+Workspace pages share project-scoped selection, view state, and run status. Turning off the Flows plugin hides the graph canvas while keeping the Flow executor and saved graphs active for other pages. Pass the project ID to each lookup and asynchronous task. When the user switches projects, cancel outstanding requests and discard late responses.
 
-Project Chat validates calls against the capability catalogue and authoring schemas extracted by `scripts/generate/generate-authoring-contracts.mjs`, and integration tests invoke the same `ProjectChatCapabilities.execute` dispatcher directly. Mutating actions go through the standard chat approval gate. Automated capture scripts control disposable browser profiles without exposing any production automation backdoor.
+Project Chat validates calls against the capability catalogue and authoring schemas extracted by `scripts/generate/generate-authoring-contracts.mjs`, and integration tests invoke the same `ProjectChatCapabilities.execute` dispatcher directly. Mutating actions go through the standard chat approval gate.
 
 ## Keep execution and presentation separate
 
-Flow and task services own computational state and asset persistence, while viewers and result panes render outputs and emit user actions back through typed contracts. Custom web components bundle revisioned HTML, CSS, and JavaScript inside an isolated preview iframe, exchanging messages with typed Flow ports only across the validated bridge. Read [Execution](execution.md) for backend lifecycles, [Data and storage](data-and-storage.md) for byte ownership, and [Project walkthroughs](project-walkthroughs.md) for publication and capture contracts.
+Flow and task services store run state and results. Viewers display those results and report user actions through typed interfaces. Custom web components bundle revisioned HTML, CSS, and JavaScript inside an isolated preview iframe, exchanging messages with typed Flow ports only across the validated bridge. Read [Execution](execution.md) for backend lifecycles, [Data and storage](data-and-storage.md) for byte ownership, and [Project walkthroughs](project-walkthroughs.md) for publication and capture contracts.
 
 ### Expose settings in Explore
 

@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="infrastructure" name="LyreLabs infrastructure">
+    <mxGraphModel arrows="1" background="#FFFFFF" connect="1" dx="1795" dy="1890" fold="1" grid="0" gridSize="10" guides="1" math="0" page="1" pageHeight="1060" pageScale="1" pageWidth="1720" shadow="0" tooltips="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=48;fontColor=#172033;fontStyle=1;" value="LyreLabs infrastructure" vertex="1">
+          <mxGeometry as="geometry" height="66" width="900" x="410" y="10" />
+        </mxCell>
+        <mxCell id="browser-outer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBFDFF;strokeColor=#2463EB;strokeWidth=2.5;absoluteArcSize=1;arcSize=44;" value="" vertex="1">
+          <mxGeometry as="geometry" height="790" width="350" x="233" y="120" />
+        </mxCell>
+        <mxCell id="browser-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=30;fontColor=#2463EB;fontStyle=1;" value="Browser" vertex="1">
+          <mxGeometry as="geometry" height="40" width="300" x="270" y="132" />
+        </mxCell>
+        <mxCell id="frontend-outer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2463EB;strokeWidth=2.2;absoluteArcSize=1;arcSize=32;" value="" vertex="1">
+          <mxGeometry as="geometry" height="685" width="280" x="270" y="180" />
+        </mxCell>
+        <mxCell id="frontend-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=26;fontColor=#2463EB;fontStyle=1;" value="LyreLabs" vertex="1">
+          <mxGeometry as="geometry" height="38" width="240" x="290" y="199" />
+        </mxCell>
+        <mxCell id="frontend-sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=17;fontColor=#536078;" value="Static web client" vertex="1">
+          <mxGeometry as="geometry" height="28" width="260" x="280" y="240" />
+        </mxCell>
+        <mxCell id="b-collab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2463EB;strokeWidth=1.5;absoluteArcSize=1;arcSize=22;" value="" vertex="1">
+          <mxGeometry as="geometry" height="62" width="260" x="280" y="292" />
+        </mxCell>
+        <mxCell id="b-collab-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=22;fontColor=#2463EB;fontStyle=1;" value="Collaboration" vertex="1">
+          <mxGeometry as="geometry" height="38" width="208" x="306" y="303" />
+        </mxCell>
+        <mxCell id="b-typeset" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2463EB;strokeWidth=1.5;absoluteArcSize=1;arcSize=22;" value="" vertex="1">
+          <mxGeometry as="geometry" height="62" width="260" x="280" y="430" />
+        </mxCell>
+        <mxCell id="b-typeset-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=22;fontColor=#2463EB;fontStyle=1;" value="Project import" vertex="1">
+          <mxGeometry as="geometry" height="38" width="208" x="306" y="441" />
+        </mxCell>
+        <mxCell id="b-recipes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2463EB;strokeWidth=1.5;absoluteArcSize=1;arcSize=22;" value="" vertex="1">
+          <mxGeometry as="geometry" height="62" width="260" x="280" y="568" />
+        </mxCell>
+        <mxCell id="b-recipes-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=22;fontColor=#2463EB;fontStyle=1;" value="Remote execution" vertex="1">
+          <mxGeometry as="geometry" height="38" width="208" x="306" y="579" />
+        </mxCell>
+        <mxCell id="b-files" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2463EB;strokeWidth=1.5;absoluteArcSize=1;arcSize=22;" value="" vertex="1">
+          <mxGeometry as="geometry" height="62" width="260" x="280" y="706" />
+        </mxCell>
+        <mxCell id="b-files-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=22;fontColor=#2463EB;fontStyle=1;" value="Package requests" vertex="1">
+          <mxGeometry as="geometry" height="38" width="208" x="306" y="717" />
+        </mxCell>
+        <mxCell id="services-outer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=2.5;absoluteArcSize=1;arcSize=44;" value="" vertex="1">
+          <mxGeometry as="geometry" height="790" width="1060" x="610" y="120" />
+        </mxCell>
+        <mxCell id="services-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=30;fontColor=#C56A18;fontStyle=1;" value="Self-hosted services" vertex="1">
+          <mxGeometry as="geometry" height="40" width="520" x="650" y="132" />
+        </mxCell>
+        <mxCell id="services-sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=23;fontColor=#536078;" value="Shared servers and optional backends for each workspace" vertex="1">
+          <mxGeometry as="geometry" height="28" width="720" x="650" y="171" />
+        </mxCell>
+        <mxCell id="collab-section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF6;strokeColor=#C56A18;strokeWidth=1.6;absoluteArcSize=1;arcSize=32;" value="" vertex="1">
+          <mxGeometry as="geometry" height="132" width="990" x="645" y="215" />
+        </mxCell>
+        <mxCell id="collab-section-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=26;fontColor=#C56A18;fontStyle=1;" value="Core collaboration" vertex="1">
+          <mxGeometry as="geometry" height="30" width="350" x="670" y="224" />
+        </mxCell>
+        <mxCell id="ywebrtc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;WebRTC signaling&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;Peer discovery and messages&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="70" width="425" x="670" y="257" />
+        </mxCell>
+        <mxCell id="ywebsocket" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;Yjs WebSocket relay&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;Live documents and presence&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="70" width="425" x="1150" y="257" />
+        </mxCell>
+        <mxCell id="typeset-section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF6;strokeColor=#C56A18;strokeWidth=1.6;absoluteArcSize=1;arcSize=32;" value="" vertex="1">
+          <mxGeometry as="geometry" height="168" width="990" x="645" y="365" />
+        </mxCell>
+        <mxCell id="typeset-section-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=26;fontColor=#C56A18;fontStyle=1;" value="Core repository proxy" vertex="1">
+          <mxGeometry as="geometry" height="30" width="400" x="670" y="374" />
+        </mxCell>
+        <mxCell id="proxy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;Repository proxy&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;HTTPS archive downloads&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="96" width="425" x="670" y="411" />
+        </mxCell>
+        <mxCell id="repositories" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;Allowed repositories&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;GitHub, GitLab and Codeberg&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="96" width="425" x="1150" y="411" />
+        </mxCell>
+        <mxCell id="recipes-section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF6;strokeColor=#C56A18;strokeWidth=1.6;absoluteArcSize=1;arcSize=32;" value="" vertex="1">
+          <mxGeometry as="geometry" height="132" width="990" x="645" y="550" />
+        </mxCell>
+        <mxCell id="recipes-section-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=26;fontColor=#C56A18;fontStyle=1;" value="Chelys (optional)" vertex="1">
+          <mxGeometry as="geometry" height="30" width="400" x="670" y="559" />
+        </mxCell>
+        <mxCell id="recipes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;Desktop or headless host&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;Language servers, typesetters and recipe services&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="65" width="905" x="670" y="595" />
+        </mxCell>
+        <mxCell id="file-section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF6;strokeColor=#C56A18;strokeWidth=1.6;absoluteArcSize=1;arcSize=32;" value="" vertex="1">
+          <mxGeometry as="geometry" height="185" width="990" x="645" y="700" />
+        </mxCell>
+        <mxCell id="file-section-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=26;fontColor=#C56A18;fontStyle=1;" value="TeXlyre (optional)" vertex="1">
+          <mxGeometry as="geometry" height="30" width="300" x="670" y="709" />
+        </mxCell>
+        <mxCell id="packages" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;BusyTeX package server&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;TeX Live 2026&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="96" width="425" x="670" y="751" />
+        </mxCell>
+        <mxCell id="texmf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#C56A18;strokeWidth=1.8;absoluteArcSize=1;arcSize=26;fontSize=22;" value="&lt;div style=&quot;font-family:Helvetica;line-height:1.35&quot;&gt;&lt;b&gt;Read-only TeX tree&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#536078&quot;&gt;Mounted texmf-dist directory&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry as="geometry" height="96" width="425" x="1150" y="751" />
+        </mxCell>
+        <mxCell edge="1" id="e-collab" parent="1" source="b-collab" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#2463EB;strokeWidth=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="336" y="323" />
+            <mxPoint as="targetPoint" x="645" y="323" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" id="e-typeset" parent="1" source="b-typeset" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#2463EB;strokeWidth=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="336" y="461" />
+            <mxPoint as="targetPoint" x="645" y="461" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" id="e-recipes" parent="1" source="b-recipes" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#2463EB;strokeWidth=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="336" y="599" />
+            <mxPoint as="targetPoint" x="645" y="599" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" id="e-files" parent="1" source="b-files" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#2463EB;strokeWidth=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="336" y="737" />
+            <mxPoint as="targetPoint" x="645" y="737" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" id="package-lookup" parent="1" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#C56A18;strokeWidth=3;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1095" y="799" />
+            <mxPoint as="targetPoint" x="1150" y="799" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#B7C1CF;strokeWidth=1.6;absoluteArcSize=1;arcSize=28;" value="" vertex="1">
+          <mxGeometry as="geometry" height="88" width="1437" x="233" y="929" />
+        </mxCell>
+        <mxCell id="legend-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=22;fontColor=#172033;fontStyle=1;" value="Legend" vertex="1">
+          <mxGeometry as="geometry" height="34" width="120" x="253" y="954" />
+        </mxCell>
+        <mxCell edge="1" id="legend-blue" parent="1" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#2463EB;strokeWidth=4;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="488" y="972" />
+            <mxPoint as="targetPoint" x="563" y="972" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-blue-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=17;fontColor=#172033;" value="Workspace request" vertex="1">
+          <mxGeometry as="geometry" height="36" width="270" x="578" y="953" />
+        </mxCell>
+        <mxCell edge="1" id="legend-orange" parent="1" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#C56A18;strokeWidth=3;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="868" y="972" />
+            <mxPoint as="targetPoint" x="943" y="972" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-orange-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=17;fontColor=#172033;" value="Backend request" vertex="1">
+          <mxGeometry as="geometry" height="36" width="330" x="958" y="953" />
+        </mxCell>
+        <mxCell edge="1" id="proxy-request" parent="1" style="endArrow=classic;endFill=1;html=1;rounded=0;strokeColor=#C56A18;strokeWidth=3;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1095" y="459" />
+            <mxPoint as="targetPoint" x="1150" y="459" />
+          </mxGeometry>
+        </mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

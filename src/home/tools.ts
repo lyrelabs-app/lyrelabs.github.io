@@ -80,14 +80,6 @@ export const tools: Tool[] = [
         experimental: true,
     },
     {
-        app: 'texlyre',
-        name: 'TeXlyre Templates',
-        mark: '▤',
-        summary: 'Start a new document',
-        description: 'Choose a LaTeX or Typst project and edit its source files.',
-        repository: 'TeXlyre/texlyre-templates',
-    },
-    {
         app: 'codelyre',
         name: 'xOctave Wasm',
         mark: 'Ω',
@@ -103,14 +95,6 @@ export const tools: Tool[] = [
         description: 'Run Julia scripts with Keno or Whisk, or call precompiled functions with WasmGC.',
         repository: 'lyrelabs-app/julia-wasm',
         experimental: true,
-    },
-    {
-        app: 'codelyre',
-        name: 'webR Wasm',
-        mark: 'R',
-        summary: 'Analyse data with R',
-        description: 'Run R code in a browser session using WebAssembly.',
-        repository: 'lyrelabs-app/webr-wasm',
     },
     {
         app: 'shared',

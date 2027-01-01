@@ -266,11 +266,17 @@ plot(cars, xlab = "Speed (mph)", ylab = "Stopping distance (ft)",
 abline(fit, col = "#a63b20", lwd = 2)
 ```
 
+### Select an Octave build
+
+Open a saved `.m` file and choose **Tools > Run file > Execution runtime**. Both [xOctave builds](https://github.com/lyrelabs-app/xoctave-wasm) use GNU Octave 11.3.0. The full build includes additional numerical libraries. Choose it for sparse solves that require UMFPACK. To compare builds, run `disp(sum([1, 2, 3, 4].^2))` with each one and check for `30` in **Output**.
+
 ### Calibrate a travel sensor with Julia
 
 Open **Travel sensor calibration** and run `calibrate.jl`. The six simulated readings give an estimated travel of 31.23 mm at 1.76 V. To change the voltage, open `slide.pluto.jl` and choose **Open with** in the editor options. Select **Pluto.jl notebook**, run all cells, then edit the last cell and run it again.
 
-The browser uses an [experimental Julia WebAssembly build](https://github.com/Keno/julia-wasm) based on Julia 1.3.0-DEV.560. The REPL retains variables across entries. The notebook viewer runs cells in order and saves the source and cell order. It preserves embedded package information. Use [Pluto](https://plutojl.org/) with a local Julia installation for package installation, reactive updates and widgets.
+In **Tools > Run file > Execution runtime**, choose Keno or Whisk for `calibrate.jl`. Both support interactive sessions. Whisk requires a browser with WebAssembly memory64 and JSPI. To try the compact [Julia Wasm](https://github.com/lyrelabs-app/julia-wasm) build, save `run_ode45_smoke()` in a separate `.jl` file and choose WasmGC. It accepts one call to a precompiled function.
+
+The REPL retains variables across entries. The notebook viewer runs cells in order and saves the source and cell order. It preserves embedded package information. Use [Pluto](https://plutojl.org/) with a local Julia installation for package installation, reactive updates and widgets.
 
 Open `julia.ipynb` with **JupyterLite** to repeat the calculation. The Python, JavaScript, TypeScript and Octave notebooks plot the difference between each measured and fitted voltage. At 30 mm the difference reaches 21.14 mV, just outside the 20 mV tolerance. The RMS error of 12.31 mV alone would miss that point.
 

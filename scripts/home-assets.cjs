@@ -46,7 +46,7 @@ module.exports = ({ siteDir }) => ({
         );
         await writeFile(join(target, 'crambin.json'), JSON.stringify(marks));
         const credits = await Promise.all([
-            'hubble_deep_field.jpg.md', 'molecular-provenance.md',
+            'hubble_deep_field.jpg.md', 'molecular-sources.md',
             'les-miserables-network.md', 'karate-networkx-LICENSE.txt',
         ].map((file) => readFile(join(sources, file), 'utf8')));
         await writeFile(join(target, 'credits.txt'), credits.join('\n\n'));

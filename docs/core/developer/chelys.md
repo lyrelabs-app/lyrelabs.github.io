@@ -6,6 +6,14 @@ title: Chelys hosts and recipes
 
 A Chelys host manages tools for one or more workspaces. The host starts a process, starts a container or connects to an existing endpoint. Core reads the resulting service description and opens a transport when a workspace requests the tool. The same recipe can serve multiple applications that implement its protocol.
 
+## How two browsers share a host
+
+Both browsers discover services in the account room. When one browser requests a service, Chelys opens a separate session for that peer. A language server and a typesetter can share the peer connection through different channels. Closing that connection leaves the other browser’s session and the shared project document intact.
+
+[![Two browsers discover one Chelys host and exchange requests over separate WebRTC connections.](/img/architecture/chelys.png)](/img/architecture/chelys.png)
+
+[Edit the connection diagram in draw.io](/img/architecture/chelys.drawio)
+
 ## Run the host
 
 Clone [Core](https://github.com/lyrelabs-app/core) and [Chelys](https://github.com/lyrelabs-app/chelys) into adjacent directories. Use Node.js 24 and install the native build prerequisites listed in the [Chelys installation guide](https://github.com/lyrelabs-app/chelys#installation). Run the following commands from the Chelys directory for a headless host. For the desktop interface, use `npm run dev` after installing the dependencies.

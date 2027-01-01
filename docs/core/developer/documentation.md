@@ -251,7 +251,7 @@ npm run capture:docs:screenshots -- --only recording \
 npm run capture:docs:screenshots -- --only presentation --interactive --theme both
 ```
 
-These scenarios remain listed as pending rather than blocking automatic release checks, and must never be faked with substitute files or blank viewers.
+Release checks mark these scenarios as pending. Record each walkthrough when its source files and viewer are available.
 
 ## 3. Generate example walkthroughs
 

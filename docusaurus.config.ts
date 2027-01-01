@@ -19,10 +19,13 @@ if (mediaOrigin && (!mediaOrigin.startsWith('https://') || new URL(mediaOrigin).
 const plugins: { id: string; owner: string; entry: string; options?: Record<string, unknown> }[] =
     pluginList;
 const config: Config = {
-    plugins: plugins.map(({ id, owner, entry, options }) => [
-        require.resolve('./src/generated/plugins/' + owner + '/' + entry),
-        { ...options, id },
-    ]),
+    plugins: [
+        baseUrl === '/' && require.resolve('./scripts/robots.cjs'),
+        ...plugins.map(({ id, owner, entry, options }) => [
+            require.resolve('./src/generated/plugins/' + owner + '/' + entry),
+            { ...options, id },
+        ] as [string, Record<string, unknown>]),
+    ],
     staticDirectories: baseUrl === '/' ? ['static', 'public'] : ['static'],
     title: appTitle,
     tagline: process.env.LYRELABS_DOCS_TAGLINE || 'Research workspace documentation',
@@ -51,6 +54,7 @@ const config: Config = {
                     remarkPlugins: [[npm2yarn, { sync: true }]],
                 },
                 blog: baseUrl === '/' ? { showReadingTime: true } : false,
+                pages: baseUrl === '/' ? {} : { exclude: ['**/contact.tsx'] },
                 theme: { customCss: ['./src/css/custom.css', './src/generated/theme.css'] },
             } satisfies Options,
         ],
@@ -129,6 +133,7 @@ const config: Config = {
                         { label: 'Settings and plugins', to: '/docs/user/settings-and-plugins' },
                         { label: 'Attributions', to: '/docs/user/attributions' },
                         { label: 'Chelys', to: '/docs/user/chelys' },
+                        { label: 'Contact', href: new URL('/contact/', configOrigin).href, target: '_self' },
                         { label: 'Blog', href: new URL('/blog/', configOrigin).href },
                     ],
                 },

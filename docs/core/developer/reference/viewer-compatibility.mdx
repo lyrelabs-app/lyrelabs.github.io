@@ -4,7 +4,7 @@
   <div className="benchmark-stat"><strong>1,270</strong><span>Verified preview matches</span></div>
   <div className="benchmark-stat"><strong>57</strong><span>File formats checked</span></div>
   <div className="benchmark-stat"><strong>1,375</strong><span>Distinct public inputs</span></div>
-  <div className="benchmark-stat"><strong>73.0%</strong><span>Public survey opened (521/714)</span></div>
+  <div className="benchmark-stat"><strong>73.0%</strong><span>Survey files opened (521/714)</span></div>
 </div>
 
 Across 1,375 distinct public inputs covering 57 file formats, 1,270 previews matched independent reference readers in Chromium (including PyMuPDF, Pillow, FFprobe, NiBabel, Astropy, Biopython, Open CASCADE, OpenUSD, and NumPy). Geometry and 3D models (608 matches across 24 formats) and images and media (311 matches across 18 formats) together represent 72.4% of all verified previews, with zero unexpected failures. In the separate 714-file public survey, 521 files opened (73.0%) while rejections cluster in legacy or specialized encodings such as compressed FITS extensions, binary VTK scalar variants, and unsupported audio/video codecs.
@@ -36,20 +36,20 @@ The suite uses 1,375 distinct public inputs. Byte totals include attachments for
 
 ## Public file survey
 
-Across 714 additional upstream files tested directly in Chromium, 521 opened and 193 were rejected with a diagnostic recorded on the corresponding results page. Readers with broad format coverage include PDF (10/10), Plotly (14/14), Sequences (20/20), Images (63/64), CAD (156/165), Maps (26/29), and Point clouds (17/20). Rejections concentrate in Meshes and USD (83/168, largely external-asset USD stages or proprietary extensions), Audio (25/63), FITS (12/13 multi-extension tables), Robots (13/16 missing external mesh paths), and VTK scalar fields (10/10 unsupported legacy layouts).
+Chromium opened all 10 PDFs and 14 Plotly charts. Meshes and USD accounted for 83 of the 193 rejections. Some of those files reference external assets or use proprietary extensions. Missing mesh paths also prevented 13 of the 16 robot descriptions from opening.
 
 <PlotlyChart
-  title="Public file survey outcomes by viewer reader"
-  caption="Stacked counts of opened versus rejected files across 714 uncurated upstream inputs tested in Chromium."
+  title="Preview results by viewer"
+  caption="Chromium opened 521 of the 714 files. The results tables list a reason for each rejection."
   height={390}
   data={[
     {"type":"bar","name":"Opened","x":["CAD","Meshes & USD","Images","Audio","Video","Maps","Tables","NIfTI","Sequences","Point clouds","Signals","Plotly","PDF","Robots","FITS","Structures","Scalar fields","Networks"],"y":[156,85,63,38,29,26,23,16,20,17,15,14,10,3,1,5,0,0],"marker":{"color":"#087d72"}},
     {"type":"bar","name":"Rejected","x":["CAD","Meshes & USD","Images","Audio","Video","Maps","Tables","NIfTI","Sequences","Point clouds","Signals","Plotly","PDF","Robots","FITS","Structures","Scalar fields","Networks"],"y":[9,83,1,25,11,3,5,8,0,3,3,0,0,13,12,5,10,2],"marker":{"color":"#ef4444"}}
   ]}
-  layout={{"barmode":"stack","xaxis":{"title":"Viewer reader","tickangle":-28},"yaxis":{"title":"Files"}}}
+  layout={{"barmode":"stack","xaxis":{"title":"Viewer","tickangle":-28},"yaxis":{"title":"Files"}}}
 />
 
-Opening a file confirms that Chromium decodes the bytes and mounts the preview component, without claiming numerical or pixel-level equivalence. Every manifest pins an exact upstream commit and SHA-256 digest so missing downloads or altered bytes fail the check before publication. Expand the per-file tables on each results page to examine individual file sizes, outcomes, and rejection diagnostics.
+An open file passed decoding and displayed a preview in Chromium. The separate reference tests check the values in that preview. Every manifest pins an exact upstream commit and SHA-256 digest so missing downloads or altered bytes fail the check before publication. Expand the per-file tables on each results page to examine individual file sizes, outcomes, and rejection diagnostics.
 
 | Reader | Files | Opened | Rejected | Input bytes |
 | --- | ---: | ---: | ---: | ---: |

@@ -18,7 +18,7 @@ Use [Chelys hosts and recipes](chelys.md) to start a host and describe a runtime
 2. Run `npm run build:local` inside `lyrelabs` for the full workbench, or `npm run build` inside a standalone application directory.
 3. Run the relevant [tests and contract checks](testing.md) for your edits.
 
-Always run application npm scripts from the owning repository root. The full workbench combines cross-pack integration fixtures alongside each domain pack. When invoking `node tests/...`, `node scripts/...`, or Python maintenance scripts directly, run them inside `lyrelabs/.lyrelabs/generated/` after a build, remembering that `.lyrelabs/generated/` is disposable and regenerated on every build while all edits belong in the owning source repositories.
+Run npm commands from the application directory. After a build, run individual tests and maintenance scripts from `lyrelabs/.lyrelabs/generated/`. Make changes in the source repository because each build replaces the generated files.
 
 ## Platform and contribution guides
 

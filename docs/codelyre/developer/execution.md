@@ -12,7 +12,8 @@ Browser runtimes execute inside isolated Web Workers or sandboxed iframes using 
 | TypeScript | `lyrelabs.development-typescript` | Transpiler and worker |
 | Python | `lyrelabs.development-python` | Pyodide 0.27.7 |
 | R | `lyrelabs.development-r` | webR with isolated R session and notebook graphics |
-| GNU Octave | `lyrelabs.development-octave` | `xoctave-wasm` kernel |
+| Julia | `lyrelabs.development-julia` | Keno and Whisk for Julia source, WasmGC for precompiled functions |
+| GNU Octave | `lyrelabs.development-octave` | xOctave 11.3.0 full and channel builds |
 | Neural training | `lyrelabs.continuous-learning` | ONNX Runtime Web / WebGPU and worker |
 
 Every task declares typed inputs, outputs, runtime constraints, and settings independently of the UI so direct IDE runs and Flow blocks share one contract.

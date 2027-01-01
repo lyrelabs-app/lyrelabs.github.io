@@ -1,6 +1,6 @@
 # Icon semantics and registry
 
-Select every icon from the shared registry (`core/src/workspace/icon-glyphs.ts`) by the user action it represents rather than its page location. Keeping glyph semantics and stroke geometry consistent allows users to recognize recurring actions across all workspace surfaces without re-reading tooltips.
+Select every icon from the shared registry (`core/src/workspace/icon-glyphs.ts`) by the user action it represents. Keeping glyph semantics and stroke geometry consistent allows users to recognize recurring actions across all workspace surfaces without re-reading tooltips.
 
 ## Semantic conventions
 

@@ -18,7 +18,7 @@ Run `npm run build` before `npm run docs:build` in the TeXlyre directory. The do
 
 ## Deploy BusyTeX for browser compilation
 
-Building TeXlyre or any workbench that includes it verifies the ~522 MB BusyTeX release archive declared in `downloads.json` and stages the runtime under `app/vendor/simulation/texlyre-busytex/`, which must be served from the application origin with WebAssembly and Web Worker support (confirm `runner.js` serves JavaScript rather than an SPA HTML fallback). Browsers download only the selected TeX Live bundle on demand:
+Building TeXlyre or any workbench that includes it verifies the ~522 MB BusyTeX release archive declared in `downloads.json` and stages the runtime under `app/vendor/simulation/texlyre-busytex/`, which must be served from the application origin with WebAssembly and Web Worker support (check that the response for `runner.js` contains JavaScript). Browsers download only the selected TeX Live bundle on demand:
 
 | Bundle | Approximate download | Typical workload |
 | --- | ---: | --- |

@@ -2,7 +2,7 @@
 
 **Version 1.0.0** · [Install LyreLabs](https://github.com/lyrelabs-app/lyrelabs#install-all-applications)
 
-This Docusaurus repository stores and builds the user guides, developer references, interactive Plotly benchmark reports, and offline Markdown downloads for every LyreLabs application under `docs/<app>/`, configured through `docs.sources.json`. Each application directory owns its `docs.manifest.json`, chapters, and optional Docusaurus plugins while keeping shared chapter URLs and sidebar categories consistent across standalone and workbench builds.
+Docusaurus builds the user guides, developer references, Plotly reports and offline Markdown downloads from the applications listed in `docs.sources.json`. Each directory under `docs/<app>/` contains a `docs.manifest.json`, chapters and any application plugins. Standalone and workspace builds use the same chapter URLs and sidebar categories.
 
 Record a task in the workspace and publish its walkthrough alongside the written instructions.
 

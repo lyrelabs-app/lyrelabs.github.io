@@ -3,8 +3,8 @@
 <div className="benchmark-stats">
   <div className="benchmark-stat"><strong>763 / 763</strong><span>Reference checks passed</span></div>
   <div className="benchmark-stat"><strong>795</strong><span>Pinned public source files</span></div>
-  <div className="benchmark-stat"><strong>100%</strong><span>Node.js and Chromium parity</span></div>
-  <div className="benchmark-stat"><strong>52.4%</strong><span>Public survey opened or partial (263/502)</span></div>
+  <div className="benchmark-stat"><strong>100%</strong><span>Matching Node.js and Chromium results</span></div>
+  <div className="benchmark-stat"><strong>52.4%</strong><span>Full or partial imports (263/502)</span></div>
 </div>
 
 All 763 reference checks passed across 795 pinned public source files. The largest suites cover PsychoPy Builder (150 checks), FMI (145) and Modelica (143). The questionnaire suite covers SurveyJS and Form.io definitions and Google Forms and Microsoft Forms print exports.
@@ -42,21 +42,21 @@ Simple cases isolate one relationship or file structure. Intermediate cases comb
 
 ## Public file survey
 
-Across 502 additional public files sampled from upstream repositories, 258 opened without errors (the opened total includes 9 projects with explicit import options), 5 ran partially, and 239 were rejected with a recorded diagnostic. High open rates appear in structured tabular and schematic-netlist formats such as Builder tables (100%), CircuitJS (96.4%), PsychoPy Builder (87.8% full plus 12.2% partial), and LTspice (85.7%), while Simulink (9.7%) and KiCad (15.4%) reject files that rely on custom S-functions, masked subsystems, or PCB-only footprints.
+The importers opened 258 of the 502 survey files, including nine projects that required explicit import options. Five more ran in part. The results tables explain why the importers rejected the remaining 239 files.
 
 <PlotlyChart
-  title="Public file survey outcomes by importer reader"
-  caption="Stacked counts of opened, partial, and rejected files across 502 uncurated upstream inputs."
+  title="Import results by format"
+  caption="The survey counts each of the 502 files once. Partial imports include only the parts that the importer could read."
   height={360}
   data={[
     {"type":"bar","name":"Opened","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[27,8,12,27,39,28,6,26,20,29,36],"marker":{"color":"#087d72"}},
     {"type":"bar","name":"Partial","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[0,0,0,0,0,0,0,0,0,0,5],"marker":{"color":"#f59e0b"}},
     {"type":"bar","name":"Rejected","x":["CircuitJS","KiCad","LTspice","Modelica","SPICE","MAT","Simulink","Xcos","FMI","Builder tables","PsychoPy Builder"],"y":[1,44,2,27,32,17,56,48,12,0,0],"marker":{"color":"#ef4444"}}
   ]}
-  layout={{"barmode":"stack","xaxis":{"title":"Importer reader","tickangle":-22},"yaxis":{"title":"Files"}}}
+  layout={{"barmode":"stack","xaxis":{"title":"Importer","tickangle":-22},"yaxis":{"title":"Files"}}}
 />
 
-Node.js validates every imported graph or table, and Builder projects must also replay through the scheduler after parsing XML. Opening a file confirms structural validity and does not by itself guarantee numerical or visual equivalence. Because the sample deliberately includes incomplete fixtures and known edge cases, these totals describe this pinned corpus and do not generalize to arbitrary files. Every manifest pins an upstream revision and SHA-256 digest so missing downloads or checksum mismatches halt the run immediately.
+Node.js checks the structure of each imported graph or table. Builder projects must also replay through the scheduler. The sample includes incomplete test files and known compatibility problems, so the percentages describe these files only. The runner checks each download against the recorded SHA-256 digest before testing it.
 
 | Reader | Files | Opened | Partial | Rejected | Input bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |

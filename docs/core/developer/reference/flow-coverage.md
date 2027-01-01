@@ -22,7 +22,7 @@ Promote an operation to a Flow node whenever it is reusable and expresses clear 
 
 ## Media analysis
 
-The media transformations recipe provides image editing, frame extraction, audio editing, waveform rendering, and video transforms, including the image intensity histogram block (with optional comparison input against an original source). That block emits a primary Plotly figure alongside a structured bin table reporting percentages of non-transparent pixels in encoded luminance or RGB channels (intended for relative image comparison rather than calibrated radiometry). It reuses the shared image decoder, pixel budget, bounded canvas strip reads, and cancellation signals, as demonstrated in the photographic inspection example.
+The media transformations recipe provides image editing, frame extraction, audio editing, waveform rendering, and video transforms, including the image intensity histogram block (with optional comparison input against an original source). That block emits a primary Plotly figure alongside a structured bin table reporting percentages of non-transparent pixels in encoded luminance or RGB channels (relative image values, unsuitable for calibrated radiometry). It reuses the shared image decoder, pixel budget, bounded canvas strip reads, and cancellation signals, as demonstrated in the photographic inspection example.
 
 Non-destructive presentation effects, crops, and animations stay inside shared session composition services so the media editor remains an interactive authoring surface while export renders the final composition. Where reproducible batch rendering is needed, expose the same composition renderer through standard media artifact contracts.
 

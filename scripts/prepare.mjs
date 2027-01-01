@@ -40,6 +40,7 @@ const paletteTable = [
         [displayName, id, colours.bg, colours.panel, colours.text, colours.accent].join(' | '),
     ),
 ].join('\n');
+const downloadLink = /\]\(\/(downloads\/third-party-notices\.txt|img\/architecture\/[\w-]+\.(?:png|drawio))\)/g;
 const absolute = (path) => new URL([base, path].filter(Boolean).join('/'), origin + '/').href;
 for (const [audience, archive] of [
     ['user', 'lyrelabs-user-guide'],
@@ -55,12 +56,15 @@ for (const [audience, archive] of [
             archiveFiles[name] = new Uint8Array(await readFile(source));
             continue;
         }
-        // Docusaurus applies the page trailing slash to relative text downloads.
+        // Docusaurus applies the page trailing slash to relative download links.
         // Use the published URL on the web and a sibling file in each offline guide.
         const raw = await readFile(source, 'utf8');
-        const pageSource = raw.replaceAll('](/downloads/third-party-notices.txt)', `](${absolute('downloads/third-party-notices.txt')})`);
+        const pageSource = raw.replace(
+            downloadLink,
+            (_, path) => `](${absolute(path)})`,
+        );
         if (pageSource !== raw) await writeFile(source, pageSource);
-        const original = pageSource
+        const original = raw
             .replace(/^---\n[\s\S]*?\n---\n+/, '')
             .replace(/\.mdx(?=[)#])/g, '.md');
         const used = new Set();
@@ -80,6 +84,11 @@ for (const [audience, archive] of [
                 return `![${item.title}](${location(item.poster)})\n\n[${item.title}](${absolute(item.src)})\n\n${item.description}`;
             };
             return original
+                .replace(downloadLink, (_, path) => {
+                    if (path.startsWith('img/')) used.add(path);
+                    else if (!web) path = 'third-party-notices.txt';
+                    return `](${location(path)})`;
+                })
                 .replace(/^import (?:Tabs|TabItem|ThemedImage) from '@theme\/\w+';\n/gm, '')
                 .replace(/^<TabItem [^>]*label="([^"]+)"[^>]*>$/gm, '### $1')
                 .replace(/^<\/?Tabs[^>]*>$|^<\/TabItem>$/gm, '')
@@ -114,7 +123,7 @@ for (const [audience, archive] of [
                 .replace(/^```([a-z]+) (?:run|compile)$/gm, '```$1');
         };
         archiveFiles[name] = strToU8(
-            render(false).replaceAll(absolute('downloads/third-party-notices.txt'), 'third-party-notices.txt').replace(
+            render(false).replace(
                 /\]\((\.\.\/)+(user|developer)\/([^():#\s]+\.md)(#[^)]*)?\)/g,
                 (_, _parent, targetAudience, target, hash = '') =>
                     `](${absolute('docs/' + targetAudience + (target === 'index.md' ? '' : '/' + target.replace(/\.md$/, '')) + '/')}${hash})`,

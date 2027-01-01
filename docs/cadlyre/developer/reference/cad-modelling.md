@@ -105,4 +105,4 @@ node tests/acceptance/cad-iges.acceptance.mjs
 node tests/acceptance/cad-document.acceptance.mjs
 ```
 
-These checks compare face counts, surface areas, and volumes against native references, confirm BREP export/reimport and three-axis translations preserve topology and bounds, validate repeated assembly instances and zero-area IGES reference planes, and confirm public survey files render complete geometry rather than metadata panels or partial previews.
+These checks compare face counts, surface areas, and volumes against native references, confirm BREP export/reimport and three-axis translations preserve topology and bounds, validate repeated assembly instances and zero-area IGES reference planes, and confirm public survey files render the complete geometry.

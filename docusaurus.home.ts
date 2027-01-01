@@ -1,7 +1,7 @@
 // docusaurus.home.ts
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
-import guides from './docusaurus.config';
+import guides from './docusaurus.config.ts';
 
 const theme = guides.themeConfig as ThemeConfig;
 const guide = (path = '') => new URL(guides.baseUrl + path, guides.url).href;
@@ -14,7 +14,7 @@ const config: Config = {
     trailingSlash: true,
     staticDirectories: ['public'],
     favicon: 'favicon.ico',
-    plugins: [require.resolve('./scripts/home-assets.cjs')],
+    plugins: [require.resolve('./scripts/robots.cjs'), require.resolve('./scripts/home-assets.cjs')],
     customFields: {
         ...guides.customFields,
         guideBase: guides.baseUrl,
@@ -28,7 +28,7 @@ const config: Config = {
             {
                 docs: false,
                 blog: { showReadingTime: true },
-                pages: { path: 'src/home', include: ['index.tsx'] },
+                pages: { path: 'src/home', include: ['index.tsx', 'contact.tsx'] },
                 theme: { customCss: ['./src/css/custom.css', './src/generated/theme.css'] },
             } satisfies Options,
         ],
@@ -77,6 +77,7 @@ const config: Config = {
                 {
                     title: 'Project',
                     items: [
+                        external('Contact', '/contact/'),
                         external('GitHub', 'https://github.com/lyrelabs-app/lyrelabs'),
                         external('Release media', String(guides.customFields?.mediaRelease)),
                         external('Attributions', guide('docs/user/attributions/')),

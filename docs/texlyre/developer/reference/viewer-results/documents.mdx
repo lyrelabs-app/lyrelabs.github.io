@@ -3,15 +3,15 @@
 <div className="benchmark-stats">
   <div className="benchmark-stat"><strong>31</strong><span>Matched previews</span></div>
   <div className="benchmark-stat"><strong>1</strong><span>Format checked</span></div>
-  <div className="benchmark-stat"><strong>100.0%</strong><span>Public survey opened (10/10)</span></div>
+  <div className="benchmark-stat"><strong>100.0%</strong><span>Survey files opened (10/10)</span></div>
   <div className="benchmark-stat"><strong>0</strong><span>Survey files rejected</span></div>
 </div>
 
-All 31 reference previews across 1 format matched independent reference readers (byte counts include companion files). See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
+The PDF check compares each preview with an independent reader. Input sizes include companion files. See [Viewer compatibility](../viewer-compatibility.mdx) for cross-domain totals and reproduction commands.
 
 <PlotlyChart
   title="PDF documents: reference and public survey outcomes"
-  caption="All 31 reference previews matched their external reader, alongside 10 opened and 0 rejected files in the independent public survey."
+  caption="All 31 previews matched the reference reader. Chromium opened 10 of the 10 public files."
   height={290}
   data={[{"type":"bar","name":"Files","x":["Reference matches","Survey opened","Survey rejected"],"y":[31,10,0],"marker":{"color":["#087d72","#3b82f6","#d97706"]}}]}
   layout={{"xaxis":{"title":"Outcome category"},"yaxis":{"title":"Files"}}}
