@@ -8,16 +8,20 @@ After you [pair a host](chelys.mdx), open a project that contains a file you can
 
 ## Choose the computer that runs a tool
 
-Open the main document and select **Compile options**. The compiler list shows the browser engines and the Chelys services that accept this file. Check the name and version before you compile. The **Chelys** label beside **Compile** means the workspace sends the build to a host. Save the source before asking a coauthor to compare results.
+In the IDE, open the main document and choose <UIPath path="Tools > Run file" />. In TeXlyre, open **Compile options** beside **Compile** in the header. The compiler list shows the browser engines and the Chelys services that accept this file. Check the name and version before you compile. The **Chelys** label beside **Compile** means the workspace sends the build to a host. Save the source before asking a coauthor to compare results.
 
 For a script, select an execution runtime and check the machine and service if you choose Chelys. A file extension alone can match several tools. For example, an Octave script may use functions that another interpreter for the same extension does not support. Check a small calculation before running a longer analysis.
 
 ## Share a tool with a coauthor
 
-Follow [Use a collaborator’s tools](chelys.mdx#use-a-collaborators-tools) to offer the compiler to the project. Ask your coauthor to check the owner and accept that service. Each author chooses a main document and compiler in their own workspace. Compare the same revision, engine and output format before investigating a difference in page layout.
+Follow [Use a collaborator’s tools](chelys.mdx#use-a-collaborators-tools) to offer the compiler to the project. Ask your coauthor to check the owner and accept that service. When both of you have opened the same main document, select **Share compile settings**. A change to the compiler, output format or engine then applies to that document for both authors. If the compiler has a separate export action, use **Share export settings** to agree on an export format without changing the preview.
+
+Sharing a configuration does not grant access to a host. If the shared compiler is unavailable, check that the owner still offers it and that you have accepted the service. You can keep editing while it reconnects. Clear the sharing option to return each author to their own settings. Preview locations, commands you enter as text and permission to run code remain local.
 
 The compiler receives the files needed for a build. A language server also receives changes as you type, and a storage service can retain files after a session ends. Check [project sharing and storage](projects-and-chelys.mdx#share-workspace-files) before granting access to a folder or including private data in the project.
 
 ## Check a failed build
+
+Select the Chelys icon in the IDE status bar to check which compiler and language servers serve the active file. When you work in split panes, select the pane you want to check.
 
 Open the compiler log and find the first error. If the compiler reports a missing image, check the filename, its case and its path relative to the main document. If the connection fails before the compiler starts, [inspect the service](chelys.mdx#verify-a-service-from-the-workspace) and check which machine provides it. A successful connection to the host alone cannot confirm that a compiler has started.
