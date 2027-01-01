@@ -236,7 +236,7 @@ try {
             for (const kind of ['import', 'viewer']) {
                 const overview = '/docs/developer/reference/' + kind + '-compatibility/';
                 await go(overview, '.theme-doc-markdown table');
-                const { routes, total, formats, survey, withOptions } =
+                const { routes, total, formats, survey } =
                     await page.evaluate(`(() => {
                 const doc = document.querySelector('.theme-doc-markdown');
                 const routes = Array.from(new Set(Array.from(doc.querySelectorAll('a[href*="/${kind}-results/"]'), a => a.pathname)));
@@ -252,21 +252,20 @@ try {
                         if (key === 'Partial' && index < 0) return 0;
                         return Number(row.cells[index].textContent.replaceAll(',',''));
                     }));
-                const match = /includes ([0-9,]+) projects? with explicit import options/.exec(doc.textContent);
-                return {routes, total, formats, survey, withOptions: match ? Number(match[1].replaceAll(',','')) : 0};
+                return {routes, total, formats, survey};
             })()`);
                 assert.ok(routes.length >= 3);
                 const counts = new Map();
                 for (const [name, n] of formats) counts.set(name, (counts.get(name) ?? 0) + n);
                 if (kind === 'viewer') assert.ok(counts.has('OBJ') && counts.has('NIfTI-1'));
-                const expected = [0, 0, withOptions, 0];
+                const expected = [0, 0, 0];
                 for (const [files, opened, rejected, partial] of survey) {
                     assert.equal(files, opened + rejected + partial);
                     expected[0] += opened;
                     expected[1] += rejected;
-                    expected[3] += partial;
+                    expected[2] += partial;
                 }
-                const observed = [0, 0, 0, 0];
+                const observed = [0, 0, 0];
                 let visited = 0;
                 for (const route of routes) {
                     await go(route, '.theme-doc-markdown details');
@@ -282,8 +281,12 @@ try {
                     if (!valid) throw Error('Missing survey source, diagnostic or checksum');
                     const outcomes = ['Opened', 'Rejected', 'Opened with options', 'Section only', 'Schedule only'].map(status => samples.filter(row => row.cells[3].textContent === status).length);
                     if (outcomes.reduce((sum, n) => sum + n, 0) !== samples.length) throw Error('Unexpected survey outcome');
+                    const withOptions = Array.from(doc.querySelectorAll('details > summary')).reduce((sum, header) => {
+                        const match = /([0-9,]+) with options/.exec(header.textContent);
+                        return sum + (match ? Number(match[1].replaceAll(',', '')) : 0);
+                    }, 0);
                     return {
-                        outcomes,
+                        outcomes, withOptions,
                         linked: rows.length > 0 && rows.every(row => row.cells[0].querySelector('a[href^="https://"]')),
                         formats: rows.map(row => row.cells[1].textContent),
                         back: Boolean(doc.querySelector('a[href*="/${kind}-compatibility"]')),
@@ -293,8 +296,8 @@ try {
                     visited += result.formats.length;
                     observed[0] += result.outcomes[0] + result.outcomes[2];
                     observed[1] += result.outcomes[1];
-                    observed[2] += result.outcomes[2];
-                    observed[3] += result.outcomes[3] + result.outcomes[4];
+                    assert.equal(result.outcomes[2], result.withOptions, route);
+                    observed[2] += result.outcomes[3] + result.outcomes[4];
                     if (kind === 'viewer')
                         for (const name of result.formats) counts.set(name, counts.get(name) - 1);
                 }
