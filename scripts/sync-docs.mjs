@@ -43,7 +43,7 @@ function fetchSource(source, checkout) {
         source.source,
     );
     if (!match) throw Error(`Expected a tagged GitHub source for ${source.id}`);
-    const paths = ['scripts/docs'];
+    const paths = ['scripts/docs', 'assets'];
     if (source.id === 'core') paths.push('scripts', 'packages/themes', 'translations');
     if (source.id === 'examples') paths.push('apps');
     execFileSync(
@@ -226,6 +226,9 @@ try {
         await writeFile(file, body);
     }
     await mkdir(metadata, { recursive: true });
+    const { assemblePrivacyNotice } = await coreScript('build/privacy.mjs');
+    const base = sourceRoot(sources.find(({ id }) => id === 'core'));
+    await writeFile(join(metadata, 'privacy.md'), assemblePrivacyNotice(base, sources.map(sourceRoot)));
     const renderers = [...new Set(codeBlocks.values())];
     await writeFile(
         join(metadata, 'code-blocks.ts'),
@@ -246,7 +249,7 @@ try {
     const themes = await palettes(sources.map(sourceRoot));
     const pair = process.env.LYRELABS_DOCS_THEMES
         ? JSON.parse(process.env.LYRELABS_DOCS_THEMES)
-        : (await import(pathToFileURL(join(sourceRoot(sources.find(({ id }) => id === 'core')), 'lyrelabs.app.ts')).href)).default.defaultTheme.system;
+        : (await import(pathToFileURL(join(base, 'lyrelabs.app.ts')).href)).default.defaultTheme.system;
     await writeFile(join(metadata, 'theme.css'), guideColours(themes, pair));
     for (const [name, values] of [
         ['branding', await guideBranding(themes, pair)],

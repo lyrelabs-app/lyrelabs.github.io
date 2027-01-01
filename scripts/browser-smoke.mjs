@@ -653,6 +653,10 @@ try {
         assert.ok(await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
         await checkCarousel();
         await save('mobile');
+        await go('/contact/', 'footer a[href$="/privacy/"]');
+        await go('/privacy/', 'article #contact-form');
+        assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
+        assert.ok(await page.evaluate(`document.querySelector('article').innerText.includes('Cloudflare')`));
         await go('/docs/user/settings-and-plugins/', '.settings-path');
         assert.ok(await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
         assert.ok(

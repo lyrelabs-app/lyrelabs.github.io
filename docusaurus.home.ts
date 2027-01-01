@@ -28,7 +28,7 @@ const config: Config = {
             {
                 docs: false,
                 blog: { showReadingTime: true },
-                pages: { path: 'src/home', include: ['index.tsx', 'contact.tsx'] },
+                pages: { path: 'src/home', include: ['index.tsx', 'contact.tsx', 'privacy.tsx'] },
                 theme: { customCss: ['./src/css/custom.css', './src/generated/theme.css'] },
             } satisfies Options,
         ],
@@ -78,6 +78,7 @@ const config: Config = {
                     title: 'Project',
                     items: [
                         external('Contact', '/contact/'),
+                        external('Privacy policy', '/privacy/'),
                         external('GitHub', 'https://github.com/lyrelabs-app/lyrelabs'),
                         external('Release media', String(guides.customFields?.mediaRelease)),
                         external('Attributions', guide('docs/user/attributions/')),

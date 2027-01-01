@@ -58,7 +58,10 @@ export default function Contact() {
                         <label>Your email<input name="email" type="email" autoComplete="email" maxLength={254} required disabled={sending} /></label>
                         <label>Message<textarea name="message" rows={7} maxLength={3000} required disabled={sending} /></label>
                         <input name="website" hidden tabIndex={-1} autoComplete="off" />
-                        <small>Cloudflare processes your email address and message to deliver them to LyreLabs. We use your address to reply. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a></small>
+                        <small>
+                            We use your email address to reply to your message.{' '}
+                            <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+                        </small>
                         <button className="button button--primary" disabled={sending} type="submit">{sending ? 'Sending…' : 'Send message'}</button>
                         <div role="status">{notice}</div>
                     </form>
