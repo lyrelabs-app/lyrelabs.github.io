@@ -28,7 +28,7 @@ To sweep parameter values across multiple runs, set <UIPath path="Execution conf
 
 ## Receive AM or FM audio
 
-Open **Electronics · AM and FM receiver** from the example gallery. Download `transmitter.html` from the project files and open it on a second device. If the browser blocks microphone access for local files, serve the page over HTTPS or localhost.
+Open **Electronics · AM and FM receiver** from the example gallery. In **Circuits**, choose **Share transmitter** and **Copy link**. Open the link on a second device. It opens the recorder with the receiver’s tuning. Anyone with the link can use the recorder without signing in. It shares no project files or recordings. To use a different carrier, change the frequency on both devices.
 
 1. On the transmitter, select **Record**, speak for a few seconds and select **Stop**. Use **Play voice** to check the original recording.
 2. In <UIPath path="Environments > Circuits" />, open **AM and FM receiver circuit**. Select **AM and FM receiver** in the schematic. The circuit and the transmitter’s **Speech** preset use a 20,000 Hz carrier and a 2,800 Hz bandwidth.
@@ -75,7 +75,7 @@ Select <UIPath path="Expand view" /> on the schematic or the active tab to fill 
 
 ### Build an AM receiver with a diode
 
-Open **Electronics · AM diode receiver**. On the transmitter, set **Preset** to **Wide** and **Mode** to **AM**. The preset uses an 18,000 Hz carrier and passes speech up to about 3,200 Hz. If your devices attenuate the carrier, try 12,000 Hz at low volume. The diode responds to changes in amplitude, so you can change the carrier without retuning a local oscillator.
+Open **Electronics · AM diode receiver**. Choose **Share transmitter**. The link opens the **Wide** preset in **AM** mode. The preset uses an 18,000 Hz carrier and passes speech up to about 3,200 Hz. If your devices attenuate the carrier, try 12,000 Hz at low volume. The diode responds to changes in amplitude, so you can change the carrier without retuning a local oscillator.
 
 Select <UIPath path="Run microphone monitor" /> and transmit a recording. Compare the waveform at **PCM to signal** with the **Voltage sensor** trace. The input capacitor and resistor attenuate low frequencies. The diode charges a 4.7 nF capacitor on positive peaks. A 12 kΩ resistor discharges it as the amplitude falls. A second filter reduces carrier ripple, and a coupling capacitor removes the DC offset before playback.
 

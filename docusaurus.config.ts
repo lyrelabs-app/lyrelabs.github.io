@@ -77,7 +77,12 @@ const config: Config = {
         colorMode: { defaultMode: 'dark', respectPrefersColorScheme: true },
         navbar: {
             title: appTitle,
-            logo: { alt: appTitle, src: branding.src, srcDark: branding.srcDark ?? undefined },
+            logo: {
+                alt: appTitle,
+                src: branding.src,
+                srcDark: branding.srcDark ?? undefined,
+                href: new URL('/', configOrigin).href,
+            },
             items: [
                 { type: 'docSidebar', sidebarId: 'user', position: 'left', label: 'User guide' },
                 {

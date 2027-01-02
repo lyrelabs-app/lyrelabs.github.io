@@ -24,6 +24,10 @@ The <UIPath path="Inspector" /> dock lists compatible analyses, result layers, s
 
 ## Work with viewers
 
+Use **Play** to advance a recording, a simulation or a timed task. **Explore** runs the selected analysis on the source. For a camera or a microphone, connect the device and choose an analysis in the Inspector first. Recording is optional.
+
+Choose **Add view** to see another representation of the same source or a result from the current Flow. The menu lists the views available for that source and omits views already open. For example, add **Keyboard** during a Stroop trial to see the response, then add the results plot to compare conditions. On a narrow screen, look under **More actions**.
+
 Select <UIPath path="Display sizing" /> in the viewer toolbar to control how media scales inside the viewport, or switch to fullscreen when inspecting fine detail. Plots, 3D scenes, and scientific image viewers expose their own camera and axis controls inside the viewport.
 
 <Screenshot id="viewer-sizing" />
@@ -223,7 +227,9 @@ If delivery fails, choose **Retry**. When browser storage is available, the devi
 
 <Walkthrough id="experiment-live" />
 
-Open **Experiments · Live visual search**. In **Experiments**, choose **Publish experiment**. Select **Show live activity in Sessions** before creating the invitation. Ask the participant to find the ring with a gap at the bottom. In **Sessions**, choose **Watch live** on the row marked **Broadcasting live**.
+Open **Experiments · Colour-guided visual search** and choose **Play** in the session timeline to try the experiment yourself. Read the participant information before starting. Find the ring that opens left or right and press F or J. After 48 trials you can compare response times and accuracy, even if you left recording off. The task uses keyboard responses and requires no camera.
+
+To observe a participant, choose **Open experiment** and **Publish experiment**. Agree on what to share, then select **Show live activity in Sessions** and send the invitation. In **Sessions**, choose **Watch live** on the row marked **Broadcasting live**.
 
 To follow a single experiment, open <UIPath path="Experiments > Submissions" />. **Sessions** lists live sessions across experiments in the project. When several people are sharing, choose **Watch all** to open their views together.
 

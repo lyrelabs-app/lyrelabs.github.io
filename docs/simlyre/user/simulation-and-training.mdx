@@ -25,6 +25,19 @@ To configure playback for a saved scene, select **Environment scene** in the Flo
 <Screenshot id="simulation-paused" />
 <Walkthrough id="simulation-play" />
 
+### Run an example through Chelys
+
+In **Example projects**, choose **Chelys** as the execution target. Connect to a host with the corresponding simulation service. Open the example in **Flows** and select **Run flow**. The export block saves the episode for replay.
+
+| Example | What to check |
+| --- | --- |
+| Cross traffic in Godot | Change the departure delay. Count contacts with carts and check when the courier reaches the far side. |
+| Parcel sorting in MuJoCo | Check the two bins and the gate. Adjust the switching time if a parcel gets caught. |
+| Masonry impact in Rapier | Compare the staggered wall with the cross-stacked pallet after the same impact. |
+| LeRobot PushT with a diffusion policy | Watch the pusher move the block towards the green outline. Compare the highest reward with the success flag. |
+
+The [PushT policy](https://huggingface.co/lerobot/diffusion_pusht) uses camera pixels and the pusher position. The two action values adjust its target in pixels. Leave both at zero to replay the policy alone. A run can take several minutes on a CPU.
+
 ### Choose a robot model
 
 Open a `.urdf` or `.mjcf` file in <UIPath path="URDF and MJCF robot scene" />. For a MuJoCo model saved as `.xml`, choose the viewer manually. Move a joint to inspect the pose, or connect the file and joint coordinates to <UIPath path="URDF and MJCF forward kinematics" /> in a Flow. The block returns link transforms in metres and radians and a pose annotation for the viewer.
