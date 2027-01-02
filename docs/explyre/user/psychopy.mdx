@@ -210,6 +210,30 @@ Edit parameter grids and custom priors (such as `{"slope":[0.2,0.6,0.2]}`) in <U
 | Contrast sensitivity | Contrast `level`, frequencies `spatialFreq` and `temporalFreq` (`spatialFreqVals`, `temporalFreqVals`) | `c0Vals`, `cfVals`, `cwVals`, `minThreshVals`, plus Weibull slope and asymptotes |
 | Thurstone scaling | Primary `level` and secondary `comparison` (`comparisonVals`), scoring the first choice as correct | `thresholdVals`, `powerVals`, `perceptualScaleMaxVals` |
 
-### Try a sample experiment
+### Compare response times in the Stroop task
 
-Open **Experiments · Colour-word Stroop task (PsychoPy)** from the example gallery to run a 24-trial demonstration using keys R, G, and B. Check display timing on your target hardware before testing participants.
+In <UIPath path="Example projects" />, select **Colour-word Stroop task (PsychoPy)** to preview the task and results. Choose <UIPath path="New project" /> and press <UIPath path="Play" /> on the Explore timeline. Read the participant information and decide whether to take part. If you agree, choose <UIPath path="Begin task" />.
+
+Press R for red ink, G for green or B for blue. For example, if the word **RED** appears in blue, press B. To see your keystrokes beside the task, select <UIPath path="Add view > Keyboard" />.
+
+After 24 trials, compare the number of correct answers in each condition. Subtract the mean time for matching trials from the mean for conflicting trials. A positive difference means that you took longer to respond when the word and ink colour differed. The means exclude errors. If you missed every trial in a condition, there is no mean for that condition.
+
+Select <UIPath path="Add view > Response time (ms)" /> to inspect individual correct trials. Download `responses.csv` to check all the responses, including errors. The results appear without a recording. The files in <UIPath path="Datasets" /> contain a separate sample of 24 simulated participants.
+
+[Stroop’s study](https://doi.org/10.1037/h0054651) timed spoken responses to lists. The browser exercise uses individual key presses. Check display and input timing on the intended hardware before collecting data.
+
+### Choose a comparison
+
+Each task identifies the published method and the changes made for the exercise. Use the same input device throughout a comparison.
+
+| Example | What to compare |
+| --- | --- |
+| [Letter flankers](https://doi.org/10.3758/BF03203267) | Identify the centre letter. Compare trials where the other letters indicate the same response with trials where they indicate the opposite response. |
+| [Arrow flankers](https://doi.org/10.1162/089892902317361886) | Judge the centre arrow. This exercise covers the conflict condition of the Attention Network Test and omits the cue conditions. |
+| [Simon spatial compatibility](https://doi.org/10.1037/h0020586) | Respond to the word LEFT or RIGHT. Compare matching and conflicting screen positions. The original task used sounds. |
+| [Letter identity across case](https://doi.org/10.1037/h0024913) | Compare identical letters with letters that share a name but differ in case. Both pairs require the same key. |
+| [Numerical distance](https://doi.org/10.1038/2151519a0) | Choose the larger digit. Compare pairs one unit apart with pairs five units apart. |
+| [Lexical decisions for word pairs](https://doi.org/10.1037/h0031564) | Compare related and unrelated English word pairs. Both require a positive response. |
+| [Visual search and set size](https://doi.org/10.1016/0010-0285(80)90005-5) | Compare searches through four and eight letters. Check target-present and target-absent trials separately. |
+
+Before inviting participants, replace the example information with the contact details, recording choices, data access, retention period and withdrawal procedure for your study. Confirm that participants can review these details before any collection begins.

@@ -49,11 +49,11 @@ Open <UIPath path="Forms > Appearance and messages > Arrange on scene" />. Drag 
 
 Select a question and choose <UIPath path="Add Explore viewer" />. Pick an item from the scene, then choose <UIPath path="Arrange viewers" /> to move and resize the media within that question. Set **Page text** to align the page and **Question text** for an individual prompt. **Start** and **End** follow the writing direction. **Left** and **Right** keep the same physical edge in each language.
 
-The 2D scene holds the media available to the form. A page with a blank background shows only the media assigned to that page. In **Experiments · LyreLabs utility survey**, the logo appears on the opening page. The two plots appear together on a later page if the respondent agrees to compare themes.
+The 2D scene holds the media available to the form. A blank page shows only the media you assign to it. Use <UIPath path="Preview page" /> to check the layout before you run the full task.
 
-Open the utility survey walkthrough to follow the design and run. On **Reading a plot in Explore**, drag the light plot to the right of the dark plot. Select <UIPath path="Preview page" /> to check both images. On **What should we change?**, give the feedback fields equal widths. Apply the pages, save the environment and run the protocol in Explore.
+Try **Task workload profile** after completing a task. In Explore, press <UIPath path="Play" />, read the participant information and decide whether to continue. Rate the task on six scales. The end labels indicate which direction corresponds to greater demand. Choose <UIPath path="Review ratings" /> to compare the scores and suggest a change to the task.
 
-Choose **Part of it** to see the follow-up question about obstacles. **All of it** goes directly to the usefulness rating. Review the answers and submit. In the participant preview, choose <UIPath path="Open in new window" /> to try the Arabic or German translation, the Midnight palette or a LyreLabs theme. Edit these choices under <UIPath path="Navigation and appearance" />.
+This exercise uses an unweighted adaptation of the [NASA Task Load Index](https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/). To compare two designs, repeat the same task with each design and compare the six ratings separately.
 
 Choose <UIPath path="Format text" /> beside a question, under <UIPath path="Answer labels" /> or in the 2D text inspector. Select a phrase in the Markdown editor and apply a style. Use inline math for a short expression or display math for a separate equation. For a numbered list, select one item per line and enter the starting number. The preview uses the current theme until you choose a fixed colour.
 
@@ -75,19 +75,19 @@ Import replaces the draft. Check the inferred question types and choices in prin
 
 Add images, audio or video to the 2D scene. In <UIPath path="Forms" />, choose a page and find the question that refers to the media. Select <UIPath path="Add Explore viewer" /> once for each item. The order of selection determines the order of the viewers. Set <UIPath path="Show controls" /> separately for each viewer.
 
-In **Visual pattern questionnaire**, the comparison question already includes both gratings. To repeat the walkthrough, remove both viewers from the first field on **Compare the patterns**. Keep the images in the scene. Add **horizontal** first and **vertical** second, then clear <UIPath path="Show controls" /> for both. Select <UIPath path="Apply pages" />, save the environment and open it in Explore. Run the protocol and confirm that the horizontal stripes appear on the left.
+The walkthrough shows a comparison of two striped images. Add the horizontal pattern first and the vertical pattern second, then clear <UIPath path="Show controls" /> for both. Select <UIPath path="Apply pages" />, save the environment and open it in Explore. Press <UIPath path="Play" /> and check that the horizontal stripes appear on the left.
 
 <Walkthrough id="form-viewers" />
 
 On **Locate the central stripe**, the text field uses <UIPath path="Answer with annotations" /> on the vertical image. Choose <UIPath path="Bounding box" /> and outline the dark stripe nearest the centre. Check the annotation count on the review page, submit the answers and select <UIPath path="Save protocol session" />. To collect a file from the participant instead, choose <UIPath path="File upload" /> and set the accepted file type.
 
-Choose <UIPath path="Source code" /> to supply a document, a browser compiler and an output format. Participants edit the source and compile it beside the editor. Try **Typst layout exam** to prepare a workshop notice, **Visual pattern questionnaire** to compare and annotate images, or **Robotics workshop poll** to collect demonstration files.
+Choose <UIPath path="Source code" /> to supply a document, a browser compiler and an output format. Participants edit the source and run it beside the editor. Changing the source clears the previous result.
 
 ### Mark practice answers
 
 Set <UIPath path="Points" /> and enter accepted answers on separate lines. A multiple selection must match the entire set. Numeric answers compare by value. Text answers preserve case and ignore surrounding spaces. Leave the key empty to mark the answer manually. Participants can inspect answer keys included in browser practice exercises. For confidential exams, mark responses manually.
 
-In **Robot stopping distance exam**, choose <UIPath path="Python (browser)" /> to edit the starting program. Enter the expected printed result and select <UIPath path="Run Python" /> in Explore. Changing the program clears the result until the next run. The browser runs the script in an isolated, temporary file project with a 30-second timeout. Participants submit their source and printed result for graded questions. Explore records the marks in `protocol-scores.csv`. Returned sessions include the marks in the form submission events.
+In **Reaction time analysis in Python**, filter out the 110 ms response using the cutoff in the question. Choose <UIPath path="Run Python" /> and check the mean for the remaining four responses. It should be 450 ms. Enter the mean, explain how including the early response would affect it and review the three marks after submission. The browser runs the script in a temporary file project. Explore records the marks in `protocol-scores.csv`. Returned sessions include the marks in the form submission events.
 
 ### Configure participant navigation
 
